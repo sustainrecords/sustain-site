@@ -407,15 +407,28 @@ a {
   height: 295px;
 }
 
-/* 04 · Association : courbe oblique qui file vers l'extérieur gauche */
+/* 04 · Association : courbe ample qui s'échappe vers la droite de la page */
 .sustain-wave-vertical.wave-v4 {
-  height: 205px;
+  height: 200px;
 }
 
 /* Échappée jusqu'au bord gauche de la fenêtre */
 .sustain-wave-vertical.wave-escape-left {
   margin-left: calc(50% - 50vw);
   width: calc(50vw - 50% + 92px);
+}
+
+/* Échappée vers le bord droit de la fenêtre */
+.sustain-wave-vertical.wave-escape-right {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  width: calc(50vw + min(540px, 45vw));
+}
+
+#association .section-body {
+  position: relative;
+  z-index: 2;
 }
 
 /* Sections */
@@ -1058,4 +1071,25 @@ main,
   .sustain-thread {
     opacity: 0.15;
   }
+}
+
+/* Crédit / Copyright visuels Trudy / Marie-Noëlle Gilles */
+.artwork-credit {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.11em;
+  color: var(--ink-muted);
+  padding-top: 0.1rem;
+}
+
+.podcast-card-top-right {
+  justify-content: flex-end;
+}
+
+.editorial-single-frame figcaption,
+.podcast-visual figcaption {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  letter-spacing: 0.11em;
 }
