@@ -15,6 +15,24 @@
 </head>
 <body>
 
+  <!-- Fil conducteur Sustain : onde continue qui se dessine délicatement au défilement -->
+  <div class="sustain-thread" aria-hidden="true">
+    <svg id="sustain-thread-svg" viewBox="0 0 1200 3200" preserveAspectRatio="none">
+      <path id="sustain-thread-path"
+            d="M 110,0
+               C 160,260 1040,340 1020,680
+               C 1000,980 140,1040 170,1380
+               C 200,1720 1080,1760 1030,2140
+               C 980,2480 220,2560 280,2860
+               C 330,3050 760,3120 1060,3200"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round" />
+    </svg>
+  </div>
+
+
   <!-- Navigation minimaliste avec logo miniature et accès rapides -->
   <header class="site-header">
     <div class="container header-inner">
@@ -120,9 +138,9 @@
         <div class="section-meta">
           <span class="section-index">01</span>
           <h2>Le Label</h2>
-          <div class="sustain-wave-vertical" aria-hidden="true">
-            <svg viewBox="0 0 36 220" preserveAspectRatio="none">
-              <path d="M18,0 C32,48 6,96 20,144 C29,176 16,202 18,220 L19.6,220 C17.8,202 31.5,176 22.4,144 C8.8,96 34.4,48 19.2,0 Z" fill="currentColor" />
+          <div class="sustain-wave-vertical wave-v1" aria-hidden="true">
+            <svg viewBox="0 0 70 120" preserveAspectRatio="none">
+              <path d="M14,0 C15,34 46,56 38,86 C33,103 20,113 12,120 L13.4,120 C22,113 35.5,103 40.6,86 C48.8,56 17,34 15.3,0 Z" fill="currentColor" />
             </svg>
           </div>
         </div>
@@ -133,26 +151,17 @@
             </p>
           </blockquote>
           <p>
-            <em>Sustain</em>&nbsp;: inventer un écosystème fécond et propice aux rencontres artistiques pluridisciplinaires.
-          </p>
-          <p>
             Chaque sortie est conçue comme un objet singulier liant l'expérimentation musicale à un travail plastique ou scénique.
           </p>
+          <p>
+            <em>Sustain</em>&nbsp;: inventer un écosystème propice aux rencontres artistiques pluridisciplinaires.
+          </p>
 
-          <div class="editorial-notes" aria-label="Repères du label">
-            <div class="note-item">
-              <span class="note-tag">ÉDITION</span>
-              <span class="note-val">Catalogue numérique &amp; objets singuliers</span>
-            </div>
-            <div class="note-item">
-              <span class="note-tag">ÉCOUTE</span>
-              <span class="note-val">Club incisif &amp; formes poétiques</span>
-            </div>
-            <div class="note-item">
-              <span class="note-tag">TERRITOIRE</span>
-              <span class="note-val">Ancrage rennais &amp; transversalité</span>
-            </div>
-          </div>
+          <figure class="editorial-single-frame" aria-label="Archive visuelle — Matière">
+            <img src="assets/photo-matiere.jpg" alt="Matière murale, traces d'encre et brique" loading="lazy" />
+            <figcaption><span>01 / MATIÈRE</span><span>ARCHIVE VISUELLE</span></figcaption>
+          </figure>
+
         </div>
       </div>
     </section>
@@ -170,9 +179,9 @@
         <div class="section-meta">
           <span class="section-index">02</span>
           <h2>Sorties</h2>
-          <div class="sustain-wave-vertical" aria-hidden="true">
-            <svg viewBox="0 0 36 260" preserveAspectRatio="none">
-              <path d="M18,0 C8,62 30,118 16,178 C9,212 22,238 18,260 L19.5,260 C23.8,238 11.2,212 18.4,178 C32.6,118 10.2,62 19.2,0 Z" fill="currentColor" />
+          <div class="sustain-wave-vertical wave-v2 wave-escape-left" aria-hidden="true">
+            <svg viewBox="0 0 320 340" preserveAspectRatio="none">
+              <path d="M248,0 C246,68 292,122 268,184 C244,244 134,254 0,296 L0,298.4 C136,256.8 247,247 271.5,185 C295.5,122 248,68 249.4,0 Z" fill="currentColor" />
             </svg>
           </div>
         </div>
@@ -293,9 +302,9 @@
         <div class="section-meta">
           <span class="section-index">03</span>
           <h2>Sustain Podcast</h2>
-          <div class="sustain-wave-vertical" aria-hidden="true">
-            <svg viewBox="0 0 36 220" preserveAspectRatio="none">
-              <path d="M18,0 C30,52 8,106 21,160 C28,186 16,204 18,220 L19.5,220 C17.7,204 30.2,186 23.4,160 C10.4,106 32.4,52 19.2,0 Z" fill="currentColor" />
+          <div class="sustain-wave-vertical wave-v3" aria-hidden="true">
+            <svg viewBox="0 0 110 310" preserveAspectRatio="none">
+              <path d="M22,0 C4,66 78,108 66,174 C56,226 12,258 34,310 L35.4,310 C14.4,258 58.8,226 69,174 C81.2,108 6.2,66 23.4,0 Z" fill="currentColor" />
             </svg>
           </div>
         </div>
@@ -306,21 +315,29 @@
               <span class="podcast-freq" aria-hidden="true">02 / MOIS</span>
             </div>
 
-            <p class="editorial-text">
-              En contrepoint du dancefloor, <strong>Sustain Podcast</strong> propose deux rendez-vous par mois dédiés aux territoires plus expérimentaux des musiques électroniques.
-            </p>
-            <p>
-              Délié de l'impératif de la danse, chaque épisode envisage le mix comme un terrain d'écoute poétique : une attention portée aux timbres, aux textures, aux durées étirées et aux sorties des cadres prédéfinis.
-            </p>
+            <div class="podcast-body-grid">
+              <div class="podcast-copy">
+                <p class="editorial-text">
+                  En contrepoint du dancefloor, <strong>Sustain Podcast</strong> propose deux rendez-vous par mois dédiés aux territoires plus expérimentaux des musiques électroniques.
+                </p>
+                <p>
+                  Délié de l'impératif de la danse, chaque épisode envisage le mix comme un terrain d'écoute poétique : une attention portée aux timbres, aux textures, aux durées étirées et aux sorties des cadres prédéfinis.
+                </p>
 
-            <div class="podcast-footer-bar">
-              <a href="https://soundcloud.com/sustain-recordings"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="btn btn-outline">
-                Écouter sur SoundCloud ↗
-              </a>
-              <span class="podcast-platform-note">Diffusion sur le profil SoundCloud du label</span>
+                <div class="podcast-footer-bar">
+                  <a href="https://soundcloud.com/sustain-recordings"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     class="btn btn-outline">
+                    Écouter sur SoundCloud ↗
+                  </a>
+                </div>
+              </div>
+
+              <figure class="podcast-visual">
+                <img src="assets/photo-scene.jpg" alt="Mouvement scénique en lumière rouge — Sustain Podcast" loading="lazy" />
+                <figcaption><span>02 / SCÈNE</span><span>ÉCOUTE EXPÉRIMENTALE</span></figcaption>
+              </figure>
             </div>
           </div>
         </div>
@@ -340,9 +357,9 @@
         <div class="section-meta">
           <span class="section-index">04</span>
           <h2>Actions &amp; Association</h2>
-          <div class="sustain-wave-vertical" aria-hidden="true">
-            <svg viewBox="0 0 36 220" preserveAspectRatio="none">
-              <path d="M18,0 C28,55 8,110 22,165 C27,188 16,205 18,220 L19.4,220 C17.6,205 29,188 24,165 C10.4,110 30.2,55 19.2,0 Z" fill="currentColor" />
+          <div class="sustain-wave-vertical wave-v4 wave-escape-left" aria-hidden="true">
+            <svg viewBox="0 0 320 215" preserveAspectRatio="none">
+              <path d="M248,0 C268,48 232,96 178,128 C122,162 56,164 0,192 L0,194.2 C57,166.5 124,164.5 180.5,130 C235,97 270.5,48 249.4,0 Z" fill="currentColor" />
             </svg>
           </div>
         </div>
@@ -556,6 +573,41 @@
         activeRow = null;
         setPlayingState(false);
       });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const path = document.getElementById("sustain-thread-path");
+      if (!path) return;
+      const totalLen = path.getTotalLength();
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      path.style.strokeDasharray = String(totalLen);
+      if (reduceMotion) {
+        path.style.strokeDashoffset = "0";
+        return;
+      }
+
+      // Laisse une amorce visible dès l'ouverture puis déroule la ligne au fil du scroll
+      let ticking = false;
+      function updateThread() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        const visibleRatio = 0.08 + progress * 0.92;
+        path.style.strokeDashoffset = String(totalLen * (1 - visibleRatio));
+        ticking = false;
+      }
+
+      updateThread();
+      window.addEventListener("scroll", function () {
+        if (!ticking) {
+          window.requestAnimationFrame(updateThread);
+          ticking = true;
+        }
+      }, { passive: true });
+      window.addEventListener("resize", updateThread);
     })();
   </script>
 </body>
