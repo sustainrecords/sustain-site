@@ -1093,3 +1093,10 @@ main,
   gap: 0.35rem;
   letter-spacing: 0.11em;
 }
+
+.footer-legal .footer-copyright {
+  margin-top: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
