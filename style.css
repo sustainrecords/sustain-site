@@ -315,13 +315,27 @@ a {
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  margin-bottom: 3.4rem;
+  margin-bottom: 1.75rem;
   padding: 0.5rem 1.05rem;
   background-color: color-mix(in srgb, var(--surface) 75%, transparent);
   border: 1px solid var(--border);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
+}
+
+.hero-definition {
+  margin: 0 auto 3.1rem;
+  max-width: 48ch;
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.hero-definition em {
+  font-style: italic;
+  color: var(--ink);
 }
 
 .hero-channels-label {
