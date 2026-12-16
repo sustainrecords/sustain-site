@@ -118,8 +118,8 @@ a {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 1.6rem;
-  font-size: 0.88rem;
+  gap: 1.35rem;
+  font-size: 0.86rem;
   color: var(--ink-muted);
   white-space: nowrap;
 }
@@ -150,12 +150,13 @@ a {
   align-items: center;
   justify-content: center;
   height: 30px;
-  padding: 0 0.55rem;
+  padding: 0 0.65rem;
   border: 1px solid var(--border);
   border-radius: 2px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
   color: var(--ink-muted);
   transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
 }
@@ -964,7 +965,27 @@ a {
   }
 
   .mini-logo {
-    height: 14px;
+    height: 13px;
+  }
+
+  .social-chip {
+    padding: 0 0.45rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.02em;
+  }
+
+  .header-actions {
+    gap: 0.4rem;
+  }
+
+  .btn-sm {
+    padding: 0.38rem 0.65rem;
+    font-size: 0.74rem;
+  }
+
+  .theme-toggle {
+    padding: 0.38rem 0.55rem;
+    font-size: 0.72rem;
   }
 }
 
