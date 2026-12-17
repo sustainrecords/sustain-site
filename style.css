@@ -287,13 +287,36 @@ a {
 }
 
 .hero-title {
-  margin: 0 auto 1.4rem;
+  margin: 0 auto 0.95rem;
   max-width: 28ch;
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: clamp(2.05rem, 4.3vw, 3.25rem);
   line-height: 1.18;
   letter-spacing: -0.01em;
+}
+
+.hero-coltrane-quote {
+  margin: 0 auto 1.55rem;
+  max-width: 44ch;
+  text-align: center;
+}
+
+.hero-coltrane-quote blockquote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.45;
+  color: var(--accent-pictorial);
+}
+
+.hero-coltrane-quote figcaption {
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
 }
 
 .hero-title em {
@@ -416,7 +439,13 @@ a {
   height: 330px;
 }
 
-/* 03 · Podcast : onde très étirée à double inflexion lente */
+/* 03 · Événements : onde souple à contre-courbe */
+.sustain-wave-vertical.wave-v-events {
+  width: 84px;
+  height: 160px;
+}
+
+/* 04 · Podcast : onde très étirée à double inflexion lente */
 .sustain-wave-vertical.wave-v3 {
   width: 104px;
   height: 295px;
@@ -1134,4 +1163,54 @@ main,
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
+}
+
+/* Rubrique Événements */
+.events-card {
+  padding: 2.25rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.events-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.events-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-pictorial);
+}
+
+.events-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-muted);
+}
+
+.events-card .editorial-text {
+  margin-bottom: 1rem;
+}
+
+.events-card p:last-child {
+  margin-bottom: 0;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 920px) {
+  .events-card {
+    padding: 1.5rem;
+  }
 }
