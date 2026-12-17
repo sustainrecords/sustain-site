@@ -287,7 +287,7 @@ a {
 }
 
 .hero-title {
-  margin: 0 auto 0.95rem;
+  margin: 0 auto 1.75rem;
   max-width: 28ch;
   font-family: var(--font-serif);
   font-weight: 400;
@@ -297,7 +297,7 @@ a {
 }
 
 .hero-coltrane-quote {
-  margin: 0 auto 1.55rem;
+  margin: 0.35rem auto 1.75rem;
   max-width: 44ch;
   text-align: center;
 }
@@ -312,10 +312,11 @@ a {
 }
 
 .hero-coltrane-quote figcaption {
-  margin-top: 0.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  margin-top: 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   color: var(--ink-muted);
 }
 
@@ -348,8 +349,13 @@ a {
   letter-spacing: 0.08em;
 }
 
+.hero-definition-wrap {
+  padding: 2.35rem 0 0.5rem;
+  text-align: center;
+}
+
 .hero-definition {
-  margin: 0 auto 3.1rem;
+  margin: 0 auto;
   max-width: 48ch;
   font-family: var(--font-serif);
   font-size: 1.24rem;
