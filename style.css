@@ -1232,3 +1232,110 @@ main,
   .main-nav { gap: 0.7rem; }
   .header-socials { display: none; }
 }
+
+/* Évolution éditoriale — conserver le papier, les lignes et les typographies du label. */
+html { scroll-padding-top: 85px; }
+a:focus-visible, button:focus-visible, [role="slider"]:focus-visible {
+  outline: 2px solid var(--accent-pictorial);
+  outline-offset: 3px;
+}
+.logo-stage { display: block; margin-bottom: 2.45rem; }
+.hero { padding-top: clamp(3rem, 5vw, 4.5rem); }
+.hero-title { margin-bottom: 1.65rem; }
+.hero-coltrane-quote { margin-top: .25rem; margin-bottom: 1.85rem; max-width: 53ch; }
+.hero-coltrane-quote blockquote { font-size: clamp(1.05rem, 1.65vw, 1.2rem); }
+.hero-coltrane-quote figcaption { margin-top: .4rem; }
+.hero-cahiers { margin: -.35rem 0 1.8rem; }
+.hero-cahiers a { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Un seul menu, utilisable au clavier comme au toucher. */
+.mobile-menu-toggle { display: none; }
+.mobile-menu-toggle .menu-icon { display: flex; flex-direction: column; gap: 4px; width: 15px; }
+.mobile-menu-toggle .menu-icon i { display: block; width: 15px; height: 1px; background: currentColor; transition: transform .18s ease; }
+.mobile-menu-toggle[aria-expanded="true"] .menu-icon i:first-child { transform: translateY(2.5px) rotate(45deg); }
+.mobile-menu-toggle[aria-expanded="true"] .menu-icon i:last-child { transform: translateY(-2.5px) rotate(-45deg); }
+@media (max-width: 920px) {
+  .home-page .site-header .header-inner { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 .45rem; min-height: 62px; align-items: center; }
+  .home-page .site-header .brand-mini { grid-column: 1; grid-row: 1; min-width: 0; padding: 0; }
+  .home-page .site-header .mini-logo { width: auto; height: auto; max-width: min(41vw, 188px); max-height: 16px; }
+  .home-page .site-header .header-actions { grid-column: 2; grid-row: 1; gap: .35rem; padding: .5rem 0; }
+  .home-page .site-header .header-socials { display: none; }
+  .home-page .site-header .theme-toggle, .mobile-menu-toggle {
+    min-height: 42px; min-width: 0; padding: .35rem .5rem; gap: .35rem; font-size: .79rem; white-space: nowrap;
+  }
+  .home-page .site-header.mobile-menu-ready .mobile-menu-toggle { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); background: transparent; color: var(--ink-muted); border-radius: 2px; font-family: var(--font-sans); }
+  .home-page .site-header .main-nav { grid-column: 1/-1; grid-row: 2; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 .7rem; border-top: 1px solid var(--border); padding: .35rem 0 .6rem; white-space: normal; }
+  .home-page .site-header .main-nav a { display: flex; align-items: center; min-height: 44px; padding: .35rem .2rem; white-space: normal; border-bottom: 1px solid var(--border); font-size: .94rem; }
+  .home-page .site-header.mobile-menu-ready .main-nav { display: none; }
+  .home-page .site-header.mobile-menu-ready.is-menu-open .main-nav { display: grid; }
+  .hero { padding-top: 2.65rem; }
+  .logo-stage { margin-bottom: 2rem; }
+  .hero-title { font-size: clamp(1.92rem, 7.7vw, 2.75rem); line-height: 1.17; }
+  .hero-channels { max-width: 100%; padding: .52rem .7rem; gap: .45rem; font-size: .76rem; margin-bottom: 1.35rem; }
+  .hero-cahiers { margin: -.15rem 0 1.35rem; }
+  .section { padding: 3.4rem 0; }
+}
+
+/* Cahiers : une porte éditoriale au même niveau que les autres rubriques. */
+.sustain-wave-vertical.wave-v-cahiers { width: 84px; height: 160px; }
+.cahier-feature {
+  display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 1.7rem;
+  align-items: start; border-block: 1px solid var(--border-strong); padding: 1.5rem 0; margin-top: 1.65rem;
+}
+.cahier-feature-figure { margin: 0; min-width: 0; }
+.cahier-feature-figure a { display: block; border: 1px solid var(--border-strong); }
+.cahier-feature-figure img { width: 100%; height: auto; display: block; }
+.cahier-feature-figure figcaption { font-size: .8rem; line-height: 1.4; color: var(--ink-muted); margin-top: .4rem; }
+.cahier-feature-copy { min-width: 0; }
+.cahier-feature-meta { margin: 0 0 .45rem; font: 500 .75rem/1.5 var(--font-mono); color: var(--accent-pictorial); letter-spacing: .1em; }
+.cahier-feature h3 { margin: 0; font: 400 clamp(1.85rem,3vw,2.4rem)/1.15 var(--font-serif); }
+.cahier-feature h3 a:hover { color: var(--accent-pictorial); }
+.cahier-feature-subtitle { margin: .25rem 0 .6rem; font: 400 italic 1.25rem/1.4 var(--font-serif); color: var(--accent-pictorial); }
+.cahier-feature-copy p:not(.cahier-feature-meta):not(.cahier-feature-subtitle) { margin: 0 0 .8rem; color: var(--ink-muted); }
+.cahier-feature-links { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1rem; }
+.cahier-all-link { color: var(--accent-pictorial); text-decoration: underline; text-underline-offset: .22em; padding: .4rem 0; font-size: .9rem; }
+.cahier-all-link:hover { color: var(--ink); }
+@media (max-width: 640px) {
+  .cahier-feature { grid-template-columns: minmax(0,1fr); gap: 1rem; padding: 1.1rem 0; margin-top: 1.25rem; }
+  .cahier-feature-figure { max-width: 400px; }
+}
+
+/* L’objet disque : plus de place pour la pochette et les commandes d’écoute. */
+.release-object { grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr); padding: 1.95rem; gap: 1.8rem; }
+.release-details, .section-body { min-width: 0; }
+.release-title { font-size: clamp(1.95rem,3.2vw,2.25rem); }
+.tracklist-header { gap: .45rem .7rem; flex-wrap: wrap; }
+.track-play { width: 40px; height: 40px; font-size: .85rem; }
+.track-row { padding-block: .75rem; align-items: center; gap: .65rem; }
+.track-title { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; min-width: 0; }
+.track-top { gap: .35rem .6rem; flex-wrap: wrap; align-items: baseline; }
+.track-time { margin-left: auto; }
+.track-progress { height: 20px; background: transparent; overflow: visible; }
+.track-progress::before { inset: 8px 0; background: var(--border); pointer-events: none; }
+.track-progress-fill { height: 4px; position: absolute; top: 8px; left: 0; }
+.track-cahier-link { margin-top: .1rem; }
+@media (min-width: 921px) and (max-width: 1090px) {
+  .grid-2 { grid-template-columns: 180px minmax(0,1fr); gap: 2rem; }
+  .release-object { padding: 1.25rem; gap: 1.2rem; }
+  .release-specs { grid-template-columns: 1fr; gap: .6rem; }
+}
+@media (max-width: 920px) {
+  .release-object { grid-template-columns: minmax(0,1fr); gap: 1.35rem; padding: clamp(1rem, 4vw, 1.5rem); }
+  .release-artwork-col { width: 100%; max-width: 360px; margin: 0 auto; }
+  .track-play { width: 44px; height: 44px; }
+  .track-progress { height: 24px; }
+  .track-progress::before { inset: 10px 0; }
+  .track-progress-fill { top: 10px; }
+  .tracklist-header { font-size: .72rem; }
+  .track-cahier-link { padding-bottom: .35rem; font-size: .88rem; }
+}
+
+/* La ligne de fond reste un fil ténu et les séparateurs gardent la même cadence. */
+.sustain-thread { opacity: .20; }
+[data-theme="dark"] .sustain-thread { opacity: .24; }
+@media (max-width: 920px) { .sustain-thread, [data-theme="dark"] .sustain-thread { opacity: .14; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sleeve-cover, .track-progress-fill, .mobile-menu-toggle .menu-icon i { transition: none; }
+  .release-object:hover .sleeve-cover { transform: none; }
+}

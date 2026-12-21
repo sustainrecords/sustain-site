@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="home-page">
 
   <!-- Fil conducteur Sustain : onde continue qui se dessine délicatement au défilement -->
   <div class="sustain-thread" aria-hidden="true">
@@ -36,12 +36,12 @@
   <!-- Navigation minimaliste avec logo miniature et accès rapides -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand-mini" aria-label="Accueil Sustain Recordings">
+      <a href="/" class="brand-mini" aria-label="Accueil Sustain Recordings">
         <img src="assets/logo-sustain-wordmark-dark.png" alt="Sustain Recordings" class="mini-logo logo-for-light" />
         <img src="assets/logo-sustain-wordmark-light.png" alt="Sustain Recordings" class="mini-logo logo-for-dark" />
       </a>
 
-      <nav class="main-nav" aria-label="Navigation principale">
+      <nav id="primary-navigation" class="main-nav" aria-label="Navigation principale">
         <a href="#label">Label</a>
         <a href="#sorties">Sorties</a>
         <a href="/cahiers/">Cahiers</a>
@@ -74,6 +74,10 @@
           <span class="theme-dot"></span>
           <span id="theme-label">Nuit</span>
         </button>
+        <button id="mobile-menu-toggle" class="mobile-menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false">
+          <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+          <span>Menu</span>
+        </button>
       </div>
     </div>
   </header>
@@ -82,10 +86,10 @@
     <!-- Hero éditorial -->
     <section class="hero">
       <div class="container hero-inner">
-        <div class="logo-stage">
+        <a class="logo-stage" href="/" aria-label="Accueil Sustain Recordings">
           <img src="assets/logo-sustain-dark.png" alt="Logo Sustain Recordings" class="hero-logo logo-for-light" />
           <img src="assets/logo-sustain-light.png" alt="Logo Sustain Recordings" class="hero-logo logo-for-dark" />
-        </div>
+        </a>
 
         <p class="hero-kicker">LABEL INDÉPENDANT · RENNES</p>
 
@@ -193,7 +197,7 @@
               <div class="tracklist" aria-label="Extraits audio de l'EP RAP SINGERZ">
                 <div class="tracklist-header">
                   <span>EXTRAITS AUDIO · PRÉ-ÉCOUTE</span>
-                  <span class="tracklist-hint" id="player-status">Cliquer pour écouter</span>
+                  <span class="tracklist-hint" id="player-status" role="status">Choisir un titre</span>
                 </div>
 
                 <div class="track-row" data-src="audio/sr001-01-stimmen.mp3">
@@ -282,11 +286,54 @@
       </svg>
     </div>
 
-    <!-- Section 03 : La Sustain -->
-    <section id="la-sustain" class="section">
+    <!-- Section 03 : Cahiers Sustain -->
+    <section id="cahiers" class="section cahiers-section" aria-labelledby="cahiers-title">
       <div class="container grid-2">
         <div class="section-meta">
           <span class="section-index">03</span>
+          <h2 id="cahiers-title">Cahiers Sustain</h2>
+          <div class="sustain-wave-vertical wave-v-cahiers" aria-hidden="true">
+            <svg viewBox="0 0 90 165" preserveAspectRatio="none">
+              <path d="M18,0 C42,42 12,84 44,126 C58,144 38,156 20,165 L21.5,165 C40,156 60.5,144 46,126 C14,84 44,42 19.6,0 Z" fill="currentColor" />
+            </svg>
+          </div>
+        </div>
+        <div class="section-body">
+          <p class="editorial-text">Les Cahiers Sustain prolongent l’écoute par une exploration des gestes de composition, des formes musicales et des matières sonores.</p>
+          <article class="cahier-feature">
+            <figure class="cahier-feature-figure">
+              <a href="/cahiers/stimmen/" aria-label="Lire le cahier Stimmen">
+                <img src="/cahiers/stimmen/figures/spectrogramme-apparition-voix.png" alt="Spectrogramme de la piste vocale de Stimmen, dans le passage d’apparition de la synthèse" loading="lazy" width="850" height="401" />
+              </a>
+              <figcaption>Stimmen · spectrogramme de la piste vocale</figcaption>
+            </figure>
+            <div class="cahier-feature-copy">
+              <p class="cahier-feature-meta">ANALYSE MUSICALE · SR001</p>
+              <h3><a href="/cahiers/stimmen/">Stimmen (For Y.)</a></h3>
+              <p class="cahier-feature-subtitle">Rythmes, voix et temporalités</p>
+              <p>Des cycles rythmiques de la musique arabe à la citation de <em>Stimmung</em> de Karlheinz Stockhausen.</p>
+              <div class="cahier-feature-links">
+                <a class="btn btn-outline" href="/cahiers/stimmen/">Lire et écouter</a>
+                <a class="cahier-all-link" href="/cahiers/">Tous les Cahiers</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Séparateur horizontal calligraphique léger -->
+    <div class="sustain-wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <path d="M0,24 C300,8 660,38 1000,18 C1200,7 1340,24 1440,20 L1440,21.5 C1340,26 1200,9.5 1000,20.5 C660,41 300,10.5 0,25.4 Z" fill="currentColor" />
+      </svg>
+    </div>
+
+    <!-- Section 04 : La Sustain -->
+    <section id="la-sustain" class="section section-tinted">
+      <div class="container grid-2">
+        <div class="section-meta">
+          <span class="section-index">04</span>
           <h2>La Sustain</h2>
           <div class="sustain-wave-vertical wave-v-events" aria-hidden="true">
             <svg viewBox="0 0 90 165" preserveAspectRatio="none">
@@ -314,11 +361,11 @@
       </svg>
     </div>
 
-    <!-- Section 04 : Sustain Podcast -->
-    <section id="podcast" class="section section-tinted">
+    <!-- Section 05 : Sustain Podcast -->
+    <section id="podcast" class="section">
       <div class="container grid-2">
         <div class="section-meta">
-          <span class="section-index">04</span>
+          <span class="section-index">05</span>
           <h2>Sustain Podcast</h2>
           <div class="sustain-wave-vertical wave-v3" aria-hidden="true">
             <svg viewBox="0 0 110 310" preserveAspectRatio="none">
@@ -364,11 +411,11 @@
       </svg>
     </div>
 
-    <!-- Section 05 : Actions & Association (mission secondaire en fin de parcours) -->
-    <section id="association" class="section">
+    <!-- Section 06 : Actions & Association (mission secondaire en fin de parcours) -->
+    <section id="association" class="section section-tinted">
       <div class="container grid-2">
         <div class="section-meta">
-          <span class="section-index">05</span>
+          <span class="section-index">06</span>
           <h2>Actions &amp; Association</h2>
           <div class="sustain-wave-vertical wave-v4 wave-escape-right" aria-hidden="true">
             <svg viewBox="0 0 1260 210" preserveAspectRatio="none">
@@ -428,7 +475,7 @@
     <div class="container">
       <div class="footer-top">
         <div>
-          <p class="footer-brand">SUSTAIN RECORDINGS</p>
+          <p class="footer-brand"><a href="/" aria-label="Accueil Sustain Recordings">SUSTAIN RECORDINGS</a></p>
           <p class="footer-sub">Label indépendant &amp; association culturelle — Rennes</p>
         </div>
 
@@ -479,6 +526,34 @@
 
   <script>
     (function () {
+      const header = document.querySelector(".site-header");
+      const button = document.getElementById("mobile-menu-toggle");
+      const nav = document.getElementById("primary-navigation");
+      if (!header || !button || !nav) return;
+      header.classList.add("mobile-menu-ready");
+      const mobile = window.matchMedia("(max-width: 920px)");
+      function setMenu(open) {
+        header.classList.toggle("is-menu-open", open);
+        button.setAttribute("aria-expanded", String(open));
+      }
+      button.addEventListener("click", function () {
+        setMenu(button.getAttribute("aria-expanded") !== "true");
+      });
+      nav.addEventListener("click", function (event) {
+        if (event.target.closest("a")) setMenu(false);
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+          setMenu(false);
+          button.focus();
+        }
+      });
+      if (mobile.addEventListener) mobile.addEventListener("change", function () { setMenu(false); });
+    })();
+  </script>
+
+  <script>
+    (function () {
       const rows = Array.from(document.querySelectorAll(".track-row"));
       const releaseCard = document.getElementById("release-sr001");
       const statusEl = document.getElementById("player-status");
@@ -500,7 +575,7 @@
           releaseCard.classList.toggle("is-release-playing", isPlaying);
         }
         if (statusEl) {
-          statusEl.textContent = isPlaying ? "Lecture en cours" : "Cliquer pour écouter";
+          statusEl.textContent = isPlaying ? "Lecture en cours" : "Choisir un titre";
         }
       }
 
