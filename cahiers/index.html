@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cahiers Sustain : analyses musicales, formes rythmiques et écritures du sonore.">
+  <title>Cahiers Sustain — Sustain Recordings</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Space+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .cahiers-header .header-inner{gap:1rem}
+    .cahiers-home-link{font-size:.87rem;color:var(--ink-muted);text-decoration:underline;text-underline-offset:.2em}
+    .cahiers-main{max-width:920px;margin:auto;padding:3.75rem 0 4.5rem}
+    .cahiers-intro{text-align:center;margin:0 auto 2.8rem;max-width:680px}
+    .cahiers-intro h1{font:400 clamp(3rem,7vw,5.25rem)/1.03 var(--font-serif);letter-spacing:-.03em;margin:0 0 .9rem}
+    .cahiers-intro p{font:400 clamp(1.2rem,2.4vw,1.55rem)/1.5 var(--font-serif);color:var(--ink-muted);margin:0}
+    .cahiers-item{display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);align-items:center;gap:2rem;padding:1.55rem 0;border-block:1px solid var(--border-strong)}
+    .cahiers-item figure{margin:0}
+    .cahiers-item img{display:block;width:100%;height:auto;max-width:270px;border:1px solid var(--border)}
+    .cahiers-item figcaption{font-size:.78rem;color:var(--ink-muted);margin-top:.35rem}
+    .cahiers-item-info{min-width:0}
+    .cahiers-item-meta{font:500 .8rem/1.5 var(--font-mono);letter-spacing:.09em;color:var(--accent-pictorial);margin:0 0 .5rem}
+    .cahiers-item h2{font:400 clamp(2.35rem,4vw,3.55rem)/1.1 var(--font-serif);letter-spacing:-.025em;margin:0}
+    .cahiers-item-subtitle{font:400 italic clamp(1.25rem,2.5vw,1.65rem)/1.3 var(--font-serif);color:var(--accent-pictorial);margin:.4rem 0 .75rem}
+    .cahiers-item-desc{margin:0 0 1.15rem;max-width:54ch}
+    .cahiers-footer{border-top:1px solid var(--border);padding:1.5rem 0;color:var(--ink-muted);font-size:.88rem;text-align:center}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--accent-pictorial);outline-offset:3px}
+    @media(max-width:640px){.cahiers-header .header-inner{flex-wrap:wrap;gap:.45rem;min-height:62px;padding:.7rem 0}.cahiers-header .mini-logo{max-width:157px;height:auto}.cahiers-home-link{font-size:.78rem}.cahiers-main{padding:2.6rem 0 3rem}.cahiers-intro{margin-bottom:1.7rem}.cahiers-item{grid-template-columns:1fr;gap:1.1rem;padding:1.1rem 0}.cahiers-item img{max-width:min(100%,230px)}.cahiers-item h2{font-size:2.5rem}}
+  </style>
+</head>
+<body>
+  <header class="site-header cahiers-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-mini" aria-label="Retour au site Sustain Recordings">
+        <img src="/assets/logo-sustain-wordmark-dark.png" alt="Sustain Recordings" class="mini-logo logo-for-light">
+        <img src="/assets/logo-sustain-wordmark-light.png" alt="Sustain Recordings" class="mini-logo logo-for-dark">
+      </a>
+      <a class="cahiers-home-link" href="/">Le label</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Basculer le mode clair ou sombre" aria-pressed="false"><span class="theme-dot"></span><span id="theme-label">Nuit</span></button>
+    </div>
+  </header>
+  <main class="container cahiers-main">
+    <section class="cahiers-intro">
+      <h1>Cahiers Sustain</h1>
+      <p>Un espace consacré aux écritures du sonore, aux démarches de composition et aux formes musicales explorées par le label.</p>
+    </section>
+    <article class="cahiers-item">
+      <figure><a href="/cahiers/stimmen/" aria-label="Lire le cahier Stimmen"><img src="/assets/sr001-rap-singerz-cover.jpg" alt="Pochette de l’EP RAP SINGERZ, par Trudy"></a><figcaption>SR001 · RAP SINGERZ — © Trudy</figcaption></figure>
+      <div class="cahiers-item-info">
+        <p class="cahiers-item-meta">ANALYSE MUSICALE · SR001</p>
+        <h2><a href="/cahiers/stimmen/">Stimmen (For Y.)</a></h2>
+        <p class="cahiers-item-subtitle">Rythmes, voix et temporalités</p>
+        <p class="cahiers-item-desc">Des cycles rythmiques de la musique arabe à la citation de <em>Stimmung</em> de Karlheinz Stockhausen.</p>
+        <a class="btn btn-outline" href="/cahiers/stimmen/">Lire et écouter</a>
+      </div>
+    </article>
+    <div class="sustain-wave-horizontal" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,12 C180,78 390,18 660,34 C910,49 1140,20 1440,24 L1440,26.2 C1140,22.8 910,54 660,38.5 C390,22.5 180,82 0,13.5 Z" fill="currentColor"/></svg></div>
+  </main>
+  <footer class="cahiers-footer"><a href="/">Sustain Recordings · Rennes</a></footer>
+  <script>
+    (()=>{const root=document.documentElement,b=document.getElementById('theme-toggle'),l=document.getElementById('theme-label');function apply(t){root.dataset.theme=t;l.textContent=t==='dark'?'Jour':'Nuit';b.setAttribute('aria-pressed',String(t==='dark'))}let saved;try{saved=localStorage.getItem('sr-theme')}catch(e){}apply(saved==='dark'?'dark':'light');b.addEventListener('click',()=>{let t=root.dataset.theme==='dark'?'light':'dark';apply(t);try{localStorage.setItem('sr-theme',t)}catch(e){}})})();
+  </script>
+</body>
+</html>
