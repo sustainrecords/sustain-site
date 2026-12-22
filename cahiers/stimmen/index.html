@@ -19,7 +19,7 @@
   <script defer src="mixer.js"></script>
   <script defer src="voice-data.js"></script>
   <script defer src="voice.js"></script>
-  <script defer src="resonance.js"></script>
+  <script defer src="resonance.js?v=20s-loop"></script>
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
@@ -489,13 +489,14 @@
               <div class="resonance-transport mixer-transport">
                 <button type="button" class="mix-play" id="resonance-play">Écouter</button>
                 <button type="button" class="mix-restart" id="resonance-reset">Début</button>
+                <button type="button" class="rhythm-loop" id="resonance-loop" aria-pressed="true">Boucle</button>
                 <div class="resonance-progress">
-                  <div class="mix-time"><span id="resonance-time">0:00 / 0:12</span></div>
-                  <progress id="resonance-progress" max="12" value="0" aria-label="Progression de l’écoute"></progress>
+                  <div class="mix-time"><span id="resonance-time">0:00 / 0:20</span></div>
+                  <progress id="resonance-progress" max="20" value="0" aria-label="Progression de l’écoute"></progress>
                 </div>
                 <label class="volume-label" for="resonance-volume">Volume<input type="range" min="0" max="1" step=".01" value=".7" id="resonance-volume"></label>
               </div>
-              <p class="mixer-status" id="resonance-status" role="status">Extrait de 12 secondes, pendant la coexistence des voix et de la synthèse.</p>
+              <p class="mixer-status" id="resonance-status" role="status">Extrait de 20 secondes, en boucle. Vous pouvez désactiver la répétition à tout moment.</p>
               <noscript><p class="fine">Cette expérience nécessite JavaScript.</p></noscript>
             </div>
             <p class="fine resonance-note">Ce que vous entendez provient de la composition elle-même : le filtre atténue les fréquences éloignées de 520 Hz, sans ajouter de note. Un léger ajustement de niveau rend la résonance plus audible. La proximité des deux sons apparaît alors plus nettement. Revenez au son d’origine pour retrouver leur timbre.</p>
