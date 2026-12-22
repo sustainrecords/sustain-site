@@ -397,24 +397,30 @@
           <div class="vocal-observation-copy">
             <h3>Un point de rencontre spectral.</h3>
             <p>Dans l’extrait d’apparition de la synthèse, le spectre moyen de la piste vocale présente un pic vers <strong>519 Hz</strong>, tandis que celui du synthétiseur culmine vers <strong>523 Hz</strong>. Cette proximité, autour du do aigu (environ 523 Hz), constitue une zone de résonance partagée, sans impliquer une identité exacte des deux sons.</p>
-            <p>La piste vocale contient également des composantes vers 174 et 262 Hz : leur troisième et leur deuxième partiels se situeraient respectivement vers 522 et 524 Hz. Le son de synthèse peut ainsi se fondre dans un tissu harmonique que la voix fait déjà entendre.</p>
+            <p>L’analyse séparée des deux voix permet de préciser cette rencontre : VOX1 présente notamment un pic dominant à <strong>261,5 Hz</strong>, tandis que VOX2 se structure autour de <strong>172–174 Hz</strong>. Le deuxième partiel de la première voix et le troisième de la seconde contribuent à la même région spectrale, autour de 520–523 Hz.</p>
           </div>
           <figure class="vocal-spectrum">
             <canvas id="voice-spectrum" role="img" aria-label="Spectres moyens comparés d’une voix et du synthétiseur, avec une zone commune autour de 520 hertz.">Les deux spectres présentent une composante autour de 520 Hz.</canvas>
             <figcaption class="fine">Spectres moyens d’une voix et du synthétiseur pendant leur coexistence. Intensités relatives, normalisées séparément.</figcaption>
           </figure>
         </div>
-        <aside class="spectral-hypothesis" aria-labelledby="hypothese-harmonique">
+        <aside class="spectral-hypothesis" aria-labelledby="recomposition-harmonique">
           <div>
-            <p class="eyebrow">Hypothèse à vérifier</p>
-            <h3 id="hypothese-harmonique">Un écho du spectre de <em>Stimmung</em> ?</h3>
-            <p>Le neuvième partiel fait partie du matériau harmonique de <em>Stimmung</em>. Si son si bémol grave est accordé à 58,27 Hz (accordage de référence à la = 440 Hz), ce partiel se situe à 524,4 Hz, très près de la région mesurée dans <em>Stimmen</em>.</p>
-            <p class="fine">Ce rapprochement est une piste d’analyse, non la preuve d’une filiation acoustique directe. Il faudrait identifier le passage et l’accordage de l’enregistrement samplé, puis établir ses éventuelles transpositions.</p>
+            <p class="eyebrow">Analyse du matériau vocal</p>
+            <h3 id="recomposition-harmonique">Une zone de résonance recomposée.</h3>
+            <p>Les archives d’échantillonnage renvoient à la version de <em>Stimmung</em> interprétée par Singcircle, sous la direction de Gregory Rose, en 1983. Les sessions Ableton de <em>Stimmen</em> révèlent un travail de transformation : la première voix est issue d’un fragment étiré dans le temps d’un facteur dix, tandis que la seconde alterne deux tranches dont l’une est abaissée d’un demi-ton. Les deux voix passent par un dispositif de correction de hauteur et de resynthèse vocale, avec pour référence un la à 440 Hz.</p>
+            <p class="fine">Dans l’échantillon préparé de VOX1, l’énergie dominante se situe déjà vers 515 Hz. Après traitement, une composante vers 261,5 Hz devient dominante. La synthèse, dans son clip d’arrangement transposé d’une octave vers l’aigu, culmine autour de 523 Hz.</p>
+            <p>Cette convergence rappelle le neuvième partiel du si bémol grave de <em>Stimmung</em> (524,4 Hz pour une fondamentale théorique à 58,27 Hz). Mais elle est aussi le résultat du réaccordage et du travail de synthèse : <em>Stimmen</em> ne reproduit pas à l’identique l’accord de Stockhausen, il recompose une zone de résonance à partir de la voix.</p>
+            <p class="fine">L’accordage réel des chanteurs varie : dans le modèle 3 de l’enregistrement archivé, les pics à 118,6 et 237,3 Hz, lus comme deuxième et quatrième partiels, situent la base harmonique locale autour de 59,3 Hz. Le si bémol à 58,27 Hz reste donc une référence théorique, et non une mesure de tous les passages samplés.</p>
+            <p class="fine vocal-reading-sources">Sources : <a href="https://www.hyperion-records.co.uk/dc.asp?dc=D_CDA66115" target="_blank" rel="noopener noreferrer">Singcircle / Gregory Rose, <em>Stimmung</em> (Hyperion, enregistrement de 1983)</a> · Sessions de composition et analyse des pistes isolées de <em>Stimmen</em>.</p>
           </div>
-          <div class="harmonic-equation" aria-label="Si bémol grave : 58,27 hertz multipliés par neuf égale 524,4 hertz ; pic de synthèse mesuré : environ 523 hertz.">
-            <div><span>Si bémol grave théorique</span><strong>58,27 <small>Hz</small></strong></div>
-            <b aria-hidden="true">× 9</b>
-            <div><span>Neuvième partiel</span><strong>524,4 <small>Hz</small></strong></div>
+          <div class="harmonic-equation" role="group" aria-label="Convergence théorique en tempérament égal : do à 261,6 hertz multiplié par deux, environ 523,3 hertz ; fa à 174,6 hertz multiplié par trois, environ 523,8 hertz. Le pic de synthèse observé se situe autour de 523 hertz.">
+            <div><span>Do théorique</span><strong>261,6 <small>Hz</small></strong></div>
+            <b aria-hidden="true">× 2</b>
+            <div><span>Deuxième partiel</span><strong>523,3 <small>Hz</small></strong></div>
+            <div><span>Fa théorique</span><strong>174,6 <small>Hz</small></strong></div>
+            <b aria-hidden="true">× 3</b>
+            <div><span>Troisième partiel</span><strong>523,8 <small>Hz</small></strong></div>
             <div class="harmonic-measure"><span>Pic de synthèse observé</span><strong>≈ 523 <small>Hz</small></strong></div>
           </div>
         </aside>
