@@ -16,7 +16,7 @@
   let active = false, loading = false, position = 0, clock = 0, token = 0, frame = 0;
   let loop = Boolean(loopButton);
   const intro = () => loop
-    ? "Extrait de 20 secondes, en boucle. Vous pouvez désactiver la répétition à tout moment."
+    ? "Extrait de 20 secondes. Répétition en boucle désactivable à tout moment."
     : "Extrait de 20 secondes, pendant la coexistence des voix et de la synthèse.";
   const now = () => {
     if (!active) return position;
@@ -155,12 +155,12 @@
       const tick = () => {
         if (!active || req !== token) return;
         const t = now(); paint(t);
-        if (!loop && t >= duration-.005) {stop(duration,"Fin de l’extrait. Vous pouvez changer de son et réécouter."); return;}
+        if (!loop && t >= duration-.005) {stop(duration,"Fin de l’extrait. La lecture peut être relancée."); return;}
         frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);
     } catch (e) {
-      if (req === token) stop(position, "Impossible de charger l’extrait. Réessayez en touchant Écouter.");
+      if (req === token) stop(position, "Impossible de charger l’extrait. La lecture peut être relancée.");
     }
   }
   modes.forEach(b => b.addEventListener("click", () => {
