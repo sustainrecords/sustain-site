@@ -10,23 +10,25 @@
   const play = $("#harmonic-play"), reset = $("#harmonic-reset"), volume = $("#harmonic-volume");
   const progress = $("#harmonic-progress"), time = $("#harmonic-time"), status = $("#harmonic-status");
   const pairStatus = $("#harmonic-pair-status");
+  const sequencePanel = $("#harmonic-sequence-panel"), columns = all("[data-harmonic-column]");
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
 
   // Pure fifth: 3:2, so the common partials have exactly the same frequencies.
   const fundamental = 58.27047, base = [.105,.060,.040,.027,.018,.013,.011,.009,.007];
   const emphasis = .19, stepDuration = 4, duration = 16;
   const voices = all("[data-harmonic-voice]").map((el,i) => {
-    const choices = [...el.querySelectorAll("[data-harmonic-choice]")];
+    const row = $(`[data-harmonic-sequence-voice="${i}"]`);
+    const choices = [...row.querySelectorAll("[data-harmonic-choice]")];
     return {el, frequency:fundamental*(i===0?1:1.5),
       bars:[...el.querySelectorAll("[data-harmonic-rank]")],
-      steps:[...el.querySelectorAll("[data-harmonic-step]")],
+      steps:[...row.querySelectorAll("[data-harmonic-step]")],
       choices, sequence:choices.map(el=>Number(el.value)), free:i===0?3:2,
       output:el.querySelector("output"), paintedRank:-1, paintedStep:-2};
   });
   let texture = "mono", mix = "both", mode = "libre", pos = 0, anchor = 0;
   let ctx, master, banks = [], active = false, loading = false;
-  let token = 0, frame = 0, timer = 0, nextStep = 0, paintedControls = "", paintedPair = "";
-  const normalMessage = "Sélection libre des partiels, ou succession de quatre résonances.";
+  let token = 0, frame = 0, timer = 0, nextStep = 0, paintedControls = "", paintedPair = "", paintedColumn=-2;
+  const normalMessage = "Les partiels peuvent être sélectionnés librement.";
   const rankGain = (n,rank) => base[n-1] + (n===rank?emphasis:0);
   const fmtHz = f => f.toFixed(1).replace(".",",") + " Hz";
   const fmt = t => "0:" + String(Math.floor(Math.max(0,t))).padStart(2,"0");
@@ -36,7 +38,7 @@
   const audible = i => texture==="mono"?i===0:mix==="both"||(i===0?mix==="bb":mix==="fa");
   // Two voices share headroom, with smoothed gain changes when switching solo/mix.
   const mixGain = i => audible(i)?(texture==="poly"&&mix==="both"?.72:1):0;
-  const stateText = () => active ? (mode==="sequence"?"Séquence en boucle.":"Son stable, partiels sélectionnables.") : normalMessage;
+  const stateText = () => mode==="sequence" ? (active?"Séquence en boucle.":"Séquence prête pour la lecture.") : (active?"Son stable, partiels sélectionnables.":normalMessage);
 
   function paint() {
     const t=elapsed(), step=mode==="sequence"?stepAt(t):-1;
@@ -50,6 +52,7 @@
       mixes.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.harmonicMix===mix)));
       voices.forEach((v,i)=>v.el.dataset.audible=String(audible(i)));
       reset.hidden=mode==="libre";
+      sequencePanel.hidden=mode==="libre";
       paintedControls=controls;
     }
     voices.forEach((v,i)=>{
@@ -77,8 +80,9 @@
         "Les partiels mis en relief diffèrent ; des fréquences communes restent présentes dans les deux sons.";
       paintedPair=pairKey;
     }
+    if(step!==paintedColumn){columns.forEach(e=>e.dataset.active=String(Number(e.dataset.harmonicColumn)===step));paintedColumn=step;}
     progress.style.width=(mode==="sequence"?100*t/duration:0)+"%";
-    time.textContent=mode==="sequence"?"Étape "+(step+1)+" / 4 · "+fmt(t)+" / "+fmt(duration):"Exploration libre";
+    time.textContent=mode==="sequence"?fmt(t)+" / "+fmt(duration):"Exploration libre";
     play.textContent=loading?"Chargement…":active?"Pause":"Écouter";
     play.disabled=loading;
     play.setAttribute("aria-label",loading?"Préparation du son":active?"Mettre la mélodie intérieure en pause":"Écouter la mélodie intérieure");
@@ -152,7 +156,7 @@
         try{oldMaster.disconnect();}catch(_){}
       },150);
     }
-    paint();status.textContent=message||normalMessage;
+    paint();status.textContent=message||stateText();
   }
   function pause() {if(active||loading)stop("Écoute en pause.");}
   async function start() {

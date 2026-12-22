@@ -97,3 +97,42 @@
   .harmonic-pairs button strong{font-size:.84rem}
   .harmonic-pairs button span{font-size:.72rem}
 }
+
+/* Séquence unique et disposition compacte : deux instruments toujours en regard. */
+.harmonic-lab #harmonic-sequence-panel[hidden]{display:none!important}
+.harmonic-sequence-panel{margin:.85rem 0 0;padding:.85rem 1rem;background:var(--bg);border:1px solid var(--line);min-width:0}
+.harmonic-sequence-panel p{font:.86rem/1.45 var(--sans);color:var(--muted);margin:0 0 .65rem}
+.harmonic-sequence-table{table-layout:fixed;border-collapse:separate;border-spacing:3px;width:100%;font:.85rem/1.4 var(--sans)}
+.harmonic-sequence-table th{color:var(--muted);font-weight:500;text-align:center;padding:.3rem .1rem}
+.harmonic-sequence-table th:first-child{width:3.1rem;text-align:left;padding-left:.2rem}
+.harmonic-sequence-table tbody th{color:var(--ink)}
+.harmonic-sequence-table th[data-active=true]{background:var(--aqsaq-soft);color:var(--accent)}
+.harmonic-sequence-table .harmonic-step{display:table-cell;padding:.2rem;background:var(--surface);vertical-align:middle}
+.harmonic-sequence-table .harmonic-step[data-active=true]{border-color:var(--accent);background:var(--aqsaq-soft)}
+.harmonic-sequence-table .harmonic-step select{min-width:0;max-width:100%;height:44px;font:500 .9rem var(--mono);padding:.2rem .35rem}
+.harmonic-sequence-table tr[data-harmonic-sequence-voice="1"] .harmonic-step[data-active=true]{border-color:var(--dawr-deep);background:var(--dawr-soft)}
+.harmonic-lab[data-texture=poly] .harmonic-voices{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.45rem,1.3vw,1.15rem)}
+@media(max-width:850px){
+  .harmonic-lab[data-texture=poly] .harmonic-spectrum-head{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem;align-items:start;padding:0}
+  .harmonic-lab[data-texture=poly] .harmonic-spectrum-head .harmonic-highlight{text-align:left}
+  .harmonic-lab[data-texture=poly] .harmonic-spectrum-head strong,.harmonic-lab[data-texture=poly] .harmonic-spectrum-head output{font-size:clamp(1.05rem,3.8vw,1.5rem);white-space:nowrap;letter-spacing:-.025em}
+  .harmonic-lab[data-texture=poly] .harmonic-spectrum-head small{font-size:.64rem}
+  .harmonic-lab[data-texture=poly] .harmonic-spectrum-head span{font-size:.72rem}
+  .harmonic-lab[data-texture=poly] .harmonic-bars{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:.7rem}
+  .harmonic-lab[data-texture=poly] .harmonic-bar{min-height:48px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:3px;padding:.2rem .2rem .25rem;border-color:var(--line);background:var(--surface)}
+  .harmonic-lab[data-texture=poly] .harmonic-bar[aria-pressed=true]{border-color:var(--voice-accent);background:var(--voice-soft)}
+  .harmonic-lab[data-texture=poly] .harmonic-meter{height:20px;min-height:14px;background:none;border-color:var(--line)}
+  .harmonic-lab[data-texture=poly] .harmonic-meter i{width:66%}
+  .harmonic-lab[data-texture=poly] .harmonic-axis{font-size:.67rem;flex-wrap:wrap;margin-top:.5rem;gap:.1rem}
+  .harmonic-lab[data-texture=poly] .harmonic-axis span:last-child{display:none}
+}
+@media(max-width:480px){
+  .harmonic-lab[data-texture=poly] .harmonic-spectrum{padding:.55rem .35rem;margin-top:.7rem;margin-bottom:.3rem}
+  .harmonic-lab[data-texture=poly] .harmonic-bars{gap:3px}
+  .harmonic-lab[data-texture=poly] .harmonic-bar{padding-inline:.1rem}
+  .harmonic-lab[data-texture=poly] .harmonic-spectrum-head strong,.harmonic-lab[data-texture=poly] .harmonic-spectrum-head output{font-size:clamp(1rem,3.8vw,1.2rem)}
+  .harmonic-sequence-panel{padding:.65rem .35rem}
+  .harmonic-sequence-table th:first-child{width:2.2rem}
+  .harmonic-sequence-table .harmonic-step{padding:.15rem}
+  .harmonic-sequence-table .harmonic-step select{padding:.15rem .1rem}
+}
