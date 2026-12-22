@@ -399,7 +399,8 @@
           <div class="vocal-observation-copy">
             <h3>Un point de rencontre spectral.</h3>
             <p>Dans l’extrait d’apparition de la synthèse, le spectre moyen de la piste vocale présente un pic vers <strong>519 Hz</strong>, tandis que celui du synthétiseur culmine vers <strong>523 Hz</strong>. Cette proximité, autour du do aigu (environ 523 Hz), constitue une zone de résonance partagée, sans impliquer une identité exacte des deux sons.</p>
-            <p>Les deux voix possèdent elles-mêmes des résonances qui se rejoignent : l’une présente une fréquence dominante proche d’un do (261,5 Hz), l’autre se structure autour d’un fa (172–174 Hz). Au-delà de la hauteur que l’on perçoit, un son contient d’autres fréquences, appelées harmoniques. Certaines des harmoniques de ces voix se retrouvent ainsi autour du même do aigu que le synthétiseur.</p>
+            <p>Les deux voix possèdent elles-mêmes des résonances qui se rejoignent : l’une présente une fréquence dominante proche d’un do (261,5 Hz), l’autre se structure autour d’un fa (172–174 Hz).</p>
+            <p>Un son musical n’est généralement pas constitué d’une seule fréquence. À sa fréquence fondamentale (le premier partiel) s’ajoutent d’autres fréquences, appelées <strong>partiels</strong>. Lorsque ces fréquences sont des multiples entiers de la fondamentale, on parle d’<strong>harmoniques</strong>. Ainsi, des sons de hauteurs différentes peuvent posséder des harmoniques très proches et créer entre eux une parenté de timbre.</p>
           </div>
           <figure class="vocal-spectrum">
             <canvas id="voice-spectrum" role="img" aria-label="Spectres moyens comparés d’une voix et du synthétiseur, avec une zone commune autour de 520 hertz.">Les deux spectres présentent une composante autour de 520 Hz.</canvas>
@@ -415,15 +416,76 @@
             <p class="fine">L’accordage réel des chanteurs varie au cours de l’enregistrement. Les valeurs théoriques du schéma donnent des repères pour comprendre ce rapprochement, sans supposer que toutes les fréquences coïncident exactement.</p>
             <p class="fine vocal-reading-sources">Enregistrement de référence : <a href="https://www.hyperion-records.co.uk/dc.asp?dc=D_CDA66115" target="_blank" rel="noopener noreferrer">Singcircle / Gregory Rose, <em>Stimmung</em> (Hyperion, 1983)</a>.</p>
           </div>
-          <div class="harmonic-equation" role="group" aria-label="Convergence théorique en tempérament égal : do à 261,6 hertz multiplié par deux, environ 523,3 hertz ; fa à 174,6 hertz multiplié par trois, environ 523,8 hertz. Le pic de synthèse observé se situe autour de 523 hertz.">
-            <div><span>Do théorique</span><strong>261,6 <small>Hz</small></strong></div>
-            <b aria-hidden="true">× 2</b>
-            <div><span>Deuxième partiel</span><strong>523,3 <small>Hz</small></strong></div>
-            <div><span>Fa théorique</span><strong>174,6 <small>Hz</small></strong></div>
-            <b aria-hidden="true">× 3</b>
-            <div><span>Troisième partiel</span><strong>523,8 <small>Hz</small></strong></div>
-            <div class="harmonic-measure"><span>Pic de synthèse observé</span><strong>≈ 523 <small>Hz</small></strong></div>
-          </div>
+          <figure class="vocal-spectrum" id="schema-partiels">
+            <h4 style="font:400 1.35rem/1.2 var(--serif);color:var(--ink);margin:0 0 .6rem">Des hauteurs différentes,<br>une résonance commune.</h4>
+            <svg viewBox="0 0 340 316" style="width:100%;height:auto;display:block" role="img" aria-labelledby="partiels-title partiels-desc" xmlns="http://www.w3.org/2000/svg">
+              <title id="partiels-title">Convergence des partiels autour de 523 hertz</title>
+              <desc id="partiels-desc">Sur un axe commun de fréquences, le deuxième partiel théorique du do à 261,6 Hz atteint 523,3 Hz ; le troisième partiel du fa à 174,6 Hz atteint 523,8 Hz ; le neuvième partiel du si bémol grave de Stimmung à 58,27 Hz atteint 524,4 Hz. Le point du synthétiseur de Stimmen correspond à un pic mesuré proche de 523 Hz. Les autres traits sont des repères théoriques, sans indication d’intensité.</desc>
+              <g font-family="var(--sans)">
+                <rect x="299.09" y="23" width="8.86" height="253" rx="1" fill="var(--dawr)" opacity=".18"/>
+                <line x1="303.79" y1="23" x2="303.79" y2="276" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 4"/>
+                <text x="324" y="15" font-size="13.5" font-weight="500" text-anchor="end" fill="var(--accent)">≈ 523 Hz</text>
+                <text x="14" y="34" font-size="11.5" font-weight="500" fill="var(--muted)"><tspan font-style="italic">Stimmen</tspan> · repères théoriques</text>
+                <text x="14" y="50" font-size="13.5" font-weight="500" fill="var(--ink)">Do · 261,6 Hz</text>
+                <text x="324" y="50" text-anchor="end" font-size="12.5" font-weight="500" fill="var(--accent)">523,3 Hz</text>
+                <line x1="14" y1="81" x2="324" y2="81" stroke="var(--line-strong)" stroke-width="1"/>
+                <line x1="158.83" y1="65" x2="158.83" y2="81" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+                <text x="158.83" y="95" text-anchor="middle" font-size="11.5" fill="var(--muted)">1</text>
+                <line x1="303.66" y1="65" x2="303.66" y2="81" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+                <text x="303.66" y="95" text-anchor="middle" font-size="11.5" fill="var(--accent)" font-weight="500">2</text>
+                <text x="14" y="108" font-size="13.5" font-weight="500" fill="var(--ink)">Fa · 174,6 Hz</text>
+                <text x="324" y="108" text-anchor="end" font-size="12.5" font-weight="500" fill="var(--accent)">523,8 Hz</text>
+                <line x1="14" y1="139" x2="324" y2="139" stroke="var(--line-strong)" stroke-width="1"/>
+                <line x1="110.66" y1="123" x2="110.66" y2="139" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+                <text x="110.66" y="153" text-anchor="middle" font-size="11.5" fill="var(--muted)">1</text>
+                <line x1="207.32" y1="123" x2="207.32" y2="139" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+                <text x="207.32" y="153" text-anchor="middle" font-size="11.5" fill="var(--muted)">2</text>
+                <line x1="303.98" y1="123" x2="303.98" y2="139" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+                <text x="303.98" y="153" text-anchor="middle" font-size="11.5" fill="var(--accent)" font-weight="500">3</text>
+                <text x="14" y="173" font-size="11.5" font-weight="500" fill="var(--muted)"><tspan font-style="italic">Stimmung</tspan> · repère théorique</text>
+                <text x="14" y="189" font-size="13.5" font-weight="500" fill="var(--ink)">Si♭ grave · 58,27 Hz</text>
+                <text x="324" y="189" text-anchor="end" font-size="12.5" font-weight="500" fill="var(--accent)">524,4 Hz</text>
+                <line x1="14" y1="220" x2="324" y2="220" stroke="var(--line-strong)" stroke-width="1"/>
+                <line x1="46.26" y1="204" x2="46.26" y2="220" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+                <text x="46.26" y="234" text-anchor="middle" font-size="11.5" fill="var(--muted)">1</text>
+                <line x1="78.51" y1="204" x2="78.51" y2="220" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+                <text x="78.51" y="234" text-anchor="middle" font-size="11.5" fill="var(--muted)">2</text>
+                <line x1="110.77" y1="204" x2="110.77" y2="220" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+                <text x="110.77" y="234" text-anchor="middle" font-size="11.5" fill="var(--muted)">3</text>
+                <line x1="143.03" y1="204" x2="143.03" y2="220" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+                <text x="143.03" y="234" text-anchor="middle" font-size="11.5" fill="var(--muted)">4</text>
+                <line x1="175.28" y1="204" x2="175.28" y2="220" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+                <text x="175.28" y="234" text-anchor="middle" font-size="11.5" fill="var(--muted)">5</text>
+                <line x1="207.54" y1="204" x2="207.54" y2="220" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+                <text x="207.54" y="234" text-anchor="middle" font-size="11.5" fill="var(--muted)">6</text>
+                <line x1="239.80" y1="204" x2="239.80" y2="220" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+                <text x="239.80" y="234" text-anchor="middle" font-size="11.5" fill="var(--muted)">7</text>
+                <line x1="272.05" y1="204" x2="272.05" y2="220" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+                <text x="272.05" y="234" text-anchor="middle" font-size="11.5" fill="var(--muted)">8</text>
+                <line x1="304.31" y1="204" x2="304.31" y2="220" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+                <text x="304.31" y="234" text-anchor="middle" font-size="11.5" fill="var(--accent)" font-weight="500">9</text>
+                <text x="14" y="256" font-size="13.5" font-weight="500" fill="var(--ink)">Synthétiseur de <tspan font-style="italic">Stimmen</tspan></text>
+                <text x="324" y="256" text-anchor="end" font-size="12.5" font-weight="500" fill="var(--accent)">≈ 523 Hz</text>
+                <line x1="14" y1="276" x2="324" y2="276" stroke="var(--line-strong)" stroke-width="1"/>
+                <circle cx="303.52" cy="276" r="4.3" fill="var(--accent)"/>
+                <line x1="14.00" y1="285" x2="14.00" y2="289" stroke="var(--line-strong)"/>
+                <text x="14.00" y="304" font-size="11" text-anchor="start" fill="var(--muted)">0</text>
+                <line x1="69.36" y1="285" x2="69.36" y2="289" stroke="var(--line-strong)"/>
+                <text x="69.36" y="304" font-size="11" text-anchor="middle" fill="var(--muted)">100</text>
+                <line x1="124.71" y1="285" x2="124.71" y2="289" stroke="var(--line-strong)"/>
+                <text x="124.71" y="304" font-size="11" text-anchor="middle" fill="var(--muted)">200</text>
+                <line x1="180.07" y1="285" x2="180.07" y2="289" stroke="var(--line-strong)"/>
+                <text x="180.07" y="304" font-size="11" text-anchor="middle" fill="var(--muted)">300</text>
+                <line x1="235.43" y1="285" x2="235.43" y2="289" stroke="var(--line-strong)"/>
+                <text x="235.43" y="304" font-size="11" text-anchor="middle" fill="var(--muted)">400</text>
+                <line x1="290.79" y1="285" x2="290.79" y2="289" stroke="var(--line-strong)"/>
+                <text x="290.79" y="304" font-size="11" text-anchor="middle" fill="var(--muted)">500</text>
+                <line x1="14" y1="285" x2="324" y2="285" stroke="var(--line-strong)" stroke-width="1"/>
+                <text x="324" y="304" font-size="11" text-anchor="end" fill="var(--muted)">Hz</text>
+              </g>
+            </svg>
+            <figcaption class="fine">Les traits figurent les harmoniques théoriques et les chiffres indiquent leur rang (1 = fondamentale), non leur intensité. La zone bleue souligne leur proximité ; le point du synthétiseur représente le pic réellement mesuré.</figcaption>
+          </figure>
         </aside>
         <div class="vocal-listening" id="ecoute-voix">
           <h3>Laboratoire d’écoute — voix et synthèse</h3>
