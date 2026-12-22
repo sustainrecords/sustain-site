@@ -14,14 +14,14 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="resonance.css">
-  <link rel="stylesheet" href="harmonics.css?v=1">
+  <link rel="stylesheet" href="harmonics.css?v=2">
   <script defer src="script.js"></script>
   <script defer src="rhythm.js"></script>
   <script defer src="mixer.js"></script>
   <script defer src="voice-data.js"></script>
   <script defer src="voice.js"></script>
   <script defer src="resonance.js?v=20s-editorial"></script>
-  <script defer src="harmonics.js?v=1"></script>
+  <script defer src="harmonics.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
@@ -369,6 +369,113 @@
             <p>Il ne s’agit pas de reproduire les techniques vocales de Stockhausen, mais de prolonger, dans le contexte des musiques électroniques, une interrogation sur la perception du son. Alors que les cycles rythmiques explorent les déplacements des accents dans le temps, cette seconde recherche porte sur les passages entre deux matières sonores.</p>
           </div>
         </div>
+        <article class="resonance-lab harmonic-lab" id="melodie-interieure" aria-labelledby="harmonic-title">
+          <div class="resonance-intro">
+            <h3 id="harmonic-title">Une mélodie à l’intérieur d’une note.</h3>
+            <div class="harmonic-intro-copy">
+            <p>Un son musical n’est généralement pas constitué d’une seule fréquence. À sa fréquence fondamentale (le premier partiel) s’ajoutent d’autres fréquences, appelées <strong>partiels</strong>. Lorsque ces fréquences sont des multiples entiers de la fondamentale, on parle d’<strong>harmoniques</strong>. Ainsi, des sons de hauteurs différentes peuvent posséder des harmoniques très proches et créer entre eux une parenté de timbre.</p>
+              <p>Dans un champ harmonique stable, le timbre se transforme lorsque certaines fréquences prennent le dessus. La succession des partiels mis en relief fait apparaître une forme de mélodie intérieure. Une seconde fondamentale, à la quinte du si bémol, permet d’étendre cette expérience à deux voix.</p>
+            </div>
+          </div>
+          <div class="resonance-console harmonic-console">
+            <div class="harmonic-controls">
+              <div class="harmonic-modes" role="group" aria-label="Nombre de voix">
+                <button type="button" data-harmonic-texture="mono" aria-pressed="true">Monophonie · 1 voix</button>
+                <button type="button" data-harmonic-texture="poly" aria-pressed="false">Polyphonie · 2 voix</button>
+              </div>
+              <div class="harmonic-modes" role="group" aria-label="Mode d’écoute">
+                <button type="button" data-harmonic-mode="libre" aria-pressed="true">Exploration libre</button>
+                <button type="button" data-harmonic-mode="sequence" aria-pressed="false">Séquence en boucle</button>
+              </div>
+            </div>
+            <div class="harmonic-mix" data-poly-only hidden role="group" aria-label="Voix à entendre">
+              <span>Écoute</span>
+              <button type="button" data-harmonic-mix="bb" aria-pressed="false">Si♭ seul</button>
+              <button type="button" data-harmonic-mix="fa" aria-pressed="false">Fa seul</button>
+              <button type="button" data-harmonic-mix="both" aria-pressed="true">Si♭ + Fa</button>
+            </div>
+            <div class="harmonic-transport mixer-transport">
+              <button type="button" class="mix-play" id="harmonic-play">Écouter</button>
+              <button type="button" class="mix-restart" id="harmonic-reset" hidden>Début</button>
+              <span class="harmonic-time" id="harmonic-time">Exploration libre</span>
+              <label class="volume-label" for="harmonic-volume">Volume<input type="range" min="0" max="1" step=".01" value=".70" id="harmonic-volume"></label>
+            </div>
+            <div class="harmonic-sequence-progress" aria-hidden="true"><i id="harmonic-progress"></i></div>
+            <div class="harmonic-voices">
+              <section class="harmonic-voice" data-harmonic-voice="0" aria-label="Voix Si♭">
+                <div class="harmonic-spectrum">
+                  <div class="harmonic-spectrum-head">
+                    <div><span>Fondamentale stable</span><strong>Si♭ · 58,27 <small>Hz</small></strong></div>
+                    <div class="harmonic-highlight"><span>Partiel mis en relief</span><output id="harmonic-current" aria-live="polite">3 · 174,8 Hz</output></div>
+                  </div>
+                  <div class="harmonic-bars" role="group" aria-label="Partiels de la voix Si♭">
+                    <button type="button" class="harmonic-bar" data-harmonic-rank="1" aria-pressed="false" aria-label="Si♭, partiel 1 : 58,3 Hz, fondamentale"><span class="harmonic-meter" aria-hidden="true"><i style="--level:33%"></i></span><span class="harmonic-rank">1</span></button>
+                    <button type="button" class="harmonic-bar" data-harmonic-rank="2" aria-pressed="false" aria-label="Si♭, partiel 2 : 116,5 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:19%"></i></span><span class="harmonic-rank">2</span></button>
+                    <button type="button" class="harmonic-bar" data-harmonic-rank="3" data-common aria-pressed="true" aria-label="Si♭, partiel 3 : 174,8 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:72%"></i></span><span class="harmonic-rank">3</span></button>
+                    <button type="button" class="harmonic-bar" data-harmonic-rank="4" aria-pressed="false" aria-label="Si♭, partiel 4 : 233,1 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:8%"></i></span><span class="harmonic-rank">4</span></button>
+                    <button type="button" class="harmonic-bar" data-harmonic-rank="5" aria-pressed="false" aria-label="Si♭, partiel 5 : 291,4 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:6%"></i></span><span class="harmonic-rank">5</span></button>
+                    <button type="button" class="harmonic-bar" data-harmonic-rank="6" data-common aria-pressed="false" aria-label="Si♭, partiel 6 : 349,6 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:4%"></i></span><span class="harmonic-rank">6</span></button>
+                    <button type="button" class="harmonic-bar" data-harmonic-rank="7" aria-pressed="false" aria-label="Si♭, partiel 7 : 407,9 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:3%"></i></span><span class="harmonic-rank">7</span></button>
+                    <button type="button" class="harmonic-bar" data-harmonic-rank="8" aria-pressed="false" aria-label="Si♭, partiel 8 : 466,2 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:3%"></i></span><span class="harmonic-rank">8</span></button>
+                    <button type="button" class="harmonic-bar" data-harmonic-rank="9" data-common aria-pressed="false" aria-label="Si♭, partiel 9 : 524,4 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:2%"></i></span><span class="harmonic-rank">9</span></button>
+                  </div>
+                  <div class="harmonic-axis"><span>1 · fondamentale</span><span>Rang des partiels</span></div>
+                </div>
+                <div class="harmonic-sequence">
+                  <div class="harmonic-sequence-head"><h4>Séquence Si♭</h4><span>4 étapes · 16 secondes · boucle</span></div>
+                  <div class="harmonic-steps" role="group" aria-label="Composition de la séquence Si♭">
+                    <label class="harmonic-step" data-harmonic-step="0"><span>Étape 1</span><select data-harmonic-choice="0" aria-label="Si♭, partiel de l’étape 1"><option value="1">Partiel 1</option><option value="2">Partiel 2</option><option value="3" selected>Partiel 3</option><option value="4">Partiel 4</option><option value="5">Partiel 5</option><option value="6">Partiel 6</option><option value="7">Partiel 7</option><option value="8">Partiel 8</option><option value="9">Partiel 9</option></select></label>
+                    <label class="harmonic-step" data-harmonic-step="1"><span>Étape 2</span><select data-harmonic-choice="1" aria-label="Si♭, partiel de l’étape 2"><option value="1">Partiel 1</option><option value="2">Partiel 2</option><option value="3">Partiel 3</option><option value="4">Partiel 4</option><option value="5" selected>Partiel 5</option><option value="6">Partiel 6</option><option value="7">Partiel 7</option><option value="8">Partiel 8</option><option value="9">Partiel 9</option></select></label>
+                    <label class="harmonic-step" data-harmonic-step="2"><span>Étape 3</span><select data-harmonic-choice="2" aria-label="Si♭, partiel de l’étape 3"><option value="1">Partiel 1</option><option value="2">Partiel 2</option><option value="3">Partiel 3</option><option value="4">Partiel 4</option><option value="5">Partiel 5</option><option value="6">Partiel 6</option><option value="7" selected>Partiel 7</option><option value="8">Partiel 8</option><option value="9">Partiel 9</option></select></label>
+                    <label class="harmonic-step" data-harmonic-step="3"><span>Étape 4</span><select data-harmonic-choice="3" aria-label="Si♭, partiel de l’étape 4"><option value="1">Partiel 1</option><option value="2">Partiel 2</option><option value="3">Partiel 3</option><option value="4">Partiel 4</option><option value="5">Partiel 5</option><option value="6">Partiel 6</option><option value="7">Partiel 7</option><option value="8">Partiel 8</option><option value="9" selected>Partiel 9</option></select></label>
+                  </div>
+                </div>
+              </section>
+              <section class="harmonic-voice" data-harmonic-voice="1" aria-label="Voix Fa" hidden data-poly-only>
+                <div class="harmonic-spectrum">
+                  <div class="harmonic-spectrum-head">
+                    <div><span>Fondamentale stable</span><strong>Fa · 87,41 <small>Hz</small></strong></div>
+                    <div class="harmonic-highlight"><span>Partiel mis en relief</span><output id="harmonic-current-fa" aria-live="polite">2 · 174,8 Hz</output></div>
+                  </div>
+                  <div class="harmonic-bars" role="group" aria-label="Partiels de la voix Fa">
+                    <button type="button" class="harmonic-bar" data-harmonic-rank="1" aria-pressed="false" aria-label="Fa, partiel 1 : 87,4 Hz, fondamentale"><span class="harmonic-meter" aria-hidden="true"><i style="--level:33%"></i></span><span class="harmonic-rank">1</span></button>
+                    <button type="button" class="harmonic-bar" data-harmonic-rank="2" data-common aria-pressed="true" aria-label="Fa, partiel 2 : 174,8 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:78%"></i></span><span class="harmonic-rank">2</span></button>
+                    <button type="button" class="harmonic-bar" data-harmonic-rank="3" aria-pressed="false" aria-label="Fa, partiel 3 : 262,2 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:13%"></i></span><span class="harmonic-rank">3</span></button>
+                    <button type="button" class="harmonic-bar" data-harmonic-rank="4" data-common aria-pressed="false" aria-label="Fa, partiel 4 : 349,6 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:8%"></i></span><span class="harmonic-rank">4</span></button>
+                    <button type="button" class="harmonic-bar" data-harmonic-rank="5" aria-pressed="false" aria-label="Fa, partiel 5 : 437,0 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:6%"></i></span><span class="harmonic-rank">5</span></button>
+                    <button type="button" class="harmonic-bar" data-harmonic-rank="6" data-common aria-pressed="false" aria-label="Fa, partiel 6 : 524,4 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:4%"></i></span><span class="harmonic-rank">6</span></button>
+                    <button type="button" class="harmonic-bar" data-harmonic-rank="7" aria-pressed="false" aria-label="Fa, partiel 7 : 611,8 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:3%"></i></span><span class="harmonic-rank">7</span></button>
+                    <button type="button" class="harmonic-bar" data-harmonic-rank="8" aria-pressed="false" aria-label="Fa, partiel 8 : 699,2 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:3%"></i></span><span class="harmonic-rank">8</span></button>
+                    <button type="button" class="harmonic-bar" data-harmonic-rank="9" aria-pressed="false" aria-label="Fa, partiel 9 : 786,7 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:2%"></i></span><span class="harmonic-rank">9</span></button>
+                  </div>
+                  <div class="harmonic-axis"><span>1 · fondamentale</span><span>Rang des partiels</span></div>
+                </div>
+                <div class="harmonic-sequence">
+                  <div class="harmonic-sequence-head"><h4>Séquence Fa</h4><span>4 étapes · 16 secondes · boucle</span></div>
+                  <div class="harmonic-steps" role="group" aria-label="Composition de la séquence Fa">
+                    <label class="harmonic-step" data-harmonic-step="0"><span>Étape 1</span><select data-harmonic-choice="0" aria-label="Fa, partiel de l’étape 1"><option value="1">Partiel 1</option><option value="2" selected>Partiel 2</option><option value="3">Partiel 3</option><option value="4">Partiel 4</option><option value="5">Partiel 5</option><option value="6">Partiel 6</option><option value="7">Partiel 7</option><option value="8">Partiel 8</option><option value="9">Partiel 9</option></select></label>
+                    <label class="harmonic-step" data-harmonic-step="1"><span>Étape 2</span><select data-harmonic-choice="1" aria-label="Fa, partiel de l’étape 2"><option value="1">Partiel 1</option><option value="2">Partiel 2</option><option value="3" selected>Partiel 3</option><option value="4">Partiel 4</option><option value="5">Partiel 5</option><option value="6">Partiel 6</option><option value="7">Partiel 7</option><option value="8">Partiel 8</option><option value="9">Partiel 9</option></select></label>
+                    <label class="harmonic-step" data-harmonic-step="2"><span>Étape 3</span><select data-harmonic-choice="2" aria-label="Fa, partiel de l’étape 3"><option value="1">Partiel 1</option><option value="2">Partiel 2</option><option value="3">Partiel 3</option><option value="4" selected>Partiel 4</option><option value="5">Partiel 5</option><option value="6">Partiel 6</option><option value="7">Partiel 7</option><option value="8">Partiel 8</option><option value="9">Partiel 9</option></select></label>
+                    <label class="harmonic-step" data-harmonic-step="3"><span>Étape 4</span><select data-harmonic-choice="3" aria-label="Fa, partiel de l’étape 4"><option value="1">Partiel 1</option><option value="2">Partiel 2</option><option value="3">Partiel 3</option><option value="4">Partiel 4</option><option value="5">Partiel 5</option><option value="6" selected>Partiel 6</option><option value="7">Partiel 7</option><option value="8">Partiel 8</option><option value="9">Partiel 9</option></select></label>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <div class="harmonic-common" data-poly-only hidden>
+              <div class="harmonic-sequence-head"><h4>Des partiels en commun</h4><span>Quinte pure · rapport 3:2</span></div>
+              <p>Le si bémol et le fa possèdent des harmoniques de fréquence identique. Les rangs soulignés signalent ces partiels communs. Chaque paire peut être mise en relief simultanément dans les deux voix.</p>
+              <div class="harmonic-pairs" role="group" aria-label="Paires de partiels communs">
+                <button type="button" data-harmonic-pair="1" aria-pressed="true"><strong>174,8 Hz</strong><span>Si♭ 3 · Fa 2</span></button>
+                <button type="button" data-harmonic-pair="2" aria-pressed="false"><strong>349,6 Hz</strong><span>Si♭ 6 · Fa 4</span></button>
+                <button type="button" data-harmonic-pair="3" aria-pressed="false"><strong>524,4 Hz</strong><span>Si♭ 9 · Fa 6</span></button>
+              </div>
+              <p class="harmonic-pair-status" id="harmonic-pair-status">Les deux résonances mises en relief coïncident à 174,8 Hz.</p>
+            </div>
+            <p class="mixer-status" id="harmonic-status" role="status">Sélection libre des partiels, ou succession de quatre résonances.</p>
+            <noscript><p class="fine">Cette expérience nécessite JavaScript.</p></noscript>
+          </div>
+          <p class="fine resonance-note">Illustration acoustique originale par synthèse additive, à partir de la fondamentale théorique de <em>Stimmung</em>. Les fréquences demeurent fixes ; seule leur intensité relative évolue. Le fa est accordé à la quinte pure pour faire coïncider exactement certains partiels. Il ne s’agit pas d’une reconstitution de l’accord de l’œuvre.</p>
+        </article>
         <div class="vocal-transition" aria-label="Schéma de principe : du son de synthèse à la voix, puis retour au son de synthèse.">
           <div class="vocal-transition-labels"><span>Son de synthèse</span><span>Voix</span><span>Son de synthèse</span></div>
           <div class="vocal-transition-line" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -377,7 +484,7 @@
         <article class="vocal-depth" aria-labelledby="stimmung-analysis">
           <div class="vocal-depth-intro">
             <h3 id="stimmung-analysis">De la voix au spectre.</h3>
-            <p>La citation de <em>Stimmung</em> ne constitue pas seulement un emprunt de matière sonore. Elle ouvre un espace de dialogue avec une conception du son dans laquelle la transformation du timbre devient elle-même un principe de composition.</p>
+            <p>La transformation des partiels au sein d’une même structure éclaire le rôle de la citation de <em>Stimmung</em>, qui ne constitue pas seulement un emprunt de matière sonore. Elle ouvre un espace de dialogue avec une conception du son dans laquelle la transformation du timbre devient elle-même un principe de composition.</p>
           </div>
           <div class="vocal-parallel">
             <div class="vocal-parallel-side">
@@ -402,7 +509,6 @@
             <h3>Un point de rencontre spectral.</h3>
             <p>Dans l’extrait d’apparition de la synthèse, le spectre moyen de la piste vocale présente un pic vers <strong>519 Hz</strong>, tandis que celui du synthétiseur culmine vers <strong>523 Hz</strong>. Cette proximité, autour du do aigu (environ 523 Hz), constitue une zone de résonance partagée, sans impliquer une identité exacte des deux sons.</p>
             <p>Les deux voix possèdent elles-mêmes des résonances qui se rejoignent : l’une présente une fréquence dominante proche d’un do (261,5 Hz), l’autre se structure autour d’un fa (172–174 Hz).</p>
-            <p>Un son musical n’est généralement pas constitué d’une seule fréquence. À sa fréquence fondamentale (le premier partiel) s’ajoutent d’autres fréquences, appelées <strong>partiels</strong>. Lorsque ces fréquences sont des multiples entiers de la fondamentale, on parle d’<strong>harmoniques</strong>. Ainsi, des sons de hauteurs différentes peuvent posséder des harmoniques très proches et créer entre eux une parenté de timbre.</p>
           </div>
           <figure class="vocal-spectrum">
             <canvas id="voice-spectrum" role="img" aria-label="Spectres moyens comparés d’une voix et du synthétiseur, avec une zone commune autour de 520 hertz.">Les deux spectres présentent une composante autour de 520 Hz.</canvas>
@@ -566,55 +672,6 @@
             <p class="fine resonance-note">Le matériau sonore provient de la composition elle-même. Le filtre atténue les fréquences éloignées de 520 Hz, sans ajouter de note. Un léger ajustement de niveau rend la résonance plus audible. Le retour au son d’origine permet de retrouver la singularité du timbre de chacune des deux matières sonores.</p>
           </article>
 
-          <article class="resonance-lab harmonic-lab" id="melodie-interieure" aria-labelledby="harmonic-title">
-            <div class="resonance-intro">
-              <h3 id="harmonic-title">Une mélodie à l’intérieur d’une note.</h3>
-              <p>Dans un champ harmonique stable, le timbre se transforme lorsque certaines fréquences prennent le dessus. Ce modèle sonore repose sur un si bémol grave : la fondamentale demeure, tandis que différents partiels émergent à la surface du son. Leur succession fait apparaître une forme de mélodie intérieure.</p>
-            </div>
-            <div class="resonance-console harmonic-console">
-              <div class="harmonic-modes" role="group" aria-label="Mode d’écoute">
-                <button type="button" data-harmonic-mode="libre" aria-pressed="true">Exploration libre</button>
-                <button type="button" data-harmonic-mode="sequence" aria-pressed="false">Séquence en boucle</button>
-              </div>
-              <div class="harmonic-spectrum">
-                <div class="harmonic-spectrum-head">
-                  <div><span>Fondamentale stable</span><strong>Si♭ · 58,27 <small>Hz</small></strong></div>
-                  <div class="harmonic-highlight"><span>Partiel mis en relief</span><output id="harmonic-current" aria-live="polite">3 · 174,8 Hz</output></div>
-                </div>
-                <div class="harmonic-bars" role="group" aria-label="Sélection des partiels harmoniques">
-                  <button type="button" class="harmonic-bar" data-harmonic-rank="1" aria-pressed="false" aria-label="Partiel 1 : 58,3 Hz, fondamentale"><span class="harmonic-meter" aria-hidden="true"><i style="--level:33%"></i></span><span class="harmonic-rank">1</span></button>
-                  <button type="button" class="harmonic-bar" data-harmonic-rank="2" aria-pressed="false" aria-label="Partiel 2 : 116,5 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:19%"></i></span><span class="harmonic-rank">2</span></button>
-                  <button type="button" class="harmonic-bar" data-harmonic-rank="3" aria-pressed="true" aria-label="Partiel 3 : 174,8 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:72%"></i></span><span class="harmonic-rank">3</span></button>
-                  <button type="button" class="harmonic-bar" data-harmonic-rank="4" aria-pressed="false" aria-label="Partiel 4 : 233,1 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:8%"></i></span><span class="harmonic-rank">4</span></button>
-                  <button type="button" class="harmonic-bar" data-harmonic-rank="5" aria-pressed="false" aria-label="Partiel 5 : 291,4 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:6%"></i></span><span class="harmonic-rank">5</span></button>
-                  <button type="button" class="harmonic-bar" data-harmonic-rank="6" aria-pressed="false" aria-label="Partiel 6 : 349,6 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:4%"></i></span><span class="harmonic-rank">6</span></button>
-                  <button type="button" class="harmonic-bar" data-harmonic-rank="7" aria-pressed="false" aria-label="Partiel 7 : 407,9 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:3%"></i></span><span class="harmonic-rank">7</span></button>
-                  <button type="button" class="harmonic-bar" data-harmonic-rank="8" aria-pressed="false" aria-label="Partiel 8 : 466,2 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:3%"></i></span><span class="harmonic-rank">8</span></button>
-                  <button type="button" class="harmonic-bar" data-harmonic-rank="9" aria-pressed="false" aria-label="Partiel 9 : 524,4 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:2%"></i></span><span class="harmonic-rank">9</span></button>
-                </div>
-                <div class="harmonic-axis"><span>1 · fondamentale</span><span>Rang des partiels</span></div>
-              </div>
-              <div class="harmonic-sequence">
-                <div class="harmonic-sequence-head"><h4>Séquence harmonique</h4><span>4 étapes · 16 secondes · boucle</span></div>
-                <div class="harmonic-steps" role="group" aria-label="Composition de la séquence">
-                  <label class="harmonic-step" data-harmonic-step="0"><span>Étape 1</span><select data-harmonic-choice="0" aria-label="Partiel de l’étape 1"><option value="1">Partiel 1</option><option value="2">Partiel 2</option><option value="3" selected>Partiel 3</option><option value="4">Partiel 4</option><option value="5">Partiel 5</option><option value="6">Partiel 6</option><option value="7">Partiel 7</option><option value="8">Partiel 8</option><option value="9">Partiel 9</option></select></label>
-                  <label class="harmonic-step" data-harmonic-step="1"><span>Étape 2</span><select data-harmonic-choice="1" aria-label="Partiel de l’étape 2"><option value="1">Partiel 1</option><option value="2">Partiel 2</option><option value="3">Partiel 3</option><option value="4">Partiel 4</option><option value="5" selected>Partiel 5</option><option value="6">Partiel 6</option><option value="7">Partiel 7</option><option value="8">Partiel 8</option><option value="9">Partiel 9</option></select></label>
-                  <label class="harmonic-step" data-harmonic-step="2"><span>Étape 3</span><select data-harmonic-choice="2" aria-label="Partiel de l’étape 3"><option value="1">Partiel 1</option><option value="2">Partiel 2</option><option value="3">Partiel 3</option><option value="4">Partiel 4</option><option value="5">Partiel 5</option><option value="6">Partiel 6</option><option value="7" selected>Partiel 7</option><option value="8">Partiel 8</option><option value="9">Partiel 9</option></select></label>
-                  <label class="harmonic-step" data-harmonic-step="3"><span>Étape 4</span><select data-harmonic-choice="3" aria-label="Partiel de l’étape 4"><option value="1">Partiel 1</option><option value="2">Partiel 2</option><option value="3">Partiel 3</option><option value="4">Partiel 4</option><option value="5">Partiel 5</option><option value="6">Partiel 6</option><option value="7">Partiel 7</option><option value="8">Partiel 8</option><option value="9" selected>Partiel 9</option></select></label>
-                </div>
-                <div class="harmonic-sequence-progress" aria-hidden="true"><i id="harmonic-progress"></i></div>
-              </div>
-              <div class="harmonic-transport mixer-transport">
-                <button type="button" class="mix-play" id="harmonic-play">Écouter</button>
-                <button type="button" class="mix-restart" id="harmonic-reset">Début</button>
-                <span class="harmonic-time" id="harmonic-time">Exploration libre</span>
-                <label class="volume-label" for="harmonic-volume">Volume<input type="range" min="0" max="1" step=".01" value=".70" id="harmonic-volume"></label>
-              </div>
-              <p class="mixer-status" id="harmonic-status" role="status">Sélection libre des partiels, ou succession de quatre résonances.</p>
-              <noscript><p class="fine">Cette expérience nécessite JavaScript.</p></noscript>
-            </div>
-            <p class="fine resonance-note">Illustration acoustique originale par synthèse additive, à partir de la fondamentale théorique de <em>Stimmung</em>. Les fréquences demeurent fixes ; seule leur intensité relative évolue. Le dispositif prolonge le parallèle avec <em>Stimmen</em> : le mouvement naît à l’intérieur d’une structure stable, dans le temps comme dans le timbre.</p>
-          </article>
         </div>
       </div>
     </section>
