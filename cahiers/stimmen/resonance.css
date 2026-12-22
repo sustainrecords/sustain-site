@@ -1,0 +1,32 @@
+/* Le laboratoire de résonance reprend les couleurs et la typographie des Cahiers. */
+.quote-reference{color:var(--accent);text-decoration:underline;text-underline-offset:.18em}
+#source-cott:target{color:var(--ink);background:var(--aqsaq-soft);outline:4px solid var(--aqsaq-soft)}
+.resonance-lab{margin-top:2rem;padding-top:1.75rem;border-top:1px solid var(--line);min-width:0}
+.resonance-intro{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:2.4rem;align-items:start;margin-bottom:1.2rem}
+.resonance-intro h3{font:400 clamp(1.7rem,3vw,2.4rem)/1.15 var(--serif)}
+.resonance-intro p{font:400 clamp(1.15rem,1.6vw,1.32rem)/1.55 var(--serif)}
+.resonance-console{min-width:0;padding:1.25rem 1.5rem;background:var(--surface);border:1px solid var(--line)}
+.resonance-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+.resonance-modes button{min-height:44px;padding:.55rem .3rem;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);font:500 .9rem/1.3 var(--sans)}
+.resonance-modes button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.resonance-modes button:hover:not([aria-pressed=true]){border-color:var(--accent)}
+.resonance-visual{margin:1rem 0;padding:1.5rem max(1rem,6%) 1rem;border:1px solid var(--line);background:var(--bg);--focus:0}
+.resonance-frequency{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.12rem;color:var(--muted);font:.85rem/1.4 var(--sans)}
+.resonance-frequency strong{font:400 clamp(2.4rem,5vw,3.8rem)/1.1 var(--serif);color:var(--accent)}
+.resonance-frequency strong small{font:400 1rem var(--mono)}
+.resonance-band{position:relative;height:46px;margin:1.3rem 0 .25rem;overflow:hidden;border-bottom:1px solid var(--line-strong);background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),var(--line) calc(10% - 1px),var(--line) 10%)}
+.resonance-band-outer{position:absolute;inset:10px 0;background:linear-gradient(90deg,var(--dawr-soft),var(--dawr),var(--dawr-soft));opacity:calc(.75 * (1 - var(--focus)));transition:opacity .1s}
+.resonance-band-focus{position:absolute;inset:5px 44%;background:var(--accent);opacity:calc(.26 + .6 * var(--focus));transition:opacity .1s}
+.resonance-band-marker{position:absolute;left:50%;height:100%;border-left:1px solid var(--accent)}
+.resonance-band-labels,.resonance-range-labels{display:flex;justify-content:space-between;gap:.5rem;font:400 .8rem/1.4 var(--sans);color:var(--muted)}
+.resonance-focus label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem;font:500 .95rem/1.5 var(--sans)}
+.resonance-focus output{font-weight:400;color:var(--accent);font-size:.86rem}
+.resonance-focus input{width:100%;display:block;height:32px;margin:.25rem 0;accent-color:var(--accent)}
+.resonance-transport{margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.resonance-progress{flex:1;min-width:100px}
+.resonance-progress progress{width:100%;height:7px;display:block;margin:.4rem 0;accent-color:var(--accent);border:0;background:var(--weak)}
+.resonance-progress progress::-webkit-progress-bar{background:var(--weak)}
+.resonance-progress progress::-webkit-progress-value{background:var(--accent)}
+.resonance-progress progress::-moz-progress-bar{background:var(--accent)}
+.resonance-note{margin-top:.7rem;max-width:85ch}
+@media(max-width:760px){.resonance-lab{margin-top:1.5rem;padding-top:1.25rem}.resonance-intro{grid-template-columns:1fr;gap:.65rem}.resonance-console{padding:.85rem}.resonance-progress{flex-basis:100%;order:3}.resonance-transport .volume-label{order:4}.resonance-visual{padding:1.2rem .85rem .75rem}.resonance-modes button{font-size:.84rem}}
