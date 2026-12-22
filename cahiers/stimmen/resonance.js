@@ -4,18 +4,25 @@
   if (!root) return;
   const $ = sel => root.querySelector(sel);
   const modes = [...root.querySelectorAll("[data-resonance-mode]")];
-  const play = $("#resonance-play"), reset = $("#resonance-reset");
+  const play = $("#resonance-play"), reset = $("#resonance-reset"), loopButton = $("#resonance-loop");
   const focus = $("#resonance-range"), focusValue = $("#resonance-focus-value");
   const volume = $("#resonance-volume"), status = $("#resonance-status");
   const progress = $("#resonance-progress"), time = $("#resonance-time");
   const visual = $(".resonance-visual");
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  // A twelve-second portion of the already-public apparition passage.
-  const offset = 20, duration = 12, keys = ["voix", "synthese"];
+  // Twenty seconds of the already-public apparition passage, with both textures.
+  const offset = 13.5, duration = 20, seamFade = .15, keys = ["voix", "synthese"];
   let ctx, cached, master, envelope, nodes = [], mode = "voix";
   let active = false, loading = false, position = 0, clock = 0, token = 0, frame = 0;
-  const intro = "Extrait de 12 secondes, pendant la coexistence des voix et de la synthèse.";
-  const now = () => active ? Math.min(duration, position + Math.max(0, ctx.currentTime - clock)) : position;
+  let loop = Boolean(loopButton);
+  const intro = () => loop
+    ? "Extrait de 20 secondes, en boucle. Vous pouvez désactiver la répétition à tout moment."
+    : "Extrait de 20 secondes, pendant la coexistence des voix et de la synthèse.";
+  const now = () => {
+    if (!active) return position;
+    const elapsed = position + Math.max(0, ctx.currentTime - clock);
+    return loop ? elapsed % duration : Math.min(duration, elapsed);
+  };
   const setStatus = s => {status.textContent = s;};
   const gainTo = (param, value) => param.setTargetAtTime(value, ctx.currentTime, .025);
   const enabled = key => mode === "deux" || mode === key;
@@ -24,7 +31,8 @@
   const wetLevel = key => key === "voix" ? 1.8 : 1.1;
   const fmt = t => "0:" + String(Math.floor(t)).padStart(2, "0");
   function paint(t = position) {
-    progress.value = t; time.textContent = fmt(t) + " / 0:12";
+    progress.max = duration; progress.value = t; time.textContent = fmt(t) + " / " + fmt(duration);
+    if (loopButton) loopButton.setAttribute("aria-pressed", String(loop));
     play.textContent = loading ? "Chargement…" : active ? "Pause" : "Écouter";
     play.disabled = loading;
     play.setAttribute("aria-label", loading ? "Chargement de l’extrait" : active ? "Mettre l’expérience en pause" : "Écouter l’extrait");
@@ -49,9 +57,15 @@
     nodes = []; master = envelope = null;
     if (ctx && oldMaster) {
       // Ramp to silence before stopping, including on mobile and mode changes.
-      const end = ctx.currentTime + .065;
-      oldMaster.gain.cancelScheduledValues(ctx.currentTime);
-      gainTo(oldMaster.gain, 0);
+      const t = ctx.currentTime, end = t + .065;
+      if (typeof oldMaster.gain.cancelAndHoldAtTime === "function") {
+        oldMaster.gain.cancelAndHoldAtTime(t);
+      } else {
+        const level = oldMaster.gain.value;
+        oldMaster.gain.cancelScheduledValues(t);
+        oldMaster.gain.setValueAtTime(level, t);
+      }
+      oldMaster.gain.linearRampToValueAtTime(0, end);
       for (const n of old) {
         try {n.src.stop(end);} catch (_) {}
       }
@@ -67,13 +81,32 @@
     paint(); if (message !== undefined) setStatus(message);
   }
   function pause() {if (active || loading) stop(now(), "Écoute en pause.");}
+  // Build a sample-accurate loop in memory. Blend its last 150 ms with
+  // the 150 ms immediately *before* the original starting point, so the
+  // seam meets the first sample naturally. Both tracks share the same seam.
+  function makeLoop(buffer) {
+    const rate = buffer.sampleRate;
+    const start = Math.round(offset * rate), length = Math.round(duration * rate);
+    const fade = Math.round(seamFade * rate);
+    if (start < fade || start + length > buffer.length) throw new Error("Extrait trop court");
+    const result = ctx.createBuffer(buffer.numberOfChannels, length, rate);
+    for (let ch = 0; ch < result.numberOfChannels; ch++) {
+      const input = buffer.getChannelData(ch), output = result.getChannelData(ch);
+      output.set(input.subarray(start, start + length));
+      for (let i = 0; i < fade; i++) {
+        const w = .5 - .5 * Math.cos(Math.PI * i / (fade - 1));
+        const j = length - fade + i;
+        output[j] = output[j] * (1 - w) + input[start - fade + i] * w;
+      }
+    }
+    return result;
+  }
   async function buffers() {
     if (!cached) cached = Promise.all(keys.map(async key => {
       const response = await fetch("audio/voix/apparition-" + key + ".mp3", {cache:"force-cache"});
       if (!response.ok) throw new Error("Audio absent");
       const buffer = await ctx.decodeAudioData(await response.arrayBuffer());
-      if (buffer.duration < offset+duration-.05) throw new Error("Extrait trop court");
-      return [key, buffer];
+      return [key, makeLoop(buffer)];
     })).then(Object.fromEntries).catch(e => {cached = null; throw e;});
     return cached;
   }
@@ -99,26 +132,30 @@
       envelope.gain.setValueAtTime(0, clock);
       const fade = Math.min(.09, remain/3);
       envelope.gain.linearRampToValueAtTime(1, clock+fade);
-      envelope.gain.setValueAtTime(1, clock+remain-fade);
-      envelope.gain.linearRampToValueAtTime(0, clock+remain);
+      if (!loop) {
+        envelope.gain.setValueAtTime(1, clock+remain-fade);
+        envelope.gain.linearRampToValueAtTime(0, clock+remain);
+      }
       for (const key of keys) {
         const src = ctx.createBufferSource(), gain = ctx.createGain();
         const filter = ctx.createBiquadFilter(), dry = ctx.createGain(), wet = ctx.createGain();
         src.buffer = decoded[key];
+        src.loop = loop; src.loopStart = 0; src.loopEnd = duration;
         // Real band-pass filter, no generated note. Approximate 55 Hz passband.
         filter.type = "bandpass"; filter.frequency.value = 521; filter.Q.value = 9.5;
         dry.gain.value = 1-x; wet.gain.value = x*wetLevel(key); gain.gain.value = soundGain(key);
         src.connect(dry); src.connect(filter); filter.connect(wet);
         dry.connect(gain); wet.connect(gain); gain.connect(master);
         nodes.push({key,src,filter,dry,wet,gain});
-        src.start(clock, offset+position, remain);
+        // No JS timer at the join: the audio engine repeats the prepared buffer.
+        src.start(clock, position);
       }
       active = true; loading = false;
-      paint(); setStatus("");
+      paint(); setStatus(loop ? "Lecture en boucle." : "");
       const tick = () => {
         if (!active || req !== token) return;
         const t = now(); paint(t);
-        if (t >= duration-.005) {stop(duration,"Fin de l’extrait. Vous pouvez changer de son et réécouter."); return;}
+        if (!loop && t >= duration-.005) {stop(duration,"Fin de l’extrait. Vous pouvez changer de son et réécouter."); return;}
         frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);
@@ -135,10 +172,16 @@
   volume.addEventListener("input", () => {if (master) gainTo(master.gain, Number(volume.value));});
   play.addEventListener("click", () => active ? pause() : start());
   reset.addEventListener("click", () => {
-    const wasPlaying = active || loading; stop(0, intro); if (wasPlaying) start();
+    const wasPlaying = active || loading; stop(0, intro()); if (wasPlaying) start();
+  });
+  if (loopButton) loopButton.addEventListener("click", () => {
+    const wasPlaying = active || loading, t = now();
+    if (wasPlaying) stop(t);
+    loop = !loop; paint(); setStatus(intro());
+    if (wasPlaying) start();
   });
   window.addEventListener("stimmen-audio-start", e => {if (e.detail !== "resonance") pause();});
   document.querySelectorAll("audio").forEach(a => a.addEventListener("play", pause));
   window.addEventListener("pagehide", pause);
-  applyFocus(); paint();
+  applyFocus(); paint(); setStatus(intro());
 })();
