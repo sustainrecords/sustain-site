@@ -13,11 +13,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="resonance.css">
   <script defer src="script.js"></script>
   <script defer src="rhythm.js"></script>
   <script defer src="mixer.js"></script>
   <script defer src="voice-data.js"></script>
   <script defer src="voice.js"></script>
+  <script defer src="resonance.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
@@ -348,7 +350,7 @@
           <h2>Entre voix et synthèse sonore.</h2>
           <blockquote class="vocal-quote">
             <p>« <em>Stimmung</em>, au contraire, demeure immobile et vibre intérieurement. C’est plutôt comme un papillon posé sur une fleur.&nbsp;»</p>
-            <cite>Karlheinz Stockhausen, entretien avec Jonathan Cott, 1973, p. 163 (traduction française).</cite>
+            <cite>Karlheinz Stockhausen <sup><a class="quote-reference" href="#source-cott" aria-label="Référence complète de la citation, dans les sources">[1]</a></sup></cite>
           </blockquote>
         </header>
         <div class="vocal-editorial">
@@ -397,7 +399,7 @@
           <div class="vocal-observation-copy">
             <h3>Un point de rencontre spectral.</h3>
             <p>Dans l’extrait d’apparition de la synthèse, le spectre moyen de la piste vocale présente un pic vers <strong>519 Hz</strong>, tandis que celui du synthétiseur culmine vers <strong>523 Hz</strong>. Cette proximité, autour du do aigu (environ 523 Hz), constitue une zone de résonance partagée, sans impliquer une identité exacte des deux sons.</p>
-            <p>L’analyse séparée des deux voix permet de préciser cette rencontre : VOX1 présente notamment un pic dominant à <strong>261,5 Hz</strong>, tandis que VOX2 se structure autour de <strong>172–174 Hz</strong>. Le deuxième partiel de la première voix et le troisième de la seconde contribuent à la même région spectrale, autour de 520–523 Hz.</p>
+            <p>Les deux voix possèdent elles-mêmes des résonances qui se rejoignent : l’une présente une fréquence dominante proche d’un do (261,5 Hz), l’autre se structure autour d’un fa (172–174 Hz). Au-delà de la hauteur que l’on perçoit, un son contient d’autres fréquences, appelées harmoniques. Certaines des harmoniques de ces voix se retrouvent ainsi autour du même do aigu que le synthétiseur.</p>
           </div>
           <figure class="vocal-spectrum">
             <canvas id="voice-spectrum" role="img" aria-label="Spectres moyens comparés d’une voix et du synthétiseur, avec une zone commune autour de 520 hertz.">Les deux spectres présentent une composante autour de 520 Hz.</canvas>
@@ -408,11 +410,10 @@
           <div>
             <p class="eyebrow">Analyse du matériau vocal</p>
             <h3 id="recomposition-harmonique">Une zone de résonance recomposée.</h3>
-            <p>Les archives d’échantillonnage renvoient à la version de <em>Stimmung</em> interprétée par Singcircle, sous la direction de Gregory Rose, en 1983. Les sessions Ableton de <em>Stimmen</em> révèlent un travail de transformation : la première voix est issue d’un fragment étiré dans le temps d’un facteur dix, tandis que la seconde alterne deux tranches dont l’une est abaissée d’un demi-ton. Les deux voix passent par un dispositif de correction de hauteur et de resynthèse vocale, avec pour référence un la à 440 Hz.</p>
-            <p class="fine">Dans l’échantillon préparé de VOX1, l’énergie dominante se situe déjà vers 515 Hz. Après traitement, une composante vers 261,5 Hz devient dominante. La synthèse, dans son clip d’arrangement transposé d’une octave vers l’aigu, culmine autour de 523 Hz.</p>
-            <p>Cette convergence rappelle le neuvième partiel du si bémol grave de <em>Stimmung</em> (524,4 Hz pour une fondamentale théorique à 58,27 Hz). Mais elle est aussi le résultat du réaccordage et du travail de synthèse : <em>Stimmen</em> ne reproduit pas à l’identique l’accord de Stockhausen, il recompose une zone de résonance à partir de la voix.</p>
-            <p class="fine">L’accordage réel des chanteurs varie : dans le modèle 3 de l’enregistrement archivé, les pics à 118,6 et 237,3 Hz, lus comme deuxième et quatrième partiels, situent la base harmonique locale autour de 59,3 Hz. Le si bémol à 58,27 Hz reste donc une référence théorique, et non une mesure de tous les passages samplés.</p>
-            <p class="fine vocal-reading-sources">Sources : <a href="https://www.hyperion-records.co.uk/dc.asp?dc=D_CDA66115" target="_blank" rel="noopener noreferrer">Singcircle / Gregory Rose, <em>Stimmung</em> (Hyperion, enregistrement de 1983)</a> · Sessions de composition et analyse des pistes isolées de <em>Stimmen</em>.</p>
+            <p>La matière vocale provient de la version de <em>Stimmung</em> interprétée par Singcircle, sous la direction de Gregory Rose, en 1983. Étirées dans le temps, réaccordées et transformées électroniquement, les voix acquièrent une couleur nouvelle, à mi-chemin entre le chant et le son de synthèse.</p>
+            <p>Cette rencontre autour de 523 Hz rappelle une harmonique de l’accord de <em>Stimmung</em> : le neuvième partiel du si bémol grave, situé théoriquement vers 524 Hz. Mais elle résulte aussi de la transformation des voix et de leur recomposition dans <em>Stimmen</em>. Ce n’est donc pas l’accord de Stockhausen qui est reproduit à l’identique, mais une zone de résonance qui se recrée dans un autre contexte musical.</p>
+            <p class="fine">L’accordage réel des chanteurs varie au cours de l’enregistrement. Les valeurs théoriques du schéma donnent des repères pour comprendre ce rapprochement, sans supposer que toutes les fréquences coïncident exactement.</p>
+            <p class="fine vocal-reading-sources">Enregistrement de référence : <a href="https://www.hyperion-records.co.uk/dc.asp?dc=D_CDA66115" target="_blank" rel="noopener noreferrer">Singcircle / Gregory Rose, <em>Stimmung</em> (Hyperion, 1983)</a>.</p>
           </div>
           <div class="harmonic-equation" role="group" aria-label="Convergence théorique en tempérament égal : do à 261,6 hertz multiplié par deux, environ 523,3 hertz ; fa à 174,6 hertz multiplié par trois, environ 523,8 hertz. Le pic de synthèse observé se situe autour de 523 hertz.">
             <div><span>Do théorique</span><strong>261,6 <small>Hz</small></strong></div>
@@ -450,7 +451,7 @@
               <canvas id="voice-envelope" role="img" aria-label="Évolution de l’intensité sonore des voix et de la synthèse dans le passage sélectionné."></canvas>
               <figcaption class="fine">Évolution de l’intensité des deux matières sonores. Les courbes suivent les sons originaux.</figcaption>
             </figure>
-            <details class="voice-analysis-method"><summary>Méthode d’analyse</summary><p>Les deux passages de 34 secondes ont été analysés à partir des pistes MP3 isolées disponibles ici, ramenées en mono à 16 kHz. Les pics cités proviennent d’un spectre de puissance moyen (méthode de Welch, fenêtres de 1 s) ; les spectrogrammes utilisent une transformée de Fourier à court terme sur des fenêtres de Hann de 256 ms, espacées de 25 ms. L’échelle de couleur est relative au maximum spectral des quatre pistes, et non une mesure absolue du niveau sonore. Elle montre les pistes isolées, y compris lorsque la composition complète est écoutée.</p></details>
+            <details class="voice-analysis-method"><summary>Méthode d’analyse</summary><p>L’analyse repose sur deux passages de 34 secondes, dont les voix et la synthèse ont été étudiées séparément (en mono, à 16 kHz). Les pics cités proviennent d’un spectre de puissance moyen (méthode de Welch, fenêtres de 1 s) ; les spectrogrammes utilisent une transformée de Fourier à court terme sur des fenêtres de Hann de 256 ms, espacées de 25 ms. L’échelle de couleur est relative au maximum spectral des quatre pistes, et non une mesure absolue du niveau sonore. Elle montre les pistes isolées, y compris lorsque la composition complète est écoutée.</p></details>
             <div class="voice-transport mixer-transport">
               <button type="button" class="mix-play" id="voice-play">Lecture</button>
               <button type="button" class="mix-restart" id="voice-reset">Début</button>
@@ -463,6 +464,42 @@
             </div>
             <p id="voice-status" class="mixer-status" role="status">Prêt pour la lecture.</p>
           </div>
+
+          <article class="resonance-lab" id="entendre-invisible" aria-labelledby="resonance-title">
+            <div class="resonance-intro">
+              <h3 id="resonance-title">Entendre l’invisible.</h3>
+              <p>Et si deux sons très différents contenaient presque la même note ? Écoutez les voix et le synthétiseur, puis resserrez l’écoute autour de leur résonance commune. Passez de l’un à l’autre et réunissez-les enfin.</p>
+            </div>
+            <div class="resonance-console">
+              <div class="resonance-modes" role="group" aria-label="Choisir le son à écouter">
+                <button type="button" data-resonance-mode="voix" aria-pressed="true">Voix</button>
+                <button type="button" data-resonance-mode="synthese" aria-pressed="false">Synthétiseur</button>
+                <button type="button" data-resonance-mode="deux" aria-pressed="false">Les deux</button>
+              </div>
+              <div class="resonance-visual" aria-hidden="true">
+                <div class="resonance-frequency"><span>Une résonance commune</span><strong>≈ 520 <small>Hz</small></strong><span>autour du do aigu</span></div>
+                <div class="resonance-band"><span class="resonance-band-outer"></span><span class="resonance-band-focus"></span><span class="resonance-band-marker"></span></div>
+                <div class="resonance-band-labels"><span>Graves</span><span>Aigus</span></div>
+              </div>
+              <div class="resonance-focus">
+                <label for="resonance-range">Resserrer l’écoute <output id="resonance-focus-value" for="resonance-range">Son d’origine</output></label>
+                <input type="range" id="resonance-range" min="0" max="100" step="1" value="0" aria-label="De l’écoute originale à la résonance isolée" aria-valuetext="Son d’origine">
+                <div class="resonance-range-labels"><span>Son d’origine</span><span>Résonance isolée</span></div>
+              </div>
+              <div class="resonance-transport mixer-transport">
+                <button type="button" class="mix-play" id="resonance-play">Écouter</button>
+                <button type="button" class="mix-restart" id="resonance-reset">Début</button>
+                <div class="resonance-progress">
+                  <div class="mix-time"><span id="resonance-time">0:00 / 0:12</span></div>
+                  <progress id="resonance-progress" max="12" value="0" aria-label="Progression de l’écoute"></progress>
+                </div>
+                <label class="volume-label" for="resonance-volume">Volume<input type="range" min="0" max="1" step=".01" value=".7" id="resonance-volume"></label>
+              </div>
+              <p class="mixer-status" id="resonance-status" role="status">Extrait de 12 secondes, pendant la coexistence des voix et de la synthèse.</p>
+              <noscript><p class="fine">Cette expérience nécessite JavaScript.</p></noscript>
+            </div>
+            <p class="fine resonance-note">Ce que vous entendez provient de la composition elle-même : le filtre atténue les fréquences éloignées de 520 Hz, sans ajouter de note. Un léger ajustement de niveau rend la résonance plus audible. La proximité des deux sons apparaît alors plus nettement. Revenez au son d’origine pour retrouver leur timbre.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -470,7 +507,7 @@
     <footer class="footer">
       <div class="shell footer-grid">
         <div class="footer-identity"><a href="/" aria-label="Accueil Sustain Recordings"><img src="/assets/logo-sustain-wordmark-dark.png" alt="Sustain Recordings" class="footer-logo logo-for-light"><img src="/assets/logo-sustain-wordmark-light.png" alt="Sustain Recordings" class="footer-logo logo-for-dark"></a><p>Cahiers Sustain · Stimmen (For Y.)</p><p><a href="/cahiers/">Tous les Cahiers Sustain</a></p><p><a href="/">Retour au site du label</a></p><p><a href="#top">Retour en haut de la page</a></p></div>
-        <div><h2>Sources</h2><ul><li><a href="https://www.maqamworld.com/fr/iqaa.php" target="_blank" rel="noopener noreferrer">MaqamWorld — Les īqāʿāt</a></li><li><a href="https://www.maqamworld.com/fr/iqaa/aqsaq.php" target="_blank" rel="noopener noreferrer">MaqamWorld — Aqsaq 9/8</a></li><li><a href="https://www.maqamworld.com/fr/iqaa/dawr_hindi.php" target="_blank" rel="noopener noreferrer">MaqamWorld — Dawr Hindi 7/8</a></li><li><a href="https://marcmachaalani.com/projects/music-atlas/concept/iqa-dawr-hindi/" target="_blank" rel="noopener noreferrer">Atlas of Music — Dawr Hindi (squelette D/T)</a></li><li><a href="https://www.musik-for.uni-oldenburg.de/Weltmusikseminar18/pdf/04-arabien.pdf" target="_blank" rel="noopener noreferrer">Université d’Oldenburg — Cycles rythmiques</a></li><li><a href="https://dspace.mic.ul.ie/items/2082049e-5172-4886-a661-ca3b6ba3a8dd" target="_blank" rel="noopener noreferrer">Tony Langlois (1998) — <em>The Gnawa of Oujda: Music at the Margins in Morocco</em></a>, <em>The World of Music</em>, 40(1), notamment p. 137 et 142.</li><li><a href="https://www.erudit.org/fr/revues/as/2014-v38-n1-as01471/1025811ar/" target="_blank" rel="noopener noreferrer">M. Chemillier, J. Pouchelon, J. André et J. Nika (2014) — La contramétricité dans les musiques traditionnelles africaines et son rapport au jazz</a>, <em>Anthropologie et Sociétés</em>, 38(1).</li><li><a href="https://maisondelaphotographie.ma/portfolio/boumendil-nathan/" target="_blank" rel="noopener noreferrer">Maison de la Photographie de Marrakech — Nathan Boumendil</a></li><li><a href="https://ressources.ircam.fr/fr/work/stimmung" target="_blank" rel="noopener noreferrer">IRCAM — <em>Stimmung</em> (1968)</a></li><li><a href="https://search.worldcat.org/title/700395" target="_blank" rel="noopener noreferrer">Jonathan Cott — <em>Stockhausen: Conversations with the Composer</em></a>, Simon and Schuster, 1973, p. 163.</li><li><a href="https://www.neuevocalsolisten.de/werk/stimmung/" target="_blank" rel="noopener noreferrer">Karlheinz Stockhausen — Texte de présentation de <em>Stimmung</em> (1969/1982)</a></li><li><a href="https://musikprotokoll.orf.at/sites/default/files/2020-05/musikprotokoll-programmbuch-1970.pdf#page=33" target="_blank" rel="noopener noreferrer">Musikprotokoll, 1970 — Le Collegium Vocale de Cologne</a></li></ul></div>
+        <div><h2>Sources</h2><ul><li><a href="https://www.maqamworld.com/fr/iqaa.php" target="_blank" rel="noopener noreferrer">MaqamWorld — Les īqāʿāt</a></li><li><a href="https://www.maqamworld.com/fr/iqaa/aqsaq.php" target="_blank" rel="noopener noreferrer">MaqamWorld — Aqsaq 9/8</a></li><li><a href="https://www.maqamworld.com/fr/iqaa/dawr_hindi.php" target="_blank" rel="noopener noreferrer">MaqamWorld — Dawr Hindi 7/8</a></li><li><a href="https://marcmachaalani.com/projects/music-atlas/concept/iqa-dawr-hindi/" target="_blank" rel="noopener noreferrer">Atlas of Music — Dawr Hindi (squelette D/T)</a></li><li><a href="https://www.musik-for.uni-oldenburg.de/Weltmusikseminar18/pdf/04-arabien.pdf" target="_blank" rel="noopener noreferrer">Université d’Oldenburg — Cycles rythmiques</a></li><li><a href="https://dspace.mic.ul.ie/items/2082049e-5172-4886-a661-ca3b6ba3a8dd" target="_blank" rel="noopener noreferrer">Tony Langlois (1998) — <em>The Gnawa of Oujda: Music at the Margins in Morocco</em></a>, <em>The World of Music</em>, 40(1), notamment p. 137 et 142.</li><li><a href="https://www.erudit.org/fr/revues/as/2014-v38-n1-as01471/1025811ar/" target="_blank" rel="noopener noreferrer">M. Chemillier, J. Pouchelon, J. André et J. Nika (2014) — La contramétricité dans les musiques traditionnelles africaines et son rapport au jazz</a>, <em>Anthropologie et Sociétés</em>, 38(1).</li><li><a href="https://maisondelaphotographie.ma/portfolio/boumendil-nathan/" target="_blank" rel="noopener noreferrer">Maison de la Photographie de Marrakech — Nathan Boumendil</a></li><li><a href="https://ressources.ircam.fr/fr/work/stimmung" target="_blank" rel="noopener noreferrer">IRCAM — <em>Stimmung</em> (1968)</a></li><li id="source-cott">[1] Citation de Karlheinz Stockhausen : entretien avec Jonathan Cott, <a href="https://search.worldcat.org/title/700395" target="_blank" rel="noopener noreferrer"><em>Stockhausen: Conversations with the Composer</em></a>, New York, Simon and Schuster, 1973, p. 163 (traduction française).</li><li><a href="https://www.neuevocalsolisten.de/werk/stimmung/" target="_blank" rel="noopener noreferrer">Karlheinz Stockhausen — Texte de présentation de <em>Stimmung</em> (1969/1982)</a></li><li><a href="https://musikprotokoll.orf.at/sites/default/files/2020-05/musikprotokoll-programmbuch-1970.pdf#page=33" target="_blank" rel="noopener noreferrer">Musikprotokoll, 1970 — Le Collegium Vocale de Cologne</a></li></ul></div>
       </div>
     </footer>
   </main>
@@ -493,3 +530,4 @@
   </script>
 </body>
 </html>
+
