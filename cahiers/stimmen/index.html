@@ -14,12 +14,14 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="resonance.css">
+  <link rel="stylesheet" href="harmonics.css?v=1">
   <script defer src="script.js"></script>
   <script defer src="rhythm.js"></script>
   <script defer src="mixer.js"></script>
   <script defer src="voice-data.js"></script>
   <script defer src="voice.js"></script>
-  <script defer src="resonance.js?v=20s-loop"></script>
+  <script defer src="resonance.js?v=20s-editorial"></script>
+  <script defer src="harmonics.js?v=1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
@@ -530,7 +532,7 @@
           <article class="resonance-lab" id="entendre-invisible" aria-labelledby="resonance-title">
             <div class="resonance-intro">
               <h3 id="resonance-title">Entendre l’invisible.</h3>
-              <p>Et si deux sons très différents contenaient presque la même note ? Écoutez les voix et le synthétiseur, puis resserrez l’écoute autour de leur résonance commune. Passez de l’un à l’autre et réunissez-les enfin.</p>
+              <p>Derrière la différence apparente des timbres se dessine une parenté sonore. L’écoute séparée, puis simultanée, des voix et du synthétiseur permet d’en faire l’expérience. En isolant progressivement leur zone de résonance commune, le filtre révèle ce qui rapproche ces deux matières sonores.</p>
             </div>
             <div class="resonance-console">
               <div class="resonance-modes" role="group" aria-label="Choisir le son à écouter">
@@ -558,10 +560,60 @@
                 </div>
                 <label class="volume-label" for="resonance-volume">Volume<input type="range" min="0" max="1" step=".01" value=".7" id="resonance-volume"></label>
               </div>
-              <p class="mixer-status" id="resonance-status" role="status">Extrait de 20 secondes, en boucle. Vous pouvez désactiver la répétition à tout moment.</p>
+              <p class="mixer-status" id="resonance-status" role="status">Extrait de 20 secondes. Répétition en boucle désactivable à tout moment.</p>
               <noscript><p class="fine">Cette expérience nécessite JavaScript.</p></noscript>
             </div>
-            <p class="fine resonance-note">Ce que vous entendez provient de la composition elle-même : le filtre atténue les fréquences éloignées de 520 Hz, sans ajouter de note. Un léger ajustement de niveau rend la résonance plus audible. La proximité des deux sons apparaît alors plus nettement. Revenez au son d’origine pour retrouver leur timbre.</p>
+            <p class="fine resonance-note">Le matériau sonore provient de la composition elle-même. Le filtre atténue les fréquences éloignées de 520 Hz, sans ajouter de note. Un léger ajustement de niveau rend la résonance plus audible. Le retour au son d’origine permet de retrouver la singularité du timbre de chacune des deux matières sonores.</p>
+          </article>
+
+          <article class="resonance-lab harmonic-lab" id="melodie-interieure" aria-labelledby="harmonic-title">
+            <div class="resonance-intro">
+              <h3 id="harmonic-title">Une mélodie à l’intérieur d’une note.</h3>
+              <p>Dans un champ harmonique stable, le timbre se transforme lorsque certaines fréquences prennent le dessus. Ce modèle sonore repose sur un si bémol grave : la fondamentale demeure, tandis que différents partiels émergent à la surface du son. Leur succession fait apparaître une forme de mélodie intérieure.</p>
+            </div>
+            <div class="resonance-console harmonic-console">
+              <div class="harmonic-modes" role="group" aria-label="Mode d’écoute">
+                <button type="button" data-harmonic-mode="libre" aria-pressed="true">Exploration libre</button>
+                <button type="button" data-harmonic-mode="sequence" aria-pressed="false">Séquence en boucle</button>
+              </div>
+              <div class="harmonic-spectrum">
+                <div class="harmonic-spectrum-head">
+                  <div><span>Fondamentale stable</span><strong>Si♭ · 58,27 <small>Hz</small></strong></div>
+                  <div class="harmonic-highlight"><span>Partiel mis en relief</span><output id="harmonic-current" aria-live="polite">3 · 174,8 Hz</output></div>
+                </div>
+                <div class="harmonic-bars" role="group" aria-label="Sélection des partiels harmoniques">
+                  <button type="button" class="harmonic-bar" data-harmonic-rank="1" aria-pressed="false" aria-label="Partiel 1 : 58,3 Hz, fondamentale"><span class="harmonic-meter" aria-hidden="true"><i style="--level:33%"></i></span><span class="harmonic-rank">1</span></button>
+                  <button type="button" class="harmonic-bar" data-harmonic-rank="2" aria-pressed="false" aria-label="Partiel 2 : 116,5 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:19%"></i></span><span class="harmonic-rank">2</span></button>
+                  <button type="button" class="harmonic-bar" data-harmonic-rank="3" aria-pressed="true" aria-label="Partiel 3 : 174,8 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:72%"></i></span><span class="harmonic-rank">3</span></button>
+                  <button type="button" class="harmonic-bar" data-harmonic-rank="4" aria-pressed="false" aria-label="Partiel 4 : 233,1 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:8%"></i></span><span class="harmonic-rank">4</span></button>
+                  <button type="button" class="harmonic-bar" data-harmonic-rank="5" aria-pressed="false" aria-label="Partiel 5 : 291,4 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:6%"></i></span><span class="harmonic-rank">5</span></button>
+                  <button type="button" class="harmonic-bar" data-harmonic-rank="6" aria-pressed="false" aria-label="Partiel 6 : 349,6 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:4%"></i></span><span class="harmonic-rank">6</span></button>
+                  <button type="button" class="harmonic-bar" data-harmonic-rank="7" aria-pressed="false" aria-label="Partiel 7 : 407,9 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:3%"></i></span><span class="harmonic-rank">7</span></button>
+                  <button type="button" class="harmonic-bar" data-harmonic-rank="8" aria-pressed="false" aria-label="Partiel 8 : 466,2 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:3%"></i></span><span class="harmonic-rank">8</span></button>
+                  <button type="button" class="harmonic-bar" data-harmonic-rank="9" aria-pressed="false" aria-label="Partiel 9 : 524,4 Hz"><span class="harmonic-meter" aria-hidden="true"><i style="--level:2%"></i></span><span class="harmonic-rank">9</span></button>
+                </div>
+                <div class="harmonic-axis"><span>1 · fondamentale</span><span>Rang des partiels</span></div>
+              </div>
+              <div class="harmonic-sequence">
+                <div class="harmonic-sequence-head"><h4>Séquence harmonique</h4><span>4 étapes · 16 secondes · boucle</span></div>
+                <div class="harmonic-steps" role="group" aria-label="Composition de la séquence">
+                  <label class="harmonic-step" data-harmonic-step="0"><span>Étape 1</span><select data-harmonic-choice="0" aria-label="Partiel de l’étape 1"><option value="1">Partiel 1</option><option value="2">Partiel 2</option><option value="3" selected>Partiel 3</option><option value="4">Partiel 4</option><option value="5">Partiel 5</option><option value="6">Partiel 6</option><option value="7">Partiel 7</option><option value="8">Partiel 8</option><option value="9">Partiel 9</option></select></label>
+                  <label class="harmonic-step" data-harmonic-step="1"><span>Étape 2</span><select data-harmonic-choice="1" aria-label="Partiel de l’étape 2"><option value="1">Partiel 1</option><option value="2">Partiel 2</option><option value="3">Partiel 3</option><option value="4">Partiel 4</option><option value="5" selected>Partiel 5</option><option value="6">Partiel 6</option><option value="7">Partiel 7</option><option value="8">Partiel 8</option><option value="9">Partiel 9</option></select></label>
+                  <label class="harmonic-step" data-harmonic-step="2"><span>Étape 3</span><select data-harmonic-choice="2" aria-label="Partiel de l’étape 3"><option value="1">Partiel 1</option><option value="2">Partiel 2</option><option value="3">Partiel 3</option><option value="4">Partiel 4</option><option value="5">Partiel 5</option><option value="6">Partiel 6</option><option value="7" selected>Partiel 7</option><option value="8">Partiel 8</option><option value="9">Partiel 9</option></select></label>
+                  <label class="harmonic-step" data-harmonic-step="3"><span>Étape 4</span><select data-harmonic-choice="3" aria-label="Partiel de l’étape 4"><option value="1">Partiel 1</option><option value="2">Partiel 2</option><option value="3">Partiel 3</option><option value="4">Partiel 4</option><option value="5">Partiel 5</option><option value="6">Partiel 6</option><option value="7">Partiel 7</option><option value="8">Partiel 8</option><option value="9" selected>Partiel 9</option></select></label>
+                </div>
+                <div class="harmonic-sequence-progress" aria-hidden="true"><i id="harmonic-progress"></i></div>
+              </div>
+              <div class="harmonic-transport mixer-transport">
+                <button type="button" class="mix-play" id="harmonic-play">Écouter</button>
+                <button type="button" class="mix-restart" id="harmonic-reset">Début</button>
+                <span class="harmonic-time" id="harmonic-time">Exploration libre</span>
+                <label class="volume-label" for="harmonic-volume">Volume<input type="range" min="0" max="1" step=".01" value=".70" id="harmonic-volume"></label>
+              </div>
+              <p class="mixer-status" id="harmonic-status" role="status">Sélection libre des partiels, ou succession de quatre résonances.</p>
+              <noscript><p class="fine">Cette expérience nécessite JavaScript.</p></noscript>
+            </div>
+            <p class="fine resonance-note">Illustration acoustique originale par synthèse additive, à partir de la fondamentale théorique de <em>Stimmung</em>. Les fréquences demeurent fixes ; seule leur intensité relative évolue. Le dispositif prolonge le parallèle avec <em>Stimmen</em> : le mouvement naît à l’intérieur d’une structure stable, dans le temps comme dans le timbre.</p>
           </article>
         </div>
       </div>
