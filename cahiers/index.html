@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Les Cahiers Sustain sont un espace de publication pour explorer ensemble et mettre en partage ce que la musique, elle aussi, pense.">
+  <meta name="description" content="Explorer ensemble ce que la musique pense.">
   <title>Les Cahiers Sustain — N° 01 | Sustain Recordings</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -30,6 +30,17 @@
     .cahiers-manifest .manifest-lead{font-size:clamp(1.36rem,3vw,1.67rem);line-height:1.45}
     .cahiers-manifest .manifest-sustain{color:var(--accent-pictorial);font-size:clamp(1.42rem,3vw,1.68rem);border-top:1px solid var(--border);padding-top:1.35rem;margin-top:1.75rem;margin-bottom:.75rem}
     .cahiers-manifest .manifest-end{font-style:italic;color:var(--accent-pictorial);margin-bottom:0}
+    .cahiers-manifest .manifest-with-wave{position:relative}
+    .manifest-wave{position:absolute;top:.12em;right:calc(100% + 18px);width:72px;height:132px;color:var(--accent-pictorial);opacity:.68;pointer-events:none}
+    .manifest-wave svg{display:block;width:100%;height:100%;overflow:visible}
+    .manifest-with-wave--right .manifest-wave{right:auto;left:calc(100% + 18px);top:.35em}
+    .manifest-with-wave--right .manifest-wave svg{transform:scaleX(-1)}
+    @media(max-width:980px){
+      .manifest-wave,.manifest-with-wave--right .manifest-wave{position:relative;inset:auto;display:block;width:88px;height:24px;margin:0 0 .45rem}
+      .manifest-with-wave--right .manifest-wave{margin-left:auto;margin-right:0}
+      .manifest-wave svg,.manifest-with-wave--right .manifest-wave svg{position:absolute;left:50%;top:50%;width:30px;height:76px;transform:translate(-50%,-50%) rotate(-90deg)}
+      .manifest-with-wave--right .manifest-wave svg{transform:translate(-50%,-50%) rotate(90deg)}
+    }
     .cahiers-item{display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);align-items:center;gap:clamp(1.5rem,4vw,3.1rem);padding:clamp(1.55rem,4vw,2.9rem) 0;border-block:1px solid var(--border-strong)}
     .cahiers-item figure{margin:0;min-width:0}
     .cahiers-item figure a{display:block;width:fit-content;max-width:100%}
@@ -72,7 +83,7 @@
     <section class="cahiers-intro" aria-labelledby="cahiers-title">
       <p class="cahiers-issue" aria-label="Numéro 1">N° 01</p>
       <h1 id="cahiers-title">Les Cahiers Sustain</h1>
-      <p class="cahiers-presentation">Les Cahiers Sustain sont un espace de publication pour explorer ensemble et mettre en partage ce que la musique, elle aussi, pense.</p>
+      <p class="cahiers-presentation">Explorer ensemble ce que la musique pense.</p>
     </section>
     <nav class="cahiers-contents" aria-label="Sommaire du numéro">
       <a href="#manifeste">Manifeste</a>
@@ -80,12 +91,12 @@
     </nav>
     <article class="cahiers-manifest" id="manifeste" aria-labelledby="manifest-title">
       <h2 id="manifest-title">Manifeste</h2>
-      <p class="manifest-lead">Sustain Recordings défend des musiques qui déplacent les habitudes sensibles et ouvrent de nouvelles possibilités d’écoute. Ce qui rassemble les artistes du label tient à une recherche commune de formes à la fois surprenantes et nécessaires, capables de renouveler l’expérience du son, du temps et du mouvement.</p>
+      <p class="manifest-lead manifest-with-wave"><span class="manifest-wave" aria-hidden="true"><svg viewBox="0 0 70 120" focusable="false"><path d="M14,0 C15,34 46,56 38,86 C33,103 20,113 12,120 L13.4,120 C22,113 35.5,103 40.6,86 C48.8,56 17,34 15.3,0 Z" fill="currentColor"/></svg></span>Sustain Recordings défend des musiques qui déplacent les habitudes sensibles et ouvrent de nouvelles possibilités d’écoute. Ce qui rassemble les artistes du label tient à une recherche commune de formes à la fois surprenantes et nécessaires, capables de renouveler l’expérience du son, du temps et du mouvement.</p>
       <p>L’invention musicale naît aussi bien de la découverte de nouveaux matériaux que d’une manière singulière de mettre en relation des matériaux familiers. Un rythme, une voix, une texture ou un silence peuvent devenir le point de départ d’une expérience inédite. Les héritages musicaux constituent une matière vivante, susceptible d’être déplacée, réinventée et prolongée.</p>
       <p>Les musiques dansantes, l’ambient et les musiques expérimentales dessinent un territoire ouvert au sein du label. De la danse à la contemplation, de l’écoute intime à l’expérience collective, ces différentes manières de vivre la musique peuvent se rencontrer et se nourrir mutuellement.</p>
-      <p>Une ligne de continuité relie le son acoustique et le son synthétique. La voix, le geste instrumental, les sons enregistrés et la synthèse électronique participent d’un même espace de création. Leurs résonances, leurs prolongements et leurs transformations réciproques constituent l’un des terrains de recherche privilégiés de Sustain.</p>
+      <p class="manifest-with-wave manifest-with-wave--right"><span class="manifest-wave" aria-hidden="true"><svg viewBox="0 0 90 165" focusable="false"><path d="M18,0 C42,42 12,84 44,126 C58,144 38,156 20,165 L21.5,165 C40,156 60.5,144 46,126 C14,84 44,42 19.6,0 Z" fill="currentColor"/></svg></span>Une ligne de continuité relie le son acoustique et le son synthétique. La voix, le geste instrumental, les sons enregistrés et la synthèse électronique participent d’un même espace de création. Leurs résonances, leurs prolongements et leurs transformations réciproques constituent l’un des terrains de recherche privilégiés de Sustain.</p>
       <p>Le label porte également le désir d’une autre manière de produire et de faire circuler la musique. Il entend constituer un écosystème de création, réunir des artistes et des savoir-faire autour de projets singuliers, favoriser le partage des connaissances, des outils et des moyens de production.</p>
-      <p>La mise en commun des ressources permet à chacun d’approfondir sa propre recherche. La force du collectif réside dans sa capacité à soutenir la liberté artistique et à favoriser l’émergence de singularités.</p>
+      <p class="manifest-with-wave"><span class="manifest-wave" aria-hidden="true"><svg viewBox="0 0 110 310" focusable="false"><path d="M22,0 C4,66 78,108 66,174 C56,226 12,258 34,310 L35.4,310 C14.4,258 58.8,226 69,174 C81.2,108 6.2,66 23.4,0 Z" fill="currentColor"/></svg></span>La mise en commun des ressources permet à chacun d’approfondir sa propre recherche. La force du collectif réside dans sa capacité à soutenir la liberté artistique et à favoriser l’émergence de singularités.</p>
       <p class="manifest-sustain"><em>Sustain</em> : prolonger, maintenir, soutenir.</p>
       <p>Le nom du label exprime cette continuité entre une pensée du son et une manière de créer ensemble. Prolonger les résonances, soutenir les recherches, donner aux idées le temps et les moyens de prendre forme.</p>
       <p class="manifest-end">Soutenir, se soutenir et donner à de nouvelles sensibilités les moyens d’exister.</p>
