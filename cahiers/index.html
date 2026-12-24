@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Cahiers Sustain : analyses musicales, formes rythmiques et écritures du sonore.">
-  <title>Cahiers Sustain — Sustain Recordings</title>
+  <meta name="description" content="Les Cahiers Sustain sont un espace de publication pour explorer ensemble et mettre en partage ce que la musique, elle aussi, pense.">
+  <title>Les Cahiers Sustain — N° 01 | Sustain Recordings</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,22 +14,47 @@
   <style>
     .cahiers-header .header-inner{gap:1rem}
     .cahiers-home-link{font-size:.87rem;color:var(--ink-muted);text-decoration:underline;text-underline-offset:.2em}
-    .cahiers-main{max-width:920px;margin:auto;padding:3.75rem 0 4.5rem}
-    .cahiers-intro{text-align:center;margin:0 auto 2.8rem;max-width:680px}
-    .cahiers-intro h1{font:400 clamp(3rem,7vw,5.25rem)/1.03 var(--font-serif);letter-spacing:-.03em;margin:0 0 .9rem}
-    .cahiers-intro p{font:400 clamp(1.2rem,2.4vw,1.55rem)/1.5 var(--font-serif);color:var(--ink-muted);margin:0}
-    .cahiers-item{display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);align-items:center;gap:2rem;padding:1.55rem 0;border-block:1px solid var(--border-strong)}
-    .cahiers-item figure{margin:0}
-    .cahiers-item img{display:block;width:100%;height:auto;max-width:270px;border:1px solid var(--border)}
-    .cahiers-item figcaption{font-size:.78rem;color:var(--ink-muted);margin-top:.35rem}
+    .cahiers-main{max-width:920px;margin:auto;padding:clamp(2.7rem,6.6vw,5.75rem) 0 4.5rem}
+    .cahiers-intro{text-align:center;margin:0 auto 2.4rem;max-width:710px}
+    .cahiers-issue{display:inline-flex;align-items:center;gap:.8rem;margin:0 0 1.1rem;color:var(--accent-pictorial);font:500 .84rem/1.5 var(--font-mono);letter-spacing:.15em}
+    .cahiers-issue::before,.cahiers-issue::after{content:"";width:2.1rem;height:1px;background:var(--border-strong)}
+    .cahiers-intro h1{font:400 clamp(2.8rem,8vw,5.25rem)/1.02 var(--font-serif);letter-spacing:-.03em;margin:0 0 1rem}
+    .cahiers-intro .cahiers-presentation{font:400 clamp(1.16rem,2.4vw,1.52rem)/1.5 var(--font-serif);color:var(--ink-muted);margin:0 auto;max-width:50ch}
+    .cahiers-contents{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem 1.3rem;border-block:1px solid var(--border);padding:.7rem 0;margin:0 auto}
+    .cahiers-contents a{font-size:.9rem;color:var(--ink-muted);display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:.26em}
+    .cahiers-contents a:hover{color:var(--accent-pictorial);text-decoration-color:currentColor}
+    .cahiers-manifest,.cahiers-item{scroll-margin-top:100px}
+    .cahiers-manifest{max-width:690px;margin:auto;padding:clamp(2.6rem,6vw,4.2rem) 0}
+    .cahiers-manifest h2{text-align:center;font:400 clamp(2.5rem,5vw,3.8rem)/1.08 var(--font-serif);letter-spacing:-.025em;margin:0 0 1.9rem}
+    .cahiers-manifest p{font:400 clamp(1.23rem,2.8vw,1.4rem)/1.55 var(--font-serif);margin:0 0 1.25em;text-wrap:pretty}
+    .cahiers-manifest .manifest-lead{font-size:clamp(1.36rem,3vw,1.67rem);line-height:1.45}
+    .cahiers-manifest .manifest-sustain{color:var(--accent-pictorial);font-size:clamp(1.42rem,3vw,1.68rem);border-top:1px solid var(--border);padding-top:1.35rem;margin-top:1.75rem;margin-bottom:.75rem}
+    .cahiers-manifest .manifest-end{font-style:italic;color:var(--accent-pictorial);margin-bottom:0}
+    .cahiers-item{display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);align-items:center;gap:clamp(1.5rem,4vw,3.1rem);padding:clamp(1.55rem,4vw,2.9rem) 0;border-block:1px solid var(--border-strong)}
+    .cahiers-item figure{margin:0;min-width:0}
+    .cahiers-item figure a{display:block;width:fit-content;max-width:100%}
+    .cahiers-item img{display:block;width:100%;height:auto;max-width:280px;border:1px solid var(--border)}
+    .cahiers-item figcaption{font-size:.78rem;color:var(--ink-muted);margin-top:.45rem}
     .cahiers-item-info{min-width:0}
     .cahiers-item-meta{font:500 .8rem/1.5 var(--font-mono);letter-spacing:.09em;color:var(--accent-pictorial);margin:0 0 .5rem}
     .cahiers-item h2{font:400 clamp(2.35rem,4vw,3.55rem)/1.1 var(--font-serif);letter-spacing:-.025em;margin:0}
+    .cahiers-item h2 a:hover{color:var(--accent-pictorial)}
     .cahiers-item-subtitle{font:400 italic clamp(1.25rem,2.5vw,1.65rem)/1.3 var(--font-serif);color:var(--accent-pictorial);margin:.4rem 0 .75rem}
     .cahiers-item-desc{margin:0 0 1.15rem;max-width:54ch}
     .cahiers-footer{border-top:1px solid var(--border);padding:1.5rem 0;color:var(--ink-muted);font-size:.88rem;text-align:center}
     a:focus-visible,button:focus-visible{outline:2px solid var(--accent-pictorial);outline-offset:3px}
-    @media(max-width:640px){.cahiers-header .header-inner{flex-wrap:wrap;gap:.45rem;min-height:62px;padding:.7rem 0}.cahiers-header .mini-logo{max-width:157px;height:auto}.cahiers-home-link{font-size:.78rem}.cahiers-main{padding:2.6rem 0 3rem}.cahiers-intro{margin-bottom:1.7rem}.cahiers-item{grid-template-columns:1fr;gap:1.1rem;padding:1.1rem 0}.cahiers-item img{max-width:min(100%,230px)}.cahiers-item h2{font-size:2.5rem}}
+    @media(max-width:640px){
+      .cahiers-header .header-inner{flex-wrap:wrap;gap:.45rem;min-height:62px;padding:.7rem 0}
+      .cahiers-header .mini-logo{max-width:157px;height:auto}
+      .cahiers-home-link{font-size:.78rem}
+      .cahiers-main{padding:2.6rem 0 3rem}
+      .cahiers-intro{margin-bottom:1.8rem}
+      .cahiers-manifest h2{margin-bottom:1.5rem}
+      .cahiers-item{grid-template-columns:1fr;gap:1.1rem;padding:1.6rem 0}
+      .cahiers-item img{max-width:min(100%,260px)}
+      .cahiers-item h2{font-size:2.5rem}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
@@ -44,15 +69,32 @@
     </div>
   </header>
   <main class="container cahiers-main">
-    <section class="cahiers-intro">
-      <h1>Cahiers Sustain</h1>
-      <p>Un espace consacré aux écritures du sonore, aux démarches de composition et aux formes musicales explorées par le label.</p>
+    <section class="cahiers-intro" aria-labelledby="cahiers-title">
+      <p class="cahiers-issue" aria-label="Numéro 1">N° 01</p>
+      <h1 id="cahiers-title">Les Cahiers Sustain</h1>
+      <p class="cahiers-presentation">Les Cahiers Sustain sont un espace de publication pour explorer ensemble et mettre en partage ce que la musique, elle aussi, pense.</p>
     </section>
-    <article class="cahiers-item">
-      <figure><a href="/cahiers/stimmen/" aria-label="Lire le cahier Stimmen"><img src="/assets/sr001-rap-singerz-cover.jpg" alt="Pochette de l’EP RAP SINGERZ, par Trudy"></a><figcaption>SR001 · RAP SINGERZ — © Trudy</figcaption></figure>
+    <nav class="cahiers-contents" aria-label="Sommaire du numéro">
+      <a href="#manifeste">Manifeste</a>
+      <a href="#stimmen">Stimmen (For Y.)</a>
+    </nav>
+    <article class="cahiers-manifest" id="manifeste" aria-labelledby="manifest-title">
+      <h2 id="manifest-title">Manifeste</h2>
+      <p class="manifest-lead">Sustain Recordings défend des musiques qui déplacent les habitudes sensibles et ouvrent de nouvelles possibilités d’écoute. Ce qui rassemble les artistes du label tient à une recherche commune de formes à la fois surprenantes et nécessaires, capables de renouveler l’expérience du son, du temps et du mouvement.</p>
+      <p>L’invention musicale naît aussi bien de la découverte de nouveaux matériaux que d’une manière singulière de mettre en relation des matériaux familiers. Un rythme, une voix, une texture ou un silence peuvent devenir le point de départ d’une expérience inédite. Les héritages musicaux constituent une matière vivante, susceptible d’être déplacée, réinventée et prolongée.</p>
+      <p>Les musiques dansantes, l’ambient et les musiques expérimentales dessinent un territoire ouvert au sein du label. De la danse à la contemplation, de l’écoute intime à l’expérience collective, ces différentes manières de vivre la musique peuvent se rencontrer et se nourrir mutuellement.</p>
+      <p>Une ligne de continuité relie le son acoustique et le son synthétique. La voix, le geste instrumental, les sons enregistrés et la synthèse électronique participent d’un même espace de création. Leurs résonances, leurs prolongements et leurs transformations réciproques constituent l’un des terrains de recherche privilégiés de Sustain.</p>
+      <p>Le label porte également le désir d’une autre manière de produire et de faire circuler la musique. Il entend constituer un écosystème de création, réunir des artistes et des savoir-faire autour de projets singuliers, favoriser le partage des connaissances, des outils et des moyens de production.</p>
+      <p>La mise en commun des ressources permet à chacun d’approfondir sa propre recherche. La force du collectif réside dans sa capacité à soutenir la liberté artistique et à favoriser l’émergence de singularités.</p>
+      <p class="manifest-sustain"><em>Sustain</em> : prolonger, maintenir, soutenir.</p>
+      <p>Le nom du label exprime cette continuité entre une pensée du son et une manière de créer ensemble. Prolonger les résonances, soutenir les recherches, donner aux idées le temps et les moyens de prendre forme.</p>
+      <p class="manifest-end">Soutenir, se soutenir et donner à de nouvelles sensibilités les moyens d’exister.</p>
+    </article>
+    <article class="cahiers-item" id="stimmen" aria-labelledby="stimmen-title">
+      <figure><a href="/cahiers/stimmen/" aria-label="Lire et écouter l’analyse de Stimmen"><img src="/assets/sr001-rap-singerz-cover.jpg" alt="Pochette de l’EP RAP SINGERZ, par Trudy"></a><figcaption>SR001 · RAP SINGERZ — © Trudy</figcaption></figure>
       <div class="cahiers-item-info">
         <p class="cahiers-item-meta">ANALYSE MUSICALE · SR001</p>
-        <h2><a href="/cahiers/stimmen/">Stimmen (For Y.)</a></h2>
+        <h2 id="stimmen-title"><a href="/cahiers/stimmen/">Stimmen (For Y.)</a></h2>
         <p class="cahiers-item-subtitle">Rythmes, voix et temporalités</p>
         <p class="cahiers-item-desc">Des cycles rythmiques de la musique arabe à la citation de <em>Stimmung</em> de Karlheinz Stockhausen.</p>
         <a class="btn btn-outline" href="/cahiers/stimmen/">Lire et écouter</a>
