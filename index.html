@@ -40,6 +40,14 @@
     }
     @media(min-width:1201px){.home-page .main-nav{gap:1rem}}
     @media(max-width:640px){.home-manifest h2{margin-bottom:1.5rem}}
+    /* Photographies du Label et de La Sustain : cadrages d’origine. */
+    .label-mineral-frame img,.sustain-violet-frame img{aspect-ratio:auto;object-fit:contain;filter:none}
+    .sustain-events-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;align-items:start}
+    .sustain-violet-frame{width:min(100%,290px);margin:0 auto}
+    @media(min-width:1000px){
+      .sustain-events-layout{grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:1.5rem}
+      .sustain-violet-frame{width:100%;margin:0}
+    }
   </style>
 </head>
 <body class="home-page">
@@ -174,9 +182,9 @@
             Chaque sortie est conçue comme un objet singulier liant l'expérimentation musicale à un travail plastique ou scénique.
           </p>
 
-          <figure class="editorial-single-frame" aria-label="Archive visuelle — Matière">
-            <img src="assets/photo-matiere.jpg" alt="Matière murale, traces d'encre et brique — © Trudy" loading="lazy" />
-            <figcaption><span>© Trudy</span></figcaption>
+          <figure class="editorial-single-frame label-mineral-frame" aria-label="Diagonales minérales">
+            <img src="assets/photo-diagonales-minerales.jpg" alt="Lignes obliques de lumière sur une surface minérale." width="1750" height="1167" loading="lazy" decoding="async" />
+            <figcaption><span>© Mina et Michel Larbi</span></figcaption>
           </figure>
 
         </div>
@@ -369,7 +377,7 @@
             </svg>
           </div>
         </div>
-        <div class="section-body">
+        <div class="section-body sustain-events-layout">
           <div class="events-card">
             <p class="editorial-text">
               <strong>Sustain Recordings</strong> prolonge ses explorations musicales dans les heures vives du club et celles, plus lentes, du lieu d'exposition ou de la salle de concert.
@@ -378,6 +386,10 @@
               <strong>La Sustain</strong> déploie des formes décloisonnées où s'articulent création sonore et expérimentations visuelles et scéniques.
             </p>
           </div>
+          <figure class="editorial-single-frame sustain-violet-frame" aria-label="Violet sur béton">
+            <img src="assets/photo-violet-sur-beton.jpg" alt="Deux halos violets sur une surface de béton texturée." width="1167" height="1750" loading="lazy" decoding="async" />
+            <figcaption><span>© Mina et Michel Larbi</span></figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -550,7 +562,7 @@
           RNA : W353026350 · SIREN : 132 431 008 · SIRET : 132 431 008 00011 · Hébergement : IONOS SARL
         </p>
         <p class="footer-copyright">
-          © Visuels : Trudy/Marie-Noëlle Gilles
+          © Visuels de l’EP et du podcast : Trudy/Marie-Noëlle Gilles · © Photographies : Mina et Michel Larbi
         </p>
       </div>
     </div>
