@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="resonance.css">
   <link rel="stylesheet" href="harmonics.css?v=3">
-  <script defer src="script.js"></script>
+  <script defer src="script.js?v=polygones-1"></script>
   <script defer src="rhythm.js"></script>
   <script defer src="mixer.js"></script>
   <script defer src="voice-data.js"></script>
@@ -159,7 +159,7 @@
             <div class="cycle-reflection"><p>À l’image des astres qui parcourent leurs orbites selon des périodes différentes, les cycles rythmiques évoluent indépendamment les uns des autres. Leur réalignement évoque une configuration astronomique particulière, telle qu’une éclipse : la rencontre de plusieurs temporalités.</p></div>
           </div>
           <figure class="cycle-figure">
-            <svg id="cycle-wheel" viewBox="0 0 400 400" role="img" aria-label="Trois anneaux représentent le Dawr Hindi, le 4/4 et l’Aqsaq. Les trois marqueurs se rejoignent au départ et après 504 croches."></svg>
+            <svg id="cycle-wheel" viewBox="0 0 400 400" role="img" aria-label="Les polygones relient les frappes du Dawr Hindi, du kick et de l’Aqsaq. Les marqueurs parcourent leurs cycles respectifs et se rejoignent après 504 croches."></svg>
             <figcaption class="wheel-legend"><span><i class="ring-dawr"></i> Dawr Hindi · 7 croches</span><span><i class="ring-kick"></i> Cadre 4/4 · 8 croches</span><span><i class="ring-hat"></i> Aqsaq · 9 croches</span></figcaption>
           </figure>
           <div class="cycle-controls" aria-label="Animation du réalignement">
@@ -179,12 +179,18 @@
               <button type="button" class="seek-btn" id="cycle-reset">Début</button>
               <button type="button" class="seek-btn" id="cycle-prev" aria-label="Croche précédente">−1</button>
               <button type="button" class="seek-btn" id="cycle-next" aria-label="Croche suivante">+1</button>
-              <label class="cycle-speed" for="cycle-speed">Vitesse <select id="cycle-speed"><option value="0.5">× 0,5</option><option value="1" selected>× 1 · 60 BPM</option><option value="2">× 2</option><option value="4">× 4</option><option value="8">× 8</option><option value="16">× 16</option></select></label>
+              <label class="cycle-speed" for="cycle-speed">Vitesse <select id="cycle-speed"><option value="0.5">× 0,5</option><option value="1" selected>× 1 · 60 BPM</option><option value="2">× 2</option><option value="2.2666666666666666">136 BPM · Stimmen</option><option value="4">× 4</option><option value="8">× 8</option><option value="16">× 16</option></select></label>
             </div>
             <button type="button" class="text-link cycle-jump" id="cycle-jump">Dernières croches</button>
-            <p class="fine">Chaque anneau s’illumine brièvement au retour à son point de départ.</p>
+            <div class="score-voice-list" style="--voice-count:3" role="group" aria-label="Couches sonores de la roue polymétrique">
+              <button type="button" class="score-voice" data-cycle-voice="kick" aria-pressed="true"><span class="score-voice-mark" aria-hidden="true"></span><span class="score-voice-name"><strong>Kick</strong><small>4/4</small></span><span class="score-voice-state">Actif</span></button>
+              <button type="button" class="score-voice score-voice-dawr" data-cycle-voice="dawr" aria-pressed="true"><span class="score-voice-mark" aria-hidden="true"></span><span class="score-voice-name"><strong>Dawr Hindi</strong><small>Hi-hat · 7/8</small></span><span class="score-voice-state">Actif</span></button>
+              <button type="button" class="score-voice score-voice-aqsaq" data-cycle-voice="aqsaq" aria-pressed="true"><span class="score-voice-mark" aria-hidden="true"></span><span class="score-voice-name"><strong>Aqsaq</strong><small>Hi-hat · 9/8</small></span><span class="score-voice-state">Actif</span></button>
+            </div>
+            <p class="fine" id="cycle-audio-status" role="status" aria-live="polite"></p>
+            <p class="fine">Les sommets des figures relient les frappes principales, les points creux indiquent les autres croches. Les sommets s’illuminent au passage du marqueur, et chaque anneau s’éclaire au retour à son point de départ.</p>
           </div>
-          <p class="global-fine fine">Modèle théorique de trois motifs démarrant ensemble et se répétant sans interruption à subdivision identique.</p>
+          <p class="global-fine fine">Modèle théorique de trois motifs démarrant ensemble et se répétant sans interruption à subdivision identique, sonorisé par des frappes isolées du kick et des deux hi-hats de <em>Stimmen</em>.</p>
         </div>
       </div>
     </section>
