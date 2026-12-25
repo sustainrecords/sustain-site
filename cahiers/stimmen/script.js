@@ -22,9 +22,9 @@ function drawWheel() {
   const center=200, total=504, tempo=60;
   // Positions des frappes principales, identiques aux diagrammes et à la partition.
   const rings=[
-    {key:"dawr",n:7,r:156,col:"var(--dawr-deep)",attacks:[0,1,2,3,5]},
-    {key:"kick",n:8,r:116,col:"var(--kick-deep)",attacks:[0,2,4,6]},
-    {key:"aqsaq",n:9,r:76,col:"var(--aqsaq-deep)",attacks:[0,2,4,6,8]}
+    {key:"dawr",n:7,r:172,col:"var(--wheel-dawr)",attacks:[0,1,2,3,5]},
+    {key:"kick",n:8,r:102,col:"var(--wheel-kick)",attacks:[0,2,4,6]},
+    {key:"aqsaq",n:9,r:65,col:"var(--wheel-aqsaq)",attacks:[0,2,4,6,8]}
   ];
   const pt=(r,j,n)=>[center+r*Math.sin(2*Math.PI*j/n),center-r*Math.cos(2*Math.PI*j/n)];
   const $=id=>document.getElementById(id);
@@ -39,30 +39,26 @@ function drawWheel() {
   const clock=()=>audioClock?ctx.currentTime:performance.now()/1000;
 
   s(svg,"title",{},"Géométrie et réalignement des cycles de sept, huit et neuf croches");
-  s(svg,"desc",{},"Les sommets des figures marquent les frappes principales, les points creux les autres croches. Des marqueurs tournent à des vitesses différentes et rejoignent le sommet après 504 croches.");
-  const axis=line(svg,200,23,200,126,{stroke:"var(--muted)","stroke-width":1.5,"stroke-dasharray":"3 5"});
-  txt(svg,200,13,"DÉBUT DE CYCLE",{"font-size":11,"font-weight":600,"letter-spacing":2,"text-anchor":"middle",fill:"var(--muted)"});
-  // Les orbites puis les polygones puis les marqueurs : les sommets restent lisibles.
+  s(svg,"desc",{},"Les sommets marquent les frappes principales des couches actives. Les points creux représentent les autres croches. Les cycles évoluent selon une horloge commune et se réalignent après 504 croches.");
+  const axis=line(svg,200,22,200,142,{stroke:"var(--muted)","stroke-width":1,"stroke-dasharray":"2 5",opacity:.45});
+  const axisLabel=txt(svg,200,13,"DÉBUT DE CYCLE",{"font-size":10,"font-weight":600,"letter-spacing":2,"text-anchor":"middle",fill:"var(--muted)"});
+  // Chaque couche forme un groupe autonome. Les rayons sont espacés
+  // pour que les trois polygones ne se croisent plus.
   rings.forEach(r=>{
-    r.track=s(svg,"circle",{cx:center,cy:center,r:r.r,fill:"none",stroke:r.col,"stroke-width":1.3,opacity:.32});
-    r.flash=s(svg,"circle",{cx:center,cy:center,r:r.r,fill:"none",stroke:r.col,"stroke-width":7,opacity:0});
-  });
-  rings.forEach(r=>{
-    r.shape=s(svg,"polygon",{"data-wheel-figure":r.key,points:r.attacks.map(j=>pt(r.r,j,r.n).join(",")).join(" "),fill:"none",stroke:r.col,"stroke-width":2.25,"stroke-linejoin":"round",opacity:.83});
-  });
-  rings.forEach(r=>{
+    r.group=s(svg,"g",{"data-wheel-layer":r.key});
+    r.track=s(r.group,"circle",{cx:center,cy:center,r:r.r,fill:"none",stroke:r.col,"stroke-width":1,"stroke-dasharray":"2 5",opacity:.16});
+    r.shape=s(r.group,"polygon",{"data-wheel-figure":r.key,points:r.attacks.map(j=>pt(r.r,j,r.n).join(",")).join(" "),fill:"none",stroke:r.col,"stroke-width":2.7,"stroke-linejoin":"round",opacity:.96});
     r.vertices=[];
     for(let i=0;i<r.n;i++){
       const [x,y]=pt(r.r,i,r.n),attack=r.attacks.includes(i);
-      r.vertices.push(s(svg,"circle",{"data-wheel-step":r.key+"-"+i,"data-attack":String(attack),cx:x,cy:y,r:attack?5:2.8,fill:attack?r.col:"var(--surface)",stroke:attack?"var(--surface)":r.col,"stroke-width":attack?1:1,opacity:attack?1:.7}));
+      r.vertices.push(s(r.group,"circle",{"data-wheel-step":r.key+"-"+i,"data-attack":String(attack),cx:x,cy:y,r:attack?4.7:2.5,fill:attack?r.col:"var(--bg)",stroke:attack?"var(--bg)":r.col,"stroke-width":1,opacity:attack?1:.6}));
     }
     const [x,y]=pt(r.r,0,r.n);
-    r.pulse=s(svg,"circle",{"data-wheel-pulse":r.key,cx:x,cy:y,r:11,fill:r.col,opacity:0});
-    r.halo=s(svg,"circle",{cx:x,cy:y,r:11,fill:r.col,opacity:.12});
-    r.marker=s(svg,"circle",{"data-wheel-marker":r.key,cx:x,cy:y,r:6.5,fill:"var(--surface)",stroke:r.col,"stroke-width":2.2});
+    r.pulse=s(r.group,"circle",{"data-wheel-pulse":r.key,cx:x,cy:y,r:11,fill:r.col,opacity:0});
+    r.marker=s(r.group,"circle",{"data-wheel-marker":r.key,cx:x,cy:y,r:6.5,fill:"var(--bg)",stroke:r.col,"stroke-width":2.3});
   });
-  const numeral=txt(svg,200,200,"0",{"font-family":"EB Garamond, Georgia, serif","font-size":48,"letter-spacing":-1.6,"text-anchor":"middle",fill:"var(--ink)"});
-  txt(svg,200,225,"/ 504 CROCHES",{"font-size":10,"letter-spacing":1,"text-anchor":"middle",fill:"var(--muted)"});
+  const numeral=txt(svg,200,199,"0",{"font-family":"EB Garamond, Georgia, serif","font-size":42,"letter-spacing":-1.6,"text-anchor":"middle",fill:"var(--ink)"});
+  txt(svg,200,220,"/ 504 CROCHES",{"font-size":9,"letter-spacing":.7,"text-anchor":"middle",fill:"var(--muted)"});
 
   function say(message){status.textContent=message;}
   function show(t,force=false){
@@ -70,24 +66,26 @@ function drawWheel() {
     const step=Math.min(total,Math.floor(value+1e-8)), frac=Math.max(0,value-step);
     for(const ring of rings){
       const phase=value%ring.n, current=step%ring.n, enabled=audible.has(ring.key);
+      ring.group.setAttribute("display",enabled?"inline":"none");
+      ring.group.setAttribute("aria-hidden",String(!enabled));
+      // La phase reste calculée à partir du temps global, même après un mute.
+      if(!enabled)continue;
       const [x,y]=pt(ring.r,phase,ring.n);
-      for(const node of [ring.marker,ring.halo]){node.setAttribute("cx",x);node.setAttribute("cy",y);}
+      ring.marker.setAttribute("cx",x);ring.marker.setAttribute("cy",y);
       const light=Math.max(0,1-phase/.75);
-      ring.flash.setAttribute("opacity",String(light*.30));
-      ring.track.setAttribute("opacity",String(.32+light*.40));
-      ring.shape.setAttribute("opacity",enabled?".83":".35");
-      ring.marker.setAttribute("opacity",enabled?"1":".57");
+      ring.track.setAttribute("opacity",String(.14+light*.12));
       const hit=ring.attacks.includes(current), pulse=hit?Math.max(0,1-frac/.82):0;
       const [px,py]=pt(ring.r,current,ring.n);
       ring.pulse.setAttribute("cx",px);ring.pulse.setAttribute("cy",py);
       ring.pulse.setAttribute("r",String(8+5*(1-pulse)));
-      ring.pulse.setAttribute("opacity",String(pulse*(enabled ? .28 : .12)));
+      ring.pulse.setAttribute("opacity",String(pulse*.30));
       ring.vertices.forEach((v,i)=>{
         const attack=ring.attacks.includes(i);
-        v.setAttribute("r",String(attack?(i===current?5+1.6*pulse:5):2.8));
-        v.setAttribute("opacity",String(attack?(enabled?1:.55):.55));
+        v.setAttribute("r",String(attack?(i===current?4.7+1.6*pulse:4.7):2.5));
       });
     }
+    axis.setAttribute("display",audible.size?"inline":"none");
+    axisLabel.setAttribute("display",audible.size?"inline":"none");
     if(step===previousStep&&!force)return;
     previousStep=step;
     numeral.textContent=String(step);
@@ -101,7 +99,7 @@ function drawWheel() {
     const aligned=step===0||step===total;
     state.dataset.aligned=String(aligned);
     state.textContent=step===total?"Réalignement commun":step===0?"Départ commun":"Cycles décalés";
-    axis.setAttribute("opacity",aligned?"1":".45");
+    axis.setAttribute("opacity",aligned?".7":".32");
     $("cycle-prev").disabled=step===0;
     $("cycle-next").disabled=step===total;
   }

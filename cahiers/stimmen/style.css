@@ -246,3 +246,17 @@ a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:poi
 @media(max-width:760px){.vocal-depth{margin-top:2rem;padding-top:1.35rem}.vocal-depth-intro,.vocal-depth-conclusion{grid-template-columns:1fr;gap:.7rem}.vocal-parallel{grid-template-columns:1fr;margin:1.1rem 0}.vocal-parallel-side{padding:1.1rem}.spectral-hypothesis{grid-template-columns:1fr;gap:1.25rem;padding:1rem}.harmonic-equation{max-width:420px;gap:.5rem}.voice-spectrogram-figure canvas{height:310px!important}.voice-analysis-tabs button{min-height:44px}}
 
 .cahiers-breadcrumb{text-decoration:underline;text-underline-offset:.2em}.cahiers-breadcrumb:hover{color:var(--ink)}
+
+/* Géométrie des cycles : palette propre à la roue (jour et nuit). */
+#realignement{--wheel-kick:#985812;--wheel-dawr:#126F68;--wheel-aqsaq:#4B4AA7}
+[data-theme="dark"] #realignement{--wheel-kick:#E6B76C;--wheel-dawr:#77CDB8;--wheel-aqsaq:#A7AEF3}
+#realignement .ring-kick{background:var(--wheel-kick)}
+#realignement .ring-dawr{background:var(--wheel-dawr)}
+#realignement .ring-hat{background:var(--wheel-aqsaq)}
+#realignement .count-kick{border-color:var(--wheel-kick)}
+#realignement .count-dawr{border-color:var(--wheel-dawr)}
+#realignement .count-aqsaq{border-color:var(--wheel-aqsaq)}
+#realignement [data-cycle-voice="kick"]{--voice-accent:var(--wheel-kick)}
+#realignement [data-cycle-voice="dawr"]{--voice-accent:var(--wheel-dawr)}
+#realignement [data-cycle-voice="aqsaq"]{--voice-accent:var(--wheel-aqsaq)}
+#realignement [data-cycle-voice]{--voice-bg:color-mix(in srgb,var(--voice-accent) 13%,var(--surface))}
