@@ -47,7 +47,7 @@
     .sustain-events-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;align-items:start}
     .sustain-diptych{margin:0;max-width:560px}
     .sustain-diptych-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(5px,1vw,12px)}
-    .sustain-diptych-pair img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain}
+    .sustain-diptych-pair img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
     .label-mineral-frame figcaption,.sustain-diptych figcaption{display:block;font-family:var(--font-mono);font-size:.66rem;line-height:1.15;color:var(--ink-muted);margin:0;padding:2px 0 0}
     .sustain-diptych figcaption{display:flex;justify-content:space-between;align-items:flex-start}
     .diptych-pause{font:inherit;color:inherit;background:transparent;border:0;padding:2px 0 10px 12px;min-height:32px;cursor:pointer}
@@ -393,8 +393,8 @@
           </div>
           <figure class="sustain-diptych" id="sustain-diptych" aria-label="Diptyque photographique animé">
             <div class="sustain-diptych-pair">
-              <img id="diptych-left" src="assets/photo-sustain-10-braise.webp" alt="Braise — lumière rouge incandescente sur une surface minérale." width="1024" height="1536" loading="lazy" decoding="async" />
-              <img id="diptych-right" src="assets/photo-sustain-09-violet-sur-beton.webp" alt="Violet sur béton — deux halos violets sur une surface texturée." width="1024" height="1536" loading="lazy" decoding="async" />
+              <img id="diptych-left" src="assets/diptych-640-10-braise.webp" alt="Braise — lumière rouge incandescente sur une surface minérale." width="640" height="960" loading="lazy" decoding="async" />
+              <img id="diptych-right" src="assets/diptych-640-09-violet-sur-beton.webp" alt="Violet sur béton — deux halos violets sur une surface texturée." width="640" height="960" loading="lazy" decoding="async" />
             </div>
             <figcaption><span>©</span><button type="button" class="diptych-pause" id="diptych-pause" aria-label="Mettre le diptyque en pause" hidden><span aria-hidden="true">Ⅱ</span> <span>Pause</span></button></figcaption>
           </figure>
@@ -790,24 +790,29 @@
     "06":["06-or-et-bleu","Or et bleu"],
     "04":["04-matiere-violette","Matière violette"]
   };
-  const path=id=>"assets/photo-sustain-"+photos[id][0]+".webp";
+  const path=id=>"assets/diptych-640-"+photos[id][0]+".webp";
   const duration=64;
   const leftScore=[[0,"10"],[1.1,"14"],[8,"11"],[17,"14"],[25,"10"],[31,"05"],[33,"14"],[35,"10"],[45,"04"],[54,"06"]];
   const rightScore=[[0,"09"],[2.6,"05"],[11,"06"],[20,"09"],[25,"04"],[29,"09"],[32,"11"],[34,"06"],[35,"09"],[49,"14"],[59,"11"]];
   function at(score,time){let key=score[0][1];for(const [start,id] of score){if(start>time)break;key=id}return key;}
   const cache={};
-  // Précharger les images avant leur apparition, en priorité les deux premiers cuts.
-  for(const id of ["14","05","11","06","04","10","09"]){
-    const img=new Image();
-    if(id==="14"||id==="05")img.fetchPriority="high";
-    img.src=path(id);cache[id]=img;
+  let preloaded=false;
+  // Précharger à l'approche du diptyque, pas au chargement de la page.
+  function preload(){
+    if(preloaded)return;
+    preloaded=true;
+    for(const id of ["14","05","11","06","04","10","09"]){
+      const img=new Image();
+      if(id==="14"||id==="05")img.fetchPriority="high";
+      img.src=path(id);cache[id]=img;
+    }
   }
   left.dataset.photo="10";right.dataset.photo="09";
   let elapsed=0,previous=null,frame=0,visible=false;
   let paused=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function show(el,id){
     const img=cache[id];
-    if(el.dataset.photo!==id&&img.complete&&img.naturalWidth>0){
+    if(el.dataset.photo!==id&&img&&img.complete&&img.naturalWidth>0){
       el.src=path(id);el.alt=photos[id][1];el.dataset.photo=id;
     }
   }
@@ -836,11 +841,16 @@
   button.addEventListener("click",()=>{paused=!paused;updateButton();schedule();});
   document.addEventListener("visibilitychange",schedule);
   if("IntersectionObserver" in window){
+    const nearObserver=new IntersectionObserver(entries=>{
+      if(entries[0].isIntersecting){preload();nearObserver.disconnect();}
+    },{rootMargin:"800px 0px",threshold:0});
+    nearObserver.observe(figure);
     new IntersectionObserver(entries=>{
-      visible=entries[0].isIntersecting&&entries[0].intersectionRatio>=0.05;schedule();
+      visible=entries[0].isIntersecting&&entries[0].intersectionRatio>=0.05;
+      if(visible)preload();schedule();
     },{threshold:[0,0.05]}).observe(figure.querySelector(".sustain-diptych-pair"));
   }else{
-    visible=true;schedule();
+    preload();visible=true;schedule();
   }
 })();
 </script>
