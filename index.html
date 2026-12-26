@@ -53,6 +53,15 @@
     .diptych-pause{font:inherit;color:inherit;background:transparent;border:0;padding:2px 0 10px 12px;min-height:32px;cursor:pointer}
     .diptych-pause:focus-visible{outline:2px solid currentColor;outline-offset:3px}
     .diptych-pause[hidden]{display:none}
+  
+    .film-teaser{margin-top:clamp(1.7rem,4vw,2.8rem);padding-top:1.55rem;border-top:1px solid var(--border);min-width:0}
+    .film-teaser h3{font:400 clamp(1.85rem,4vw,2.55rem)/1.08 var(--font-serif);margin:0 0 1rem;letter-spacing:-.02em}
+    .film-teaser figure{margin:0 0 .7rem}
+    .film-teaser-image{display:block}
+    .film-teaser-image img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+    .film-teaser figcaption{font:.72rem/1.35 var(--font-mono);color:var(--ink-muted);text-align:right;padding-top:.12rem}
+    .film-teaser p{font-size:.98rem;margin:.5rem 0 .9rem}
+    .film-teaser-link{color:var(--accent-pictorial);font:400 .86rem/1.5 var(--font-mono);border-bottom:1px solid var(--border-strong);padding-bottom:.18rem}
   </style>
 </head>
 <body class="home-page">
@@ -398,6 +407,17 @@
             </div>
             <figcaption><span>©</span><button type="button" class="diptych-pause" id="diptych-pause" aria-label="Mettre le diptyque en pause" hidden><span aria-hidden="true">Ⅱ</span> <span>Pause</span></button></figcaption>
           </figure>
+          <article class="film-teaser">
+            <h3><a href="/la-sustain/non-indifferente-lumiere/">La non-indifférente lumière</a></h3>
+            <figure>
+              <a class="film-teaser-image" href="/la-sustain/non-indifferente-lumiere/" aria-label="Découvrir La non-indifférente lumière">
+                <img src="assets/non-indifferente-lumiere/frame-04.webp" alt="Ondulations de lumière colorée sur le verre." width="960" height="540" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>©</figcaption>
+            </figure>
+            <p>Un film où se rencontrent matière lumineuse, matière sonore et temporalités, à partir de photographies de l’église Saint-Joseph du Havre.</p>
+            <a class="film-teaser-link" href="/la-sustain/non-indifferente-lumiere/">Découvrir le film <span aria-hidden="true">↗</span></a>
+          </article>
         </div>
       </div>
     </section>

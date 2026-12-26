@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La non-indifférente lumière — Sustain Recordings</title>
+  <meta name="description" content="Un film de Léo Larbi à partir des photographies de Mina et Michel Larbi. Matière lumineuse, composition sonore et temporalités.">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../../style.css?v=20261221">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Space+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <script>try{const t=localStorage.getItem('sr-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <style>
+    .film-page .film-shell{width:min(920px,90vw);margin:auto;padding:clamp(2rem,6vw,4.7rem) 0}
+    .film-page .header-inner{gap:1rem}
+    .film-page .mini-logo{max-width:60vw;height:auto;max-height:16px}
+    .film-back,.film-youtube{font:400 .82rem/1.5 var(--font-mono);color:var(--accent-pictorial);text-decoration:underline;text-underline-offset:.25em}
+    .film-heading{text-align:center;margin:clamp(2rem,5vw,3.8rem) auto 2rem;max-width:780px}
+    .film-heading h1{font:400 clamp(2.6rem,6.6vw,4.9rem)/1.01 var(--font-serif);letter-spacing:-.03em;margin:0 0 .85rem;text-wrap:balance}
+    .film-heading p{font:400 .84rem/1.5 var(--font-mono);color:var(--ink-muted);margin:0}
+    .film-player{aspect-ratio:16/9;position:relative;background:#0b0b0b;overflow:hidden}
+    .film-play{display:grid;place-items:center;position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#111;cursor:pointer;color:#fff}
+    .film-play img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+    .film-play-label{position:relative;display:flex;align-items:center;gap:.65rem;background:rgba(12,12,12,.84);color:#fff;font:500 clamp(.78rem,2.4vw,1rem)/1.25 var(--font-sans);padding:.8rem 1.15rem;border:1px solid rgba(255,255,255,.7)}
+    .film-play:hover .film-play-label{background:#161615}
+    .film-play:focus-visible{outline:3px solid var(--accent-pictorial);outline-offset:3px}
+    .film-player iframe{border:0;width:100%;height:100%;display:block}
+    .film-player-meta{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.4rem}
+    .film-copy{font:.72rem/1.4 var(--font-mono);color:var(--ink-muted)}
+    .film-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,2.2vw,1.3rem);margin:0}
+    .film-gallery img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block;background:#111}
+    .film-section-title{font:400 clamp(1.7rem,3.5vw,2.5rem)/1.1 var(--font-serif);margin:0 0 1.1rem}
+    .film-section{margin:clamp(2.6rem,6vw,4.6rem) 0 0}
+    .film-notice{max-width:680px;margin-inline:auto;border-top:1px solid var(--border);padding-top:2rem}
+    .film-notice p{font:400 clamp(1.19rem,2.8vw,1.42rem)/1.56 var(--font-serif);margin:0 0 1.2em;text-wrap:pretty}
+    .film-credits{border-top:1px solid var(--border);margin-top:2rem;padding-top:1.3rem;color:var(--ink-muted);font:400 .87rem/1.7 var(--font-sans)}
+    .film-credits p{font:inherit;margin:0 0 .4rem}
+    .film-footer{border-top:1px solid var(--border);padding:1.2rem 0;text-align:center;color:var(--ink-muted);font:400 .78rem/1.5 var(--font-mono)}
+    @media(max-width:540px){.film-gallery{grid-template-columns:1fr;gap:.8rem}.film-page .header-inner{min-height:62px}.film-heading{margin-top:2rem}.film-page .theme-toggle{white-space:nowrap;min-height:42px}}
+  </style>
+</head>
+<body class="film-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-mini" aria-label="Accueil Sustain Recordings">
+        <img src="../../assets/logo-sustain-wordmark-dark.png" alt="Sustain Recordings" class="mini-logo logo-for-light">
+        <img src="../../assets/logo-sustain-wordmark-light.png" alt="Sustain Recordings" class="mini-logo logo-for-dark">
+      </a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Basculer le mode clair ou sombre"><span class="theme-dot"></span><span id="theme-label">Nuit</span></button>
+    </div>
+  </header>
+  <main class="film-shell">
+    <a class="film-back" href="/#la-sustain">← La Sustain</a>
+    <div class="film-heading">
+      <h1>La non-indifférente lumière</h1>
+      <p>Film · 2026 · 25 min 28 s</p>
+    </div>
+    <div class="film-player" id="film-player">
+      <button class="film-play" id="film-play" type="button" aria-label="Regarder La non-indifférente lumière">
+        <img src="../../assets/non-indifferente-lumiere/frame-04.webp" alt="" width="960" height="540" fetchpriority="high">
+        <span class="film-play-label"><span aria-hidden="true">▶</span> Regarder le film</span>
+      </button>
+    </div>
+    <div class="film-player-meta"><span class="film-copy">©</span><a class="film-youtube" href="https://youtu.be/3FauTOrcQ3w" target="_blank" rel="noopener noreferrer">Voir sur YouTube ↗</a></div>
+    <section class="film-section" aria-labelledby="gallery-title">
+      <h2 class="film-section-title" id="gallery-title">Photogrammes</h2>
+      <div class="film-gallery">
+        <img src="../../assets/non-indifferente-lumiere/frame-01.webp" alt="Lumière colorée sur une matière minérale." width="960" height="540" loading="lazy" decoding="async">
+        <img src="../../assets/non-indifferente-lumiere/texte-01.webp" alt="Carton du film : VITESSE, lettres blanches sur fond noir." width="960" height="540" loading="lazy" decoding="async">
+        <img src="../../assets/non-indifferente-lumiere/frame-02.webp" alt="Reflets rouges et texture granulaire." width="960" height="540" loading="lazy" decoding="async">
+        <img src="../../assets/non-indifferente-lumiere/frame-03.webp" alt="Lumière violette sur le béton." width="960" height="540" loading="lazy" decoding="async">
+        <img src="../../assets/non-indifferente-lumiere/frame-04.webp" alt="Ondulations de lumière colorée sur le verre." width="960" height="540" loading="lazy" decoding="async">
+        <img src="../../assets/non-indifferente-lumiere/texte-02.webp" alt="Carton du film : le vide regarde le vide." width="960" height="540" loading="lazy" decoding="async">
+        <img src="../../assets/non-indifferente-lumiere/frame-06.webp" alt="Diptyque de matière orange et de texture en noir et blanc." width="960" height="540" loading="lazy" decoding="async">
+        <img src="../../assets/non-indifferente-lumiere/frame-07.webp" alt="Composition géométrique de vitraux colorés." width="960" height="540" loading="lazy" decoding="async">
+      </div>
+      <div class="film-copy" style="text-align:right;margin-top:.2rem">©</div>
+    </section>
+    <section class="film-section film-notice" aria-labelledby="notice-title">
+      <h2 class="film-section-title" id="notice-title">Notice</h2>
+      <p>À partir de photographies prises dans l'église Saint-Joseph du Havre, <em>La non-indifférente lumière</em> explore les relations entre matière lumineuse, matière sonore et temporalités.</p>
+      <p>Le montage photographique et la composition sonore déploient leurs propres régimes de vitesse, de suspension et de résonance. De la contemplation à l'intensification rythmique, le film interroge ce qui, dans l'immobilité même de l'image, ne cesse de se mouvoir.</p>
+      <p>Cette création s'inscrit dans le cadre de La Sustain, espace consacré aux formes transversales du label. Dans les vibrations colorées du verre, les aspérités du béton et les pulsations de la matière sonore se joue l'une des recherches de Sustain Recordings : faire de la rencontre entre les arts l'occasion de sentir autrement, d'entendre autrement, d'habiter autrement le temps.</p>
+      <div class="film-credits">
+        <p>Images : Mina et Michel Larbi</p>
+        <p>Montage et composition sonore : Léo Larbi</p>
+        <p>Avec les mots de Henri Michaux, Yunmen Wenyan, Nyoshul Khenpo et Santōka.</p>
+        <p>Sustain Recordings — 2026.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="film-footer"><a href="/">Sustain Recordings</a></footer>
+  <script>
+    const root=document.documentElement;
+    const label=document.getElementById('theme-label');
+    function syncTheme(){label.textContent=root.dataset.theme==='dark'?'Jour':'Nuit';}
+    syncTheme();
+    document.getElementById('theme-toggle').addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('sr-theme',root.dataset.theme);}catch(e){}syncTheme();});
+    document.getElementById('film-play').addEventListener('click',()=>{
+      const frame=document.createElement('iframe');
+      frame.title='La non-indifférente lumière';
+      frame.src='https://www.youtube-nocookie.com/embed/3FauTOrcQ3w?autoplay=1&rel=0';
+      frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.referrerPolicy='strict-origin-when-cross-origin';
+      frame.allowFullscreen=true;
+      document.getElementById('film-player').replaceChildren(frame);
+      frame.focus();
+    });
+  </script>
+</body>
+</html>
