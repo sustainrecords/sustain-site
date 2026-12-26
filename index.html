@@ -41,13 +41,14 @@
     @media(min-width:1201px){.home-page .main-nav{gap:1rem}}
     @media(max-width:640px){.home-manifest h2{margin-bottom:1.5rem}}
     /* Photographies du Label et de La Sustain : cadrages d’origine. */
+    .label-mineral-frame{background:transparent;border:0;padding:0;box-shadow:none;gap:0}
     .label-mineral-frame img{height:auto;aspect-ratio:auto;object-fit:contain;filter:none}
     .label-mineral-frame:hover img{transform:none}
     .sustain-events-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;align-items:start}
     .sustain-diptych{margin:0;max-width:560px}
     .sustain-diptych-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(5px,1vw,12px)}
     .sustain-diptych-pair img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain}
-    .sustain-diptych figcaption{font-family:var(--font-mono);font-size:.66rem;color:var(--ink-muted);padding:.5rem 0 0}
+    .label-mineral-frame figcaption,.sustain-diptych figcaption{display:block;font-family:var(--font-mono);font-size:.66rem;line-height:1.15;color:var(--ink-muted);margin:0;padding:2px 0 0}
   </style>
 </head>
 <body class="home-page">
