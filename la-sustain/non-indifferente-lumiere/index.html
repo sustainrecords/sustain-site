@@ -42,6 +42,22 @@
     .film-epigraph blockquote{margin:0 0 .65rem;font:400 italic clamp(1.35rem,3vw,1.7rem)/1.4 var(--font-serif);text-wrap:balance}
     .film-epigraph figcaption{font:400 .78rem/1.5 var(--font-sans);color:var(--ink-muted)}
     .film-notice-subtitle{font:400 clamp(1.5rem,3vw,2rem)/1.16 var(--font-serif);margin:2rem 0 1rem}
+
+    .film-chapter{margin-top:clamp(2.8rem,6vw,4.2rem)}
+    .film-notice-subtitle{margin:0 0 1.1rem}
+    .film-chapter .film-epigraph{margin:1rem auto 1.8rem;max-width:33rem}
+    .film-with-wave{position:relative}
+    .film-wave{position:absolute;display:block;top:.2em;right:calc(100% + 15px);width:59px;height:110px;color:var(--accent-pictorial);opacity:.68;pointer-events:none}
+    .film-wave svg{display:block;width:100%;height:100%;overflow:visible}
+    .film-wave--right{right:auto;left:calc(100% + 15px);top:.6em}
+    .film-wave--right svg{transform:scaleX(-1)}
+    #film-texte .film-wave{height:138px}
+    .film-conclusion{margin-top:clamp(2rem,4vw,3rem)}
+    .film-references{border-top:1px solid var(--border);margin-top:1.75rem;padding-top:1.15rem;color:var(--ink-muted)}
+    .film-references h3{font:500 .84rem/1.5 var(--font-sans);margin:0 0 .7rem}
+    .film-references p{font:400 .82rem/1.6 var(--font-sans);margin:0 0 .5rem}
+    @media(min-width:541px){.film-gallery img:last-child:nth-child(odd){grid-column:1/-1;width:calc((100% - clamp(.65rem,2.2vw,1.3rem))/2);justify-self:center}}
+    @media(max-width:900px){.film-wave,.film-wave--right,#film-texte .film-wave{position:relative;inset:auto;display:block;width:88px;height:24px;margin:0 0 .45rem}.film-wave--right{margin-left:auto;margin-right:0}.film-wave svg,.film-wave--right svg{position:absolute;left:50%;top:50%;width:30px;height:76px;transform:translate(-50%,-50%) rotate(-90deg)}.film-wave--right svg{transform:translate(-50%,-50%) rotate(90deg)}}
   </style>
 </head>
 <body class="film-page">
@@ -70,39 +86,67 @@
     <section class="film-section" aria-labelledby="gallery-title">
       <h2 class="film-section-title" id="gallery-title">Photogrammes</h2>
       <div class="film-gallery">
-        <img src="../../assets/non-indifferente-lumiere/frame-01.webp" alt="Lumière colorée sur une matière minérale." width="960" height="540" loading="lazy" decoding="async">
+        <img src="../../assets/non-indifferente-lumiere/cadre-rouge.webp" alt="Losange rouge lumineux sur fond noir." width="960" height="540" loading="lazy" decoding="async">
         <img src="../../assets/non-indifferente-lumiere/texte-01.webp" alt="Carton du film : VITESSE, lettres blanches sur fond noir." width="960" height="540" loading="lazy" decoding="async">
         <img src="../../assets/non-indifferente-lumiere/frame-02.webp" alt="Reflets rouges et texture granulaire." width="960" height="540" loading="lazy" decoding="async">
         <img src="../../assets/non-indifferente-lumiere/frame-03.webp" alt="Lumière violette sur le béton." width="960" height="540" loading="lazy" decoding="async">
         <img src="../../assets/non-indifferente-lumiere/frame-04.webp" alt="Ondulations de lumière colorée sur le verre." width="960" height="540" loading="lazy" decoding="async">
         <img src="../../assets/non-indifferente-lumiere/texte-02.webp" alt="Carton du film : le vide regarde le vide." width="960" height="540" loading="lazy" decoding="async">
         <img src="../../assets/non-indifferente-lumiere/frame-06.webp" alt="Diptyque de matière orange et de texture en noir et blanc." width="960" height="540" loading="lazy" decoding="async">
-        <img src="../../assets/non-indifferente-lumiere/frame-07.webp" alt="Composition géométrique de vitraux colorés." width="960" height="540" loading="lazy" decoding="async">
+        <img src="../../assets/non-indifferente-lumiere/texte-tibetain.webp" alt="Carton du film : écriture tibétaine blanche sur fond noir." width="960" height="540" loading="lazy" decoding="async">
+        <img src="../../assets/non-indifferente-lumiere/lumiere-ambree.webp" alt="Lumière ambrée sur une matière texturée." width="960" height="540" loading="lazy" decoding="async">
       </div>
       <div class="film-copy" style="text-align:right;margin-top:.2rem">©</div>
     </section>
     <section class="film-section film-notice" aria-labelledby="notice-title">
       <h2 class="film-section-title" id="notice-title">Notice</h2>
-      <figure class="film-epigraph">
-        <blockquote>« La “non-indifférente nature” est d’abord en dedans de nous-mêmes. »</blockquote>
-        <figcaption>Sergueï Eisenstein, <cite>La Non-indifférente Nature</cite>, t. II, post-scriptum, trad. Luda et Jean Schnitzer, 1978, p. 354-355.</figcaption>
-      </figure>
-      <p>À partir de photographies prises dans l'église Saint-Joseph du Havre, <em>La non-indifférente lumière</em> explore les relations entre matière lumineuse, matière sonore et temporalités.</p>
-      <p>Le montage photographique et la composition sonore déploient leurs propres régimes de vitesse, de suspension et de résonance. De la contemplation à l'intensification rythmique, le film interroge ce qui, dans l'immobilité même de l'image, ne cesse de se mouvoir.</p>
-      <p>Le titre du film fait écho à <em>La Non-indifférente Nature</em> d’Eisenstein. Deux figures du cinéma irriguent le travail de montage : Eisenstein et Godard. De l’un, la puissance de collision des images ; de l’autre, la liberté d’articulation entre les matériaux visuels, sonores et textuels.</p>
-      <p>À ces références cinématographiques s’ajoute une référence poétique : le <em>Coup de dés</em> de Stéphane Mallarmé. L’écran est ici également pensé comme une page. Les mots y occupent des positions, des dimensions et des durées variables. Le texte ne vient pas commenter l’image : il constitue une matière à part entière du montage, avec ses propres rythmes d’apparition, de suspension et de disparition.</p>
-      <p>Dans le prolongement de la notion eisensteinienne de contrepoint audiovisuel, la composition musicale ne procède pas d’une volonté d’illustration des images. Photographies, sons et textes constituent trois écritures relativement autonomes, dont les rencontres, les écarts et les coïncidences donnent naissance à une temporalité proprement filmique.</p>
-      <h3 class="film-notice-subtitle">Métamorphoses de la matière sonore</h3>
-      <p>La composition musicale explore les métamorphoses de la matière sonore. Des bruits de bois, de verre, de métal et de terre sont soumis à des processus de transformation granulaire, spectrale et résonante. Leur origine physique tantôt affleure à la perception, tantôt s’y dérobe.</p>
+      <p>À partir de photographies prises dans l’église Saint-Joseph du Havre, <em>La non-indifférente lumière</em> explore les relations entre matière lumineuse, matière sonore et temporalités.</p>
+    <section class="film-chapter" aria-labelledby="film-lumiere">
+      <h3 class="film-notice-subtitle" id="film-lumiere">Lumière</h3>
+      <figure class="film-epigraph"><blockquote>« On ne peint jamais ce qu’on voit ou croit voir, on peint à mille vibrations le coup reçu. »</blockquote><figcaption>Nicolas de Staël</figcaption></figure>
+      <p class="film-with-wave"><span class="film-wave film-wave--left" aria-hidden="true"><svg viewBox="0 0 70 120" focusable="false"><path d="M14,0 C15,34 46,56 38,86 C33,103 20,113 12,120 L13.4,120 C22,113 35.5,103 40.6,86 C48.8,56 17,34 15.3,0 Z" fill="currentColor"/></svg></span>Le verre, le béton et la lumière se détachent progressivement de leur contexte architectural pour donner naissance à des formes, des textures et des rythmes nouveaux.</p>
+      <p>Entre figuration et abstraction, les matières photographiques deviennent le lieu de métamorphoses. La lumière n’est plus seulement ce qui rend visible : elle devient elle-même matière, épaisseur, mouvement.</p>
+    </section>
+    <section class="film-chapter" aria-labelledby="film-montage">
+      <h3 class="film-notice-subtitle" id="film-montage">Montage</h3>
+      <figure class="film-epigraph"><blockquote>« La “non-indifférente nature” est d’abord en dedans de nous-mêmes. »</blockquote><figcaption>Sergueï Eisenstein</figcaption></figure>
+      <p>Le titre du film fait écho à <em>La Non-indifférente Nature</em> d’Eisenstein. Deux figures du cinéma irriguent le travail de montage : Sergueï Eisenstein et Jean-Luc Godard. De l’un, la puissance de collision des images ; de l’autre, la liberté d’articulation entre les matériaux visuels, sonores et textuels.</p>
+      <p>Le montage photographique et la composition musicale déploient leurs propres régimes de vitesse, de suspension et de résonance. De la contemplation à l’intensification rythmique, le film interroge ce qui, dans l’immobilité même de l’image, ne cesse de se mouvoir.</p>
+      <p class="film-with-wave"><span class="film-wave film-wave--right" aria-hidden="true"><svg viewBox="0 0 90 165" focusable="false"><path d="M18,0 C42,42 12,84 44,126 C58,144 38,156 20,165 L21.5,165 C40,156 60.5,144 46,126 C14,84 44,42 19.6,0 Z" fill="currentColor"/></svg></span>Dans le prolongement de la notion eisensteinienne de contrepoint audiovisuel, la composition musicale ne procède pas d’une volonté d’illustration des images. Photographies, sons et textes constituent trois écritures relativement autonomes, dont les rencontres, les écarts et les coïncidences donnent naissance à une temporalité proprement filmique.</p>
+    </section>
+    <section class="film-chapter" aria-labelledby="film-texte">
+      <h3 class="film-notice-subtitle" id="film-texte">Texte</h3>
+      <figure class="film-epigraph"><blockquote>« C’est à des places variables, près ou loin du fil conducteur latent, en raison de la vraisemblance, que s’impose le texte. »</blockquote><figcaption>Stéphane Mallarmé</figcaption></figure>
+      <p>À ces références cinématographiques s’ajoute une référence de nature formelle au <em>Coup de dés</em> de Stéphane Mallarmé.</p>
+      <p>L’écran est ici également pensé comme une page. Les mots y occupent des positions, des dimensions et des durées variables. Le texte ne vient pas commenter l’image : il constitue une matière à part entière du montage, avec ses propres rythmes d’apparition, de suspension et de disparition.</p>
+      <p class="film-with-wave"><span class="film-wave film-wave--left" aria-hidden="true"><svg viewBox="0 0 110 310" focusable="false"><path d="M22,0 C4,66 78,108 66,174 C56,226 12,258 34,310 L35.4,310 C14.4,258 58.8,226 69,174 C81.2,108 6.2,66 23.4,0 Z" fill="currentColor"/></svg></span>Les textes sont eux-mêmes engagés dans un processus de contamination réciproque. Des fragments issus d’écritures poétiques et contemplatives distinctes se rencontrent, s’entremêlent et se recomposent. De leur rapprochement naissent de nouvelles relations de sens, étrangères à leurs contextes originels.</p>
+    </section>
+    <section class="film-chapter" aria-labelledby="film-musique">
+      <h3 class="film-notice-subtitle" id="film-musique">Musique</h3>
+      <figure class="film-epigraph"><blockquote>« Jusqu’où les événements peuvent-ils se transformer tout en conservant quelque chose de leur identité ? »</blockquote><figcaption>Elliott Carter</figcaption></figure>
+      <p>Des bruits de matière — bois, verre, métal — sont engagés dans des processus de métamorphose plus ou moins continus. Leur origine physique tantôt affleure à la perception, tantôt s’y dérobe.</p>
+      <p>La composition se joue ainsi des seuils de reconnaissabilité de la matière sonore. Entre le bruit et le timbre, entre l’acoustique et le synthétique, se dessine un espace de continuité dans lequel les identités sonores deviennent mouvantes.</p>
+      <p class="film-with-wave"><span class="film-wave film-wave--right" aria-hidden="true"><svg viewBox="0 0 70 120" focusable="false"><path d="M14,0 C15,34 46,56 38,86 C33,103 20,113 12,120 L13.4,120 C22,113 35.5,103 40.6,86 C48.8,56 17,34 15.3,0 Z" fill="currentColor"/></svg></span>Ces métamorphoses rejoignent cette intuition d’Elliott Carter à propos d’idées musicales soumises à des accélérations successives : « Jusqu’à atteindre le “point de fuite” — jusqu’à ne plus pouvoir être perçues comme une même idée. »</p>
       <p>À ces métamorphoses du timbre répondent des métamorphoses de nature temporelle. Les matériaux sonores s’inscrivent dans des cycles de durées différentes, dont les rencontres et les décalages renouvellent les conditions de leur perception.</p>
-      <p>Le montage photographique et la composition musicale trouvent ainsi un terrain de recherche commun : non pas la représentation des matières, mais l’exploration de leurs devenirs sensibles.</p>
-      <p>Cette création s'inscrit dans le cadre de La Sustain, espace consacré aux formes transversales du label. Dans les vibrations colorées du verre, les aspérités du béton et les pulsations de la matière sonore se joue l'une des recherches de Sustain Recordings : faire de la rencontre entre les arts l'occasion de sentir autrement, d'entendre autrement, d'habiter autrement le temps.</p>
+    </section>
+      <div class="film-conclusion">
+      <p>Le montage photographique, les écritures poétiques et la composition musicale trouvent ainsi un terrain de recherche commun : non pas la représentation des matières, mais l’exploration de leurs devenirs sensibles.</p>
+      <p>L’écran devient un <em>time screen</em>, un écran temporel où se superposent, se croisent et s’infléchissent des temporalités hétérogènes. À la polyphonie interne de la composition musicale répond alors une polyphonie entre les arts.</p>
+      </div>
       <div class="film-credits">
         <p>Images : Mina et Michel Larbi</p>
         <p>Montage et composition sonore : Léo Larbi</p>
         <p>Avec les mots de Henri Michaux, Yunmen Wenyan, Nyoshul Khenpo et Santōka.</p>
         <p>Sustain Recordings — 2026.</p>
       </div>
+      <section class="film-references" aria-labelledby="film-references-title">
+        <h3 id="film-references-title">Références</h3>
+        <p>Nicolas de Staël, lettre à Pierre Lecuire, 3 décembre 1949.</p>
+        <p>Sergueï Eisenstein, <cite>La Non-indifférente Nature</cite>, t. II, post-scriptum, trad. Luda et Jean Schnitzer, 1978, p. 354-355.</p>
+        <p>Stéphane Mallarmé, préface à <cite>Un coup de dés jamais n’abolira le hasard</cite>, 1897.</p>
+        <p>Elliott Carter, « Music and the Time Screen » (1976), <cite>Collected Essays and Lectures, 1937–1995</cite>, éd. Jonathan W. Bernard, University of Rochester Press, 1998, p. 270. Traduction personnelle.</p>
+        <p>Elliott Carter, « The Time Dimension in Music » (1965), ibid., p. 226. Traduction personnelle.</p>
+      </section>
     </section>
   </main>
   <footer class="film-footer"><a href="/">Sustain Recordings</a></footer>
