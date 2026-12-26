@@ -41,13 +41,13 @@
     @media(min-width:1201px){.home-page .main-nav{gap:1rem}}
     @media(max-width:640px){.home-manifest h2{margin-bottom:1.5rem}}
     /* Photographies du Label et de La Sustain : cadrages d’origine. */
-    .label-mineral-frame img,.sustain-violet-frame img{height:auto;aspect-ratio:auto;object-fit:contain;filter:none}
+    .label-mineral-frame img{height:auto;aspect-ratio:auto;object-fit:contain;filter:none}
+    .label-mineral-frame:hover img{transform:none}
     .sustain-events-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;align-items:start}
-    .sustain-violet-frame{width:min(100%,290px);margin:0 auto}
-    @media(min-width:1000px){
-      .sustain-events-layout{grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:1.5rem}
-      .sustain-violet-frame{width:100%;margin:0}
-    }
+    .sustain-diptych{margin:0;max-width:560px}
+    .sustain-diptych-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(5px,1vw,12px)}
+    .sustain-diptych-pair img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain}
+    .sustain-diptych figcaption{font-family:var(--font-mono);font-size:.66rem;color:var(--ink-muted);padding:.5rem 0 0}
   </style>
 </head>
 <body class="home-page">
@@ -182,8 +182,8 @@
             Chaque sortie est conçue comme un objet singulier liant l'expérimentation musicale à un travail plastique ou scénique.
           </p>
 
-          <figure class="editorial-single-frame label-mineral-frame" aria-label="Diagonales minérales">
-            <img src="assets/photo-diagonales-minerales.jpg" alt="Lignes obliques de lumière sur une surface minérale." width="1750" height="1167" loading="lazy" decoding="async" />
+          <figure class="editorial-single-frame label-mineral-frame" aria-label="Lumière oblique">
+            <img src="assets/photo-sustain-17-lumiere-oblique.webp" alt="Diagonales de lumière orange sur un fond sombre." width="1536" height="1024" loading="lazy" decoding="async" />
             <figcaption><span>©</span></figcaption>
           </figure>
 
@@ -386,9 +386,12 @@
               <strong>La Sustain</strong> déploie des formes décloisonnées où s'articulent création sonore et expérimentations visuelles et scéniques.
             </p>
           </div>
-          <figure class="editorial-single-frame sustain-violet-frame" aria-label="Violet sur béton">
-            <img src="assets/photo-violet-sur-beton.jpg" alt="Deux halos violets sur une surface de béton texturée." width="1167" height="1750" loading="lazy" decoding="async" />
-            <figcaption><span>©</span></figcaption>
+          <figure class="sustain-diptych" aria-label="Diptyque Braise et Violet sur béton">
+            <div class="sustain-diptych-pair">
+              <img src="assets/photo-sustain-10-braise.webp" alt="Braise — lumière rouge incandescente sur une surface minérale." width="1024" height="1536" loading="lazy" decoding="async" />
+              <img src="assets/photo-sustain-09-violet-sur-beton.webp" alt="Violet sur béton — deux halos violets sur une surface texturée." width="1024" height="1536" loading="lazy" decoding="async" />
+            </div>
+            <figcaption>©</figcaption>
           </figure>
         </div>
       </div>
