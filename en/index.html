@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sustain Recordings — Independent label | Rennes</title>
+  <link rel="canonical" href="https://sustainrecords.fr/en/" />
+  <link rel="alternate" hreflang="fr" href="https://sustainrecords.fr/" />
+  <link rel="alternate" hreflang="en" href="https://sustainrecords.fr/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://sustainrecords.fr/" />
+  <meta name="description" content="Sustain Recordings is an independent label based in Rennes, exploring hybrid electronic music, poetic approaches to sound and forms that cross artistic disciplines." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/style.css?v=20261221" />
+  <style>
+    /* Manifeste : même composition éditoriale que dans les Cahiers. */
+    .home-manifest{max-width:690px;margin:auto;padding:clamp(3.4rem,7vw,5.25rem) 0}
+    .home-manifest h2{text-align:center;font:400 clamp(2.5rem,5vw,3.8rem)/1.08 var(--font-serif);letter-spacing:-.025em;margin:0 0 1.9rem}
+    .home-manifest p{font:400 clamp(1.23rem,2.8vw,1.4rem)/1.55 var(--font-serif);margin:0 0 1.25em;text-wrap:pretty}
+    .home-manifest .manifest-lead{font-size:clamp(1.36rem,3vw,1.67rem);line-height:1.45}
+    .home-manifest .manifest-sustain{color:var(--accent-pictorial);font-size:clamp(1.42rem,3vw,1.68rem);border-top:1px solid var(--border);padding-top:1.35rem;margin-top:1.75rem;margin-bottom:.75rem}
+    .home-manifest .manifest-end{font-style:italic;color:var(--accent-pictorial);margin-bottom:0}
+    .home-manifest .manifest-epigraph{margin:0 auto clamp(2.4rem,5vw,3.8rem);text-align:center;max-width:36rem;color:var(--accent-pictorial)}
+    .home-manifest .manifest-epigraph blockquote{margin:0}
+    .home-manifest .manifest-epigraph p{font:400 italic clamp(1.32rem,3vw,1.66rem)/1.4 var(--font-serif);margin:0 0 .45rem;text-wrap:balance}
+    .home-manifest .manifest-epigraph figcaption{font-size:.84rem;color:var(--ink-muted)}
+    .home-manifest .manifest-epigraph figcaption a{font:400 .72rem/1.5 var(--font-mono);color:var(--accent-pictorial);text-decoration:underline;text-underline-offset:.2em}
+    .home-manifest .manifest-source{margin-top:2.1rem;scroll-margin-top:0}
+    .home-manifest .manifest-source p{font:400 .78rem/1.5 var(--font-sans);color:var(--ink-muted);margin:0}
+    .home-manifest .manifest-with-wave{position:relative}
+    .manifest-wave{position:absolute;top:.12em;right:calc(100% + 18px);width:72px;height:132px;color:var(--accent-pictorial);opacity:.68;pointer-events:none}
+    .manifest-wave svg{display:block;width:100%;height:100%;overflow:visible}
+    .manifest-with-wave--right .manifest-wave{right:auto;left:calc(100% + 18px);top:.35em}
+    .manifest-with-wave--right .manifest-wave svg{transform:scaleX(-1)}
+    @media(max-width:980px){
+      .manifest-wave,.manifest-with-wave--right .manifest-wave{position:relative;inset:auto;display:block;width:88px;height:24px;margin:0 0 .45rem}
+      .manifest-with-wave--right .manifest-wave{margin-left:auto;margin-right:0}
+      .manifest-wave svg,.manifest-with-wave--right .manifest-wave svg{position:absolute;left:50%;top:50%;width:30px;height:76px;transform:translate(-50%,-50%) rotate(-90deg)}
+      .manifest-with-wave--right .manifest-wave svg{transform:translate(-50%,-50%) rotate(90deg)}
+    }
+    @media(min-width:1201px){.home-page .main-nav{gap:1rem}}
+    @media(max-width:640px){.home-manifest h2{margin-bottom:1.5rem}}
+    /* Photographies du Label et de La Sustain : cadrages d’origine. */
+    .label-mineral-frame{background:transparent;border:0;padding:0;box-shadow:none;gap:0}
+    .label-mineral-frame img{height:auto;aspect-ratio:auto;object-fit:contain;filter:none}
+    .label-mineral-frame:hover img{transform:none}
+    .label-manifest-link{max-width:560px;margin:1.55rem 0 0;text-align:center}
+    .label-manifest-link p{max-width:none;margin:0 0 .3rem;font:400 italic clamp(1.35rem,3vw,1.65rem)/1.35 var(--font-serif);color:var(--accent-pictorial)}
+    .label-manifest-link a{font:400 .86rem/1.5 var(--font-mono)}
+    .sustain-events-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;align-items:start}
+    .sustain-diptych{margin:0;max-width:560px}
+    .sustain-diptych-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(5px,1vw,12px)}
+    .sustain-diptych-pair img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover}
+    .label-mineral-frame figcaption,.sustain-diptych figcaption{display:block;font-family:var(--font-mono);font-size:.66rem;line-height:1.15;color:var(--ink-muted);margin:0;padding:2px 0 0}
+    .sustain-diptych figcaption{display:flex;justify-content:space-between;align-items:flex-start}
+    .diptych-pause{font:inherit;color:inherit;background:transparent;border:0;padding:2px 0 10px 12px;min-height:32px;cursor:pointer}
+    .diptych-pause:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+    .diptych-pause[hidden]{display:none}
+  
+    .film-teaser{min-width:0;overflow-wrap:anywhere}
+    .film-release-wave{margin:clamp(1.25rem,3vw,2rem) auto;width:65%;color:var(--ink-muted);opacity:.7}
+    .film-release-wave svg{display:block;width:100%;height:clamp(12px,2vw,20px)}
+    .film-teaser-copy{min-width:0}
+    .film-teaser-meta{display:block;color:var(--accent-pictorial);font:400 .74rem/1.5 var(--font-mono);letter-spacing:.1em;margin:0 0 .65rem}
+    .sustain-film-reference{margin:0}
+    @media(max-width:680px){.film-teaser{grid-template-columns:1fr;gap:.45rem}}
+    .film-teaser h3{font:400 clamp(1.85rem,4vw,2.55rem)/1.08 var(--font-serif);margin:0 0 1rem;letter-spacing:-.02em}
+    .film-teaser figure{margin:0 0 .7rem}
+    .film-teaser-image{display:block}
+    .film-teaser-image img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+    .film-teaser figcaption{font:.72rem/1.35 var(--font-mono);color:var(--ink-muted);text-align:right;padding-top:.12rem}
+    .film-teaser p{font-size:.98rem;margin:.5rem 0 .9rem}
+    .film-teaser-link{color:var(--accent-pictorial);font:400 .86rem/1.5 var(--font-mono);border-bottom:1px solid var(--border-strong);padding-bottom:.18rem}
+    #release-film{scroll-margin-top:6rem}
+  
+    .home-page .language-switch{display:inline-flex;align-items:center;gap:.32rem;white-space:nowrap;font:400 .76rem/1.3 var(--font-mono);color:var(--ink-muted);flex-shrink:0}
+    .language-switch a{padding:.35rem .1rem;text-decoration:underline;text-underline-offset:.2em;color:var(--accent-pictorial)}
+    .language-switch [aria-current="page"]{color:var(--ink);font-weight:500}
+    .home-manifest{scroll-margin-top:6rem}
+    @media(min-width:921px) and (max-width:1450px){.home-page .header-socials{display:none}.home-page .main-nav{gap:.7rem}.home-page .header-inner{gap:.7rem}}
+    @media(max-width:420px){.home-page .language-switch{gap:.2rem;font-size:.7rem}.home-page .header-actions{gap:.25rem}}
+
+    .sustain-event{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,2.2rem);padding:1.55rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);max-width:760px}
+    .sustain-event-poster{display:block;max-width:360px}.sustain-event-poster img{display:block;width:100%;height:auto}
+    .sustain-event-meta{font:400 .78rem/1.5 var(--font-mono);color:var(--ink-muted);margin:0 0 .65rem}
+    .sustain-event-copy h3{font:400 clamp(1.7rem,3vw,2.3rem)/1.12 var(--font-serif);margin:0 0 .4rem}
+    .sustain-event-venue{color:var(--accent-pictorial);margin:0 0 1rem}
+    .sustain-event-lineup{font:400 1.18rem/1.45 var(--font-serif);margin:0}
+    @media(max-width:560px){.sustain-event{grid-template-columns:1fr;gap:1.1rem}.sustain-event-poster{max-width:100%}}
+</style>
+</head>
+<body class="home-page">
+
+  <!-- Fil conducteur Sustain : onde continue qui se dessine délicatement au défilement -->
+  <div class="sustain-thread" aria-hidden="true">
+    <svg id="sustain-thread-svg" viewBox="0 0 1200 3200" preserveAspectRatio="none">
+      <path id="sustain-thread-path"
+            d="M 110,0
+               C 160,260 1040,340 1020,680
+               C 1000,980 140,1040 170,1380
+               C 200,1720 1080,1760 1030,2140
+               C 980,2480 220,2560 280,2860
+               C 330,3050 760,3120 1060,3200"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round" />
+    </svg>
+  </div>
+
+
+  <!-- Navigation minimaliste avec logo miniature et accès rapides -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/en/" class="brand-mini" aria-label="Sustain Recordings home">
+        <img src="/assets/logo-sustain-wordmark-dark.png" alt="Sustain Recordings" class="mini-logo logo-for-light" />
+        <img src="/assets/logo-sustain-wordmark-light.png" alt="Sustain Recordings" class="mini-logo logo-for-dark" />
+      </a>
+
+      <nav id="primary-navigation" class="main-nav" aria-label="Main navigation">
+        <a href="#label">Label</a>
+        <a href="#manifeste">Manifesto</a>
+        <a href="#sorties">Releases</a>
+        <a href="/cahiers/" hreflang="fr">Cahiers (FR)</a>
+        <a href="#la-sustain">La Sustain</a>
+        <a href="#podcast">Podcast</a>
+        <a href="#association">Association</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="language-switch" role="group" aria-label="Language"><a href="/" lang="fr" hreflang="fr" data-language-switch>FR</a><span aria-hidden="true">/</span><span aria-current="page" lang="en">EN</span></div>
+        <div class="header-socials" aria-label="Social and listening platforms">
+          <a href="https://soundcloud.com/sustain-recordings"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="social-chip"
+             title="Sustain Recordings on SoundCloud"
+             aria-label="SoundCloud">
+            SoundCloud
+          </a>
+          <a href="https://www.instagram.com/sustainrecordings/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="social-chip"
+             title="Sustain Recordings on Instagram"
+             aria-label="Instagram">
+            Instagram
+          </a>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light or dark mode" title="Day / night mode">
+          <span class="theme-dot"></span>
+          <span id="theme-label">Night</span>
+        </button>
+        <button id="mobile-menu-toggle" class="mobile-menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false">
+          <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero éditorial -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <a class="logo-stage" href="/en/" aria-label="Sustain Recordings home">
+          <img src="/assets/logo-sustain-dark.png" alt="Logo Sustain Recordings" class="hero-logo logo-for-light" />
+          <img src="/assets/logo-sustain-light.png" alt="Logo Sustain Recordings" class="hero-logo logo-for-dark" />
+        </a>
+
+        <p class="hero-kicker">INDEPENDENT LABEL · RENNES</p>
+
+        <h1 class="hero-title">
+          Hybrid electronic music,<br />
+          <em>poetic approaches to sound</em>,<br />
+          forms across disciplines.
+        </h1>
+        <figure class="hero-coltrane-quote">
+          <blockquote>«&nbsp;Always new sounds to imagine, always new feelings to get at.&nbsp;»</blockquote>
+          <figcaption>John Coltrane</figcaption>
+        </figure>
+
+        <nav class="hero-channels" aria-label="Label platforms and social networks">
+          <a href="https://soundcloud.com/sustain-recordings" target="_blank" rel="noopener noreferrer">SoundCloud ↗</a>
+          <span class="hero-channels-dot" aria-hidden="true">·</span>
+          <a href="https://sustainrecords.bandcamp.fr" target="_blank" rel="noopener noreferrer">Bandcamp ↗</a>
+          <span class="hero-channels-dot" aria-hidden="true">·</span>
+          <a href="https://www.instagram.com/sustainrecordings/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        </nav>
+
+      </div>
+
+      <!-- Onde calligraphique fixe 1 : résonance principale sous l'ouverture -->
+      <div class="sustain-wave-horizontal" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+          <path d="M0,12 C180,78 390,18 660,34 C910,49 1140,20 1440,24 L1440,26.2 C1140,22.8 910,54 660,38.5 C390,22.5 180,82 0,13.5 Z" fill="currentColor" />
+        </svg>
+      </div>
+
+    </section>
+
+    <!-- Section 01 : Le Label -->
+    <section id="label" class="section">
+      <div class="container grid-2">
+        <div class="section-meta">
+          <span class="section-index">01</span>
+          <h2>The Label</h2>
+          <div class="sustain-wave-vertical wave-v1" aria-hidden="true">
+            <svg viewBox="0 0 70 120" preserveAspectRatio="none">
+              <path d="M14,0 C15,34 46,56 38,86 C33,103 20,113 12,120 L13.4,120 C22,113 35.5,103 40.6,86 C48.8,56 17,34 15.3,0 Z" fill="currentColor" />
+            </svg>
+          </div>
+        </div>
+        <div class="section-body">
+          <blockquote class="editorial-quote">
+            <p class="editorial-text">
+              <strong>Sustain Recordings</strong> explores new common ground between the poetic composition of sound and the pulsations of the dancefloor.
+            </p>
+          </blockquote>
+          <p>
+            Each release is conceived as a singular work, bringing musical experimentation into dialogue with visual or performance art.
+          </p>
+
+          <figure class="editorial-single-frame label-mineral-frame" aria-label="Oblique light">
+            <img src="/assets/photo-sustain-17-lumiere-oblique.webp" alt="Diagonals of orange light against a dark background." width="1536" height="1024" loading="lazy" decoding="async" />
+            <figcaption><span>©</span></figcaption>
+          </figure>
+
+          <div class="label-manifest-link">
+            <p>Giving time new forms.</p>
+            <a class="track-cahier-link" href="#manifeste">Read the manifesto <span aria-hidden="true">→</span></a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Séparateur horizontal calligraphique léger -->
+    <div class="sustain-wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <path d="M0,22 C320,6 640,38 980,18 C1190,6 1330,24 1440,20 L1440,21.5 C1330,26 1190,8.5 980,20.5 C640,41 320,8.5 0,23.2 Z" fill="currentColor" />
+      </svg>
+    </div>
+
+    <!-- Section 02 : Sorties (SR001 — RAP SINGERZ) -->
+    <section id="sorties" class="section section-tinted">
+      <div class="container grid-2">
+        <div class="section-meta">
+          <span class="section-index">02</span>
+          <h2>Releases</h2>
+          <div class="sustain-wave-vertical wave-v2 wave-escape-left" aria-hidden="true">
+            <svg viewBox="0 0 320 340" preserveAspectRatio="none">
+              <path d="M248,0 C246,68 292,122 268,184 C244,244 134,254 0,296 L0,298.4 C136,256.8 247,247 271.5,185 C295.5,122 248,68 249.4,0 Z" fill="currentColor" />
+            </svg>
+          </div>
+        </div>
+        <div class="section-body">
+          <article class="release-object" id="release-sr001">
+            <!-- Pochette officielle SR001 — RAP SINGERZ -->
+            <div class="release-artwork-col">
+              <div class="release-sleeve">
+                <img src="/assets/sr001-rap-singerz-cover.jpg" alt="Cover of EP SR001 — RAP SINGERZ — © Trudy" class="sleeve-cover" loading="lazy" />
+              </div>
+              <div class="sleeve-caption">
+                <span>CAT. SR001</span>
+                <span>02 · 2027</span>
+              </div>
+              <div class="artwork-credit">© Trudy</div>
+            </div>
+
+            <div class="release-details">
+              <div class="release-badge">SR001 · SCHEDULED FOR FEBRUARY 2027</div>
+              <h3 class="release-title">RAP SINGERZ</h3>
+              <p class="release-desc">
+                The first EP in the Sustain Recordings catalogue, <em>RAP SINGERZ</em> brings together three tracks firmly rooted in club culture, driven by incisive rhythmic writing. Mixed and mastered by Blanche Kheira Toplet at Studio CTRL ROOM.
+              </p>
+
+              <div class="tracklist" aria-label="Audio excerpts from the RAP SINGERZ EP">
+                <div class="tracklist-header">
+                  <span>AUDIO EXCERPTS · PREVIEW</span>
+                  <span class="tracklist-hint" id="player-status" role="status">Select a track</span>
+                </div>
+
+                <div class="track-row" data-src="/audio/sr001-01-stimmen.mp3">
+                  <button class="track-play" type="button" aria-label="Listen to an excerpt from Stimmen (For Y.)">
+                    <span class="icon-play" aria-hidden="true">▶</span>
+                    <span class="icon-pause" aria-hidden="true">❚❚</span>
+                  </button>
+                  <div class="track-main">
+                    <div class="track-top">
+                      <span class="track-title"><span class="track-num">01.</span> Stimmen (For Y.)</span>
+                      <span class="track-time" data-total="08:30">08:30</span>
+                    </div>
+                    <div class="track-progress" role="slider" aria-label="Playback progress for Stimmen (For Y.)" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                      <div class="track-progress-fill"></div>
+                    </div>
+                    <a class="track-cahier-link" href="/cahiers/stimmen/" hreflang="fr">Explore the music in depth — Cahiers Sustain (FR)</a>
+                  </div>
+                </div>
+
+                <div class="track-row" data-src="/audio/sr001-02-believe.mp3">
+                  <button class="track-play" type="button" aria-label="Listen to an excerpt from Believe (For B.)">
+                    <span class="icon-play" aria-hidden="true">▶</span>
+                    <span class="icon-pause" aria-hidden="true">❚❚</span>
+                  </button>
+                  <div class="track-main">
+                    <div class="track-top">
+                      <span class="track-title"><span class="track-num">02.</span> Believe (For B.)</span>
+                      <span class="track-time" data-total="07:47">07:47</span>
+                    </div>
+                    <div class="track-progress" role="slider" aria-label="Playback progress for Believe (For B.)" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                      <div class="track-progress-fill"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="track-row" data-src="/audio/sr001-03-rap-singerz.mp3">
+                  <button class="track-play" type="button" aria-label="Listen to an excerpt from Rap Singerz (for M.)">
+                    <span class="icon-play" aria-hidden="true">▶</span>
+                    <span class="icon-pause" aria-hidden="true">❚❚</span>
+                  </button>
+                  <div class="track-main">
+                    <div class="track-top">
+                      <span class="track-title"><span class="track-num">03.</span> Rap Singerz (for M.)</span>
+                      <span class="track-time" data-total="07:28">07:28</span>
+                    </div>
+                    <div class="track-progress" role="slider" aria-label="Playback progress for Rap Singerz (for M.)" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                      <div class="track-progress-fill"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <dl class="release-specs">
+                <div>
+                  <dt>Cat. no.</dt>
+                  <dd>SR001</dd>
+                </div>
+                <div>
+                  <dt>Format</dt>
+                  <dd>EP · 3 tracks</dd>
+                </div>
+                <div>
+                  <dt>Mix &amp; Master</dt>
+                  <dd>Blanche Kheira Toplet (Studio CTRL ROOM)</dd>
+                </div>
+              </dl>
+
+              <div class="release-actions">
+                <a href="https://sustainrecords.bandcamp.fr"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-primary">
+                  Follow the label on Bandcamp ↗
+                </a>
+              </div>
+            </div>
+          </article>
+          <div class="film-release-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <path d="M0,22 C320,6 640,38 980,18 C1190,6 1330,24 1440,20 L1440,21.5 C1330,26 1190,8.5 980,20.5 C640,41 320,8.5 0,23.2 Z" fill="currentColor" />
+      </svg>
+    </div>
+          <article class="release-object film-teaser" id="release-film">
+            <figure>
+              <a class="film-teaser-image" href="/la-sustain/non-indifferente-lumiere/" hreflang="fr" aria-label="Discover Non-indifférente lumière (French page)">
+                <img src="/assets/non-indifferente-lumiere/frame-04.webp" alt="Ripples of coloured light on glass." width="960" height="540" loading="lazy" decoding="async" />
+              </a>
+              <figcaption>©</figcaption>
+            </figure>
+            <div class="film-teaser-copy">
+              <span class="film-teaser-meta">FILM · 2026 · 25 MIN 28 S</span>
+              <h3><a href="/la-sustain/non-indifferente-lumiere/" hreflang="fr">Non-indifférente lumière</a></h3>
+              <p>An audiovisual work bringing together electronic composition and photography of Marguerite Huré’s stained-glass windows.</p>
+              <div class="tracklist" aria-label="Audio excerpts from the film Non-indifférente lumière">
+                <div class="tracklist-header">
+                  <span>AUDIO EXCERPTS · PREVIEW</span>
+                  <span class="tracklist-hint" id="film-player-status" role="status">Select a track</span>
+                </div>
+
+                <div class="track-row" data-src="/audio/nil-01-matieres.mp3">
+                  <button class="track-play" type="button" aria-label="Listen to an excerpt from Matières">
+                    <span class="icon-play" aria-hidden="true">▶</span>
+                    <span class="icon-pause" aria-hidden="true">❚❚</span>
+                  </button>
+                  <div class="track-main">
+                    <div class="track-top">
+                      <span class="track-title"><span class="track-num">01.</span> Matières</span>
+                      <span class="track-time" data-total="00:55">00:55</span>
+                    </div>
+                    <div class="track-progress" role="slider" aria-label="Playback progress for Matières" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                      <div class="track-progress-fill"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="track-row" data-src="/audio/nil-02-pulsations.mp3">
+                  <button class="track-play" type="button" aria-label="Listen to an excerpt from Pulsations">
+                    <span class="icon-play" aria-hidden="true">▶</span>
+                    <span class="icon-pause" aria-hidden="true">❚❚</span>
+                  </button>
+                  <div class="track-main">
+                    <div class="track-top">
+                      <span class="track-title"><span class="track-num">02.</span> Pulsations</span>
+                      <span class="track-time" data-total="00:58">00:58</span>
+                    </div>
+                    <div class="track-progress" role="slider" aria-label="Playback progress for Pulsations" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                      <div class="track-progress-fill"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="track-row" data-src="/audio/nil-03-suspensions.mp3">
+                  <button class="track-play" type="button" aria-label="Listen to an excerpt from Suspensions">
+                    <span class="icon-play" aria-hidden="true">▶</span>
+                    <span class="icon-pause" aria-hidden="true">❚❚</span>
+                  </button>
+                  <div class="track-main">
+                    <div class="track-top">
+                      <span class="track-title"><span class="track-num">03.</span> Suspensions</span>
+                      <span class="track-time" data-total="00:57">00:57</span>
+                    </div>
+                    <div class="track-progress" role="slider" aria-label="Playback progress for Suspensions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                      <div class="track-progress-fill"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="release-actions"><a class="btn btn-primary" href="/la-sustain/non-indifferente-lumiere/" hreflang="fr">Discover the film (FR) <span aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Séparateur horizontal calligraphique léger -->
+    <div class="sustain-wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <path d="M0,18 C280,38 620,8 960,26 C1180,37 1320,16 1440,22 L1440,23.5 C1320,18 1180,39.5 960,28.5 C620,11 280,40.5 0,19.4 Z" fill="currentColor" />
+      </svg>
+    </div>
+
+    <!-- Section 03 : Cahiers Sustain -->
+    <section id="cahiers" class="section cahiers-section" aria-labelledby="cahiers-title">
+      <div class="container grid-2">
+        <div class="section-meta">
+          <span class="section-index">03</span>
+          <h2 id="cahiers-title">Cahiers Sustain</h2>
+          <div class="sustain-wave-vertical wave-v-cahiers" aria-hidden="true">
+            <svg viewBox="0 0 90 165" preserveAspectRatio="none">
+              <path d="M18,0 C42,42 12,84 44,126 C58,144 38,156 20,165 L21.5,165 C40,156 60.5,144 46,126 C14,84 44,42 19.6,0 Z" fill="currentColor" />
+            </svg>
+          </div>
+        </div>
+        <div class="section-body">
+          <p class="editorial-text">What does music think?</p>
+          <article class="cahier-feature">
+            <figure class="cahier-feature-figure">
+              <a href="/cahiers/" hreflang="fr" aria-label="Discover the first issue of Cahiers Sustain (French edition)">
+                <img src="/cahiers/stimmen/figures/spectrogramme-apparition-voix.png" alt="Spectrogram of the vocal material in Stimmen as the synthesised sound emerges" loading="lazy" width="850" height="401" />
+              </a>
+              <figcaption>Stimmen · vocal spectrogram</figcaption>
+            </figure>
+            <div class="cahier-feature-copy">
+              <p class="cahier-feature-meta">N° 01</p>
+              <h3><a href="/cahiers/" hreflang="fr">Manifesto &amp; analysis</a></h3>
+              <p class="cahier-feature-subtitle">Stimmen (For Y.) — Rhythms, voices and temporalities</p>
+              <p>The label’s manifesto and an analysis of <em>Stimmen (For Y.)</em>, from rhythmic cycles in Arabic music to the quotation of Karlheinz Stockhausen’s <em>Stimmung</em>.</p>
+              <div class="cahier-feature-links">
+                <a class="btn btn-outline" href="/cahiers/" hreflang="fr">Discover the first issue (FR)</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Séparateur horizontal calligraphique léger -->
+    <div class="sustain-wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <path d="M0,24 C300,8 660,38 1000,18 C1200,7 1340,24 1440,20 L1440,21.5 C1340,26 1200,9.5 1000,20.5 C660,41 300,10.5 0,25.4 Z" fill="currentColor" />
+      </svg>
+    </div>
+
+    <!-- Section 04 : La Sustain -->
+    <section id="la-sustain" class="section section-tinted">
+      <div class="container grid-2">
+        <div class="section-meta">
+          <span class="section-index">04</span>
+          <h2>La Sustain</h2>
+          <div class="sustain-wave-vertical wave-v-events" aria-hidden="true">
+            <svg viewBox="0 0 90 165" preserveAspectRatio="none">
+              <path d="M18,0 C42,42 12,84 44,126 C58,144 38,156 20,165 L21.5,165 C40,156 60.5,144 46,126 C14,84 44,42 19.6,0 Z" fill="currentColor" />
+            </svg>
+          </div>
+        </div>
+        <div class="section-body sustain-events-layout">
+          <div class="events-card">
+            <p class="editorial-text">
+              <strong>Sustain Recordings</strong> extends its musical explorations into the vivid hours of the club and the slower hours of the exhibition space or concert hall.
+            </p>
+            <p>
+              <strong>La Sustain</strong> develops open forms in which sound creation meets visual and performance experimentation.
+            </p>
+          </div>
+          <article class="sustain-event" id="doxart-after">
+            <a class="sustain-event-poster" href="/assets/affiche-after-doxart-sustain.webp" aria-label="View the full event poster">
+              <img src="/assets/affiche-after-doxart-sustain.webp" alt="After Dox’Art × Sustain — Le Zéralda — 16.01.2027" width="1638" height="2048" loading="lazy" decoding="async">
+            </a>
+            <div class="sustain-event-copy">
+              <p class="sustain-event-meta">Saturday 16 January 2027 · 06:30–16:00</p>
+              <h3>After Dox’Art × Sustain</h3>
+              <p class="sustain-event-venue">Le Zéralda</p>
+              <p class="sustain-event-lineup">Chantraks<br>Diane<br>Le Saint b2b Léo Larbi<br>Sainte Chanèle<br>Simon b2b Emile</p>
+            </div>
+          </article>
+          <figure class="sustain-diptych" id="sustain-diptych" aria-label="Animated photographic diptych">
+            <div class="sustain-diptych-pair">
+              <img id="diptych-left" src="/assets/diptych-640-10-braise.webp" alt="Embers — glowing red light on a mineral surface." width="640" height="960" loading="lazy" decoding="async" />
+              <img id="diptych-right" src="/assets/diptych-640-09-violet-sur-beton.webp" alt="Violet on concrete — two violet halos on a textured surface." width="640" height="960" loading="lazy" decoding="async" />
+            </div>
+            <figcaption><span>©</span><button type="button" class="diptych-pause" id="diptych-pause" aria-label="Pause the diptych" hidden><span aria-hidden="true">Ⅱ</span> <span>Pause</span></button></figcaption>
+          </figure>
+          <p class="sustain-film-reference"><a class="film-teaser-link" href="/la-sustain/non-indifferente-lumiere/" hreflang="fr">Non-indifférente lumière <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Séparateur horizontal calligraphique léger -->
+    <div class="sustain-wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <path d="M0,18 C280,38 620,8 960,26 C1180,37 1320,16 1440,22 L1440,23.5 C1320,18 1180,39.5 960,28.5 C620,11 280,40.5 0,19.4 Z" fill="currentColor" />
+      </svg>
+    </div>
+
+    <!-- Section 05 : Sustain Podcast -->
+    <section id="podcast" class="section">
+      <div class="container grid-2">
+        <div class="section-meta">
+          <span class="section-index">05</span>
+          <h2>Sustain Podcast</h2>
+          <div class="sustain-wave-vertical wave-v3" aria-hidden="true">
+            <svg viewBox="0 0 110 310" preserveAspectRatio="none">
+              <path d="M22,0 C4,66 78,108 66,174 C56,226 12,258 34,310 L35.4,310 C14.4,258 58.8,226 69,174 C81.2,108 6.2,66 23.4,0 Z" fill="currentColor" />
+            </svg>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="podcast-card">
+            <div class="podcast-body-grid">
+              <div class="podcast-copy">
+                <p class="editorial-text">
+                  In counterpoint to the dancefloor, <strong>Sustain Podcast</strong> is a regular encounter with the more experimental territories of electronic music.
+                </p>
+                <p>
+                  Freed from the demands of dancing, each episode approaches the mix as a space for poetic listening and interpretation, attentive to timbre, texture, extended durations and the possibilities beyond established frameworks.
+                </p>
+
+                <div class="podcast-footer-bar">
+                  <a href="https://soundcloud.com/sustain-recordings"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     class="btn btn-outline">
+                    Listen on SoundCloud ↗
+                  </a>
+                </div>
+              </div>
+
+              <figure class="podcast-visual">
+                <img src="/assets/photo-scene.jpg" alt="Movement on stage in red light — © Trudy" loading="lazy" />
+                <figcaption><span>© Trudy</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Séparateur horizontal calligraphique léger -->
+    <div class="sustain-wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <path d="M0,24 C300,8 660,38 1000,18 C1200,7 1340,24 1440,20 L1440,21.5 C1340,26 1200,9.5 1000,20.5 C660,41 300,10.5 0,25.4 Z" fill="currentColor" />
+      </svg>
+    </div>
+
+    <!-- Section 06 : Actions & Association (mission secondaire en fin de parcours) -->
+    <section id="association" class="section section-tinted">
+      <div class="container grid-2">
+        <div class="section-meta">
+          <span class="section-index">06</span>
+          <h2>Activities &amp; Association</h2>
+          <div class="sustain-wave-vertical wave-v4 wave-escape-right" aria-hidden="true">
+            <svg viewBox="0 0 1260 210" preserveAspectRatio="none">
+              <path d="M36,0 C34,44 64,78 138,94 C260,120 430,82 650,104 C870,126 1060,92 1260,118 L1260,119.4 C1060,94 870,128.4 650,106.4 C430,84.2 260,122.4 138,95.8 C62,79.4 32,44 34.6,0 Z" fill="currentColor" />
+            </svg>
+          </div>
+        </div>
+        <div class="section-body">
+          <p class="editorial-text">
+            Alongside its publishing activities, the non-profit association behind <strong>Sustain Recordings</strong> runs sound creation and music production workshops in Rennes and welcomes members from all backgrounds.
+          </p>
+
+          <div class="pillars-grid">
+            <div class="pillar-item">
+              <span class="pillar-num">I</span>
+              <h4>Music creation workshops</h4>
+              <p>
+                An introduction to computer-based music production and sound design at community centres across Rennes, open to everyone without prior technical experience.
+              </p>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-num">II</span>
+              <h4>Accessibility &amp; solidarity-based membership</h4>
+              <p>
+                Because culture must remain accessible to everyone, our 2026–2027 membership campaign offers several options, including free and pay-what-you-can membership.
+              </p>
+            </div>
+          </div>
+
+          <div class="helloasso-box">
+            <div class="helloasso-info">
+              <span class="helloasso-tag">2026–2027 CAMPAIGN · HELLOASSO</span>
+              <h3>Join the Sustain Recordings association</h3>
+              <p>Three ways to support us, starting at €0 (pay-what-you-can, standard or benefactor membership).</p>
+            </div>
+            <a href="https://www.helloasso.com/associations/sustain-recordings/adhesions/soutenir-sustain-recordings-adhesion-2026-2027"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+              Join via HelloAsso ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manifeste — conclusion du parcours du label -->
+    <div class="sustain-wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <path d="M0,22 C320,6 640,38 980,18 C1190,6 1330,24 1440,20 L1440,21.5 C1330,26 1190,8.5 980,20.5 C640,41 320,8.5 0,23.2 Z" fill="currentColor" />
+      </svg>
+    </div>
+
+    <article class="container home-manifest" id="manifeste" aria-labelledby="manifest-title">
+      <h2 id="manifest-title">Manifesto</h2>
+      <figure class="manifest-epigraph">
+        <blockquote><p>“Music makes a poet of every listener.”</p></blockquote>
+        <figcaption>Vladimir Jankélévitch <a href="#manifest-source" aria-label="Source of the Vladimir Jankélévitch quotation">[1]</a></figcaption>
+      </figure>
+      <p class="manifest-lead manifest-with-wave"><span class="manifest-wave" aria-hidden="true"><svg viewBox="0 0 70 120" focusable="false"><path d="M14,0 C15,34 46,56 38,86 C33,103 20,113 12,120 L13.4,120 C22,113 35.5,103 40.6,86 C48.8,56 17,34 15.3,0 Z" fill="currentColor"/></svg></span>Music thinks in sound itself. It invents relations, intensities and other ways of experiencing time. It displaces our habits of perception and opens up new possibilities of experience. Music is a form of knowledge through the senses.</p>
+      <p>Sustain Recordings brings artists together around this power of invention, giving rise to forms at once surprising and necessary, capable of giving sonic substance to sensations as yet unknown.</p>
+      <p>From the dancing body to the contemplating body, music involves different ways of inhabiting sound and duration. Here, these sensory experiences meet, echo and permeate one another.</p>
+      <p>Listening is itself a creative force. In the repetition of a motif, in the encounter of several rhythms, in the persistence of a sound that has fallen silent, it brings new figures into being. Something is composed within the listener, too.</p>
+      <p>We wish to create works open enough for others to discover their own creative possibilities within them. May the joy of making live on in the desire to make in turn.</p>
+      <p class="manifest-with-wave manifest-with-wave--right"><span class="manifest-wave" aria-hidden="true"><svg viewBox="0 0 90 165" focusable="false"><path d="M18,0 C42,42 12,84 44,126 C58,144 38,156 20,165 L21.5,165 C40,156 60.5,144 46,126 C14,84 44,42 19.6,0 Z" fill="currentColor"/></svg></span>There is a continuity between acoustic and synthetic sound, a distinction that is more a matter of degree than of kind. The voice, the instrumental gesture, recorded sounds and processes of synthesis extend into one another. Their resonances and reciprocal transformations lie at the heart of our sonic research.</p>
+      <p>Within the layered fabric of the arts, we seek to invent shared openings, from music to image, from gesture to writing. Their differences are the very condition of their encounter.</p>
+      <p class="manifest-with-wave"><span class="manifest-wave" aria-hidden="true"><svg viewBox="0 0 110 310" focusable="false"><path d="M22,0 C4,66 78,108 66,174 C56,226 12,258 34,310 L35.4,310 C14.4,258 58.8,226 69,174 C81.2,108 6.2,66 23.4,0 Z" fill="currentColor"/></svg></span>Alongside this artistic exploration is a desire to make things together. We bring different skills to singular projects, sharing knowledge, tools and means of production. The strength of the collective lies precisely in the singularity of the expressions it makes possible.</p>
+      <p class="manifest-sustain"><em>Sustain</em> – to extend, maintain, support.</p>
+      <p>Our name affirms this continuity between a way of thinking about sound and an ethics of creation.</p>
+      <p>To sustain resonances, foster research, give ideas time to unfold, give time new forms.</p>
+      <p>Allow the joy of creating to be passed on.</p>
+      <p class="manifest-end">Open up sensory spaces, hitherto unseen, hitherto unheard.</p>
+      <aside class="manifest-source" id="manifest-source" aria-label="Source of the quotation"><p>[1] Vladimir Jankélévitch, <cite>La musique et l’ineffable</cite>, chap. 3, « Le charme et l’alibi » (éd. Points). Wording slightly adapted; English translation.</p></aside>
+    </article>
+  </main>
+
+  <!-- Onde finale en résonance avant le pied de page -->
+  <div class="sustain-wave-footer" aria-hidden="true">
+    <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+      <path d="M0,26 C260,6 540,44 840,20 C1100,2 1290,26 1440,22 L1440,23.2 C1290,27.8 1100,4.5 840,22.5 C540,46.8 260,8.5 0,27.2 Z" fill="currentColor" />
+    </svg>
+  </div>
+
+  <!-- Footer & Mentions légales -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand"><a href="/en/" aria-label="Sustain Recordings home">SUSTAIN RECORDINGS</a></p>
+          <p class="footer-sub">Independent label &amp; cultural association — Rennes</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="https://sustainrecords.bandcamp.fr" target="_blank" rel="noopener noreferrer">Bandcamp ↗</a>
+          <a href="https://soundcloud.com/sustain-recordings" target="_blank" rel="noopener noreferrer">SoundCloud ↗</a>
+          <a href="https://www.instagram.com/sustainrecordings/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a href="https://www.helloasso.com/associations/sustain-recordings/adhesions/soutenir-sustain-recordings-adhesion-2026-2027" target="_blank" rel="noopener noreferrer">HelloAsso ↗</a>
+          <a href="mailto:contact@sustainrecords.fr">contact@sustainrecords.fr</a>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <p>
+          <strong>Association Sustain Recordings</strong> · Registered office : 1, rue du Docteur Calmette, 35200 Rennes · Tel. : 06 32 35 96 36 · Email : <a href="mailto:contact@sustainrecords.fr">contact@sustainrecords.fr</a>
+        </p>
+        <p>
+          RNA : W353026350 · SIREN : 132 431 008 · SIRET : 132 431 008 00011 · Hosting : IONOS SARL
+        </p>
+        <p class="footer-copyright">
+          © EP and podcast artwork : Trudy/Marie-Noëlle Gilles · © Photography: Mina et Michel Larbi
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("theme-toggle");
+      const themeLabel = document.getElementById("theme-label");
+      const saved = localStorage.getItem("sr-theme");
+
+      if (saved === "dark" || saved === "light") {
+        root.setAttribute("data-theme", saved);
+        themeLabel.textContent = saved === "dark" ? "Day" : "Night";
+      }
+
+      toggleBtn.addEventListener("click", function () {
+        const current = root.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("sr-theme", next);
+        themeLabel.textContent = next === "dark" ? "Day" : "Night";
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const header = document.querySelector(".site-header");
+      const button = document.getElementById("mobile-menu-toggle");
+      const nav = document.getElementById("primary-navigation");
+      if (!header || !button || !nav) return;
+      header.classList.add("mobile-menu-ready");
+      const mobile = window.matchMedia("(max-width: 920px)");
+      function setMenu(open) {
+        header.classList.toggle("is-menu-open", open);
+        button.setAttribute("aria-expanded", String(open));
+      }
+      button.addEventListener("click", function () {
+        setMenu(button.getAttribute("aria-expanded") !== "true");
+      });
+      nav.addEventListener("click", function (event) {
+        if (event.target.closest("a")) setMenu(false);
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+          setMenu(false);
+          button.focus();
+        }
+      });
+      if (mobile.addEventListener) mobile.addEventListener("change", function () { setMenu(false); });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const rows = Array.from(document.querySelectorAll(".track-row"));
+      const cards = document.querySelectorAll(".release-object");
+      if (!rows.length) return;
+
+      const audio = new Audio();
+      audio.preload = "none";
+      let activeRow = null;
+
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return "00:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      function setPlayingState(isPlaying) {
+        cards.forEach(function (card) {
+          const playing = Boolean(isPlaying && activeRow && card.contains(activeRow));
+          card.classList.toggle("is-release-playing", playing);
+          const hint = card.querySelector(".tracklist-hint");
+          if (hint) hint.textContent = playing ? "Now playing" : "Select a track";
+        });
+      }
+
+      function resetRow(row) {
+        if (!row) return;
+        row.classList.remove("is-playing", "is-active");
+        const fill = row.querySelector(".track-progress-fill");
+        const slider = row.querySelector(".track-progress");
+        const timeEl = row.querySelector(".track-time");
+        if (fill) fill.style.width = "0%";
+        if (slider) slider.setAttribute("aria-valuenow", "0");
+        if (timeEl) timeEl.textContent = timeEl.dataset.total || "";
+      }
+
+      rows.forEach(function (row) {
+        const btn = row.querySelector(".track-play");
+        const slider = row.querySelector(".track-progress");
+
+        btn.addEventListener("click", function () {
+          const src = row.dataset.src;
+
+          if (activeRow === row) {
+            if (audio.paused) {
+              audio.play().catch(function () { if(activeRow === row) {row.classList.remove("is-playing"); setPlayingState(false);} });
+              row.classList.add("is-playing");
+              setPlayingState(true);
+            } else {
+              audio.pause();
+              row.classList.remove("is-playing");
+              setPlayingState(false);
+            }
+            return;
+          }
+
+          if (activeRow) {
+            audio.pause();
+            resetRow(activeRow);
+          }
+
+          activeRow = row;
+          row.classList.add("is-active", "is-playing");
+          setPlayingState(true);
+          audio.src = src;
+          audio.play().catch(function () {
+            if (activeRow !== row) return;
+            row.classList.remove("is-playing");
+            setPlayingState(false);
+          });
+        });
+
+        function seekFromClientX(clientX) {
+          if (activeRow !== row || !isFinite(audio.duration) || audio.duration <= 0) return;
+          const rect = slider.getBoundingClientRect();
+          const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+          audio.currentTime = ratio * audio.duration;
+        }
+
+        slider.addEventListener("click", function (e) {
+          seekFromClientX(e.clientX);
+        });
+
+        slider.addEventListener("keydown", function (e) {
+          if (activeRow !== row || !isFinite(audio.duration)) return;
+          if (e.key === "ArrowRight") {
+            audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+          } else if (e.key === "ArrowLeft") {
+            audio.currentTime = Math.max(0, audio.currentTime - 5);
+          }
+        });
+      });
+
+      audio.addEventListener("timeupdate", function () {
+        if (!activeRow || !isFinite(audio.duration) || audio.duration <= 0) return;
+        const pct = (audio.currentTime / audio.duration) * 100;
+        const fill = activeRow.querySelector(".track-progress-fill");
+        const slider = activeRow.querySelector(".track-progress");
+        const timeEl = activeRow.querySelector(".track-time");
+        if (fill) fill.style.width = pct.toFixed(2) + "%";
+        if (slider) slider.setAttribute("aria-valuenow", String(Math.round(pct)));
+        if (timeEl) {
+          timeEl.textContent = formatTime(audio.currentTime) + " / " + formatTime(audio.duration);
+        }
+      });
+
+      audio.addEventListener("ended", function () {
+        resetRow(activeRow);
+        activeRow = null;
+        setPlayingState(false);
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const path = document.getElementById("sustain-thread-path");
+      if (!path) return;
+      const totalLen = path.getTotalLength();
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      path.style.strokeDasharray = String(totalLen);
+      if (reduceMotion) {
+        path.style.strokeDashoffset = "0";
+        return;
+      }
+
+      // Laisse une amorce visible dès l'ouverture puis déroule la ligne au fil du scroll
+      let ticking = false;
+      function updateThread() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        const visibleRatio = 0.08 + progress * 0.92;
+        path.style.strokeDashoffset = String(totalLen * (1 - visibleRatio));
+        ticking = false;
+      }
+
+      updateThread();
+      window.addEventListener("scroll", function () {
+        if (!ticking) {
+          window.requestAnimationFrame(updateThread);
+          ticking = true;
+        }
+      }, { passive: true });
+      window.addEventListener("resize", updateThread);
+    })();
+  </script>
+  <script>
+(function(){
+  "use strict";
+  const figure=document.getElementById("sustain-diptych");
+  if(!figure)return;
+  const left=document.getElementById("diptych-left"),right=document.getElementById("diptych-right"),button=document.getElementById("diptych-pause");
+  const photos={
+    "10":["10-braise","Embers — glowing red light"],
+    "09":["09-violet-sur-beton","Violet on concrete — violet halos"],
+    "14":["14-passage-rouge-blanc","Red and white passage"],
+    "05":["05-faisceaux","Beams"],
+    "11":["11-halo-courbe","Curved halo"],
+    "06":["06-or-et-bleu","Gold and blue"],
+    "04":["04-matiere-violette","Violet matter"]
+  };
+  const path=id=>"/assets/diptych-640-"+photos[id][0]+".webp";
+  const duration=64;
+  const leftScore=[[0,"10"],[1.1,"14"],[8,"11"],[17,"14"],[25,"10"],[31,"05"],[33,"14"],[35,"10"],[45,"04"],[54,"06"]];
+  const rightScore=[[0,"09"],[2.6,"05"],[11,"06"],[20,"09"],[25,"04"],[29,"09"],[32,"11"],[34,"06"],[35,"09"],[49,"14"],[59,"11"]];
+  function at(score,time){let key=score[0][1];for(const [start,id] of score){if(start>time)break;key=id}return key;}
+  const cache={};
+  let preloaded=false;
+  // Précharger à l'approche du diptyque, pas au chargement de la page.
+  function preload(){
+    if(preloaded)return;
+    preloaded=true;
+    for(const id of ["14","05","11","06","04","10","09"]){
+      const img=new Image();
+      if(id==="14"||id==="05")img.fetchPriority="high";
+      img.src=path(id);cache[id]=img;
+    }
+  }
+  left.dataset.photo="10";right.dataset.photo="09";
+  let elapsed=0,previous=null,frame=0,visible=false;
+  let paused=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(el,id){
+    const img=cache[id];
+    if(el.dataset.photo!==id&&img&&img.complete&&img.naturalWidth>0){
+      el.src=path(id);el.alt=photos[id][1];el.dataset.photo=id;
+    }
+  }
+  function render(){
+    const t=(elapsed/1000)%duration;
+    const a=at(leftScore,t),b=at(rightScore,t);
+    show(left,a);show(right,b);
+  }
+  function active(){return visible&&!paused&&!document.hidden;}
+  function tick(now){
+    frame=0;if(!active()){previous=null;return;}
+    if(previous!==null)elapsed+=Math.min(now-previous,250);
+    previous=now;render();frame=requestAnimationFrame(tick);
+  }
+  function schedule(){
+    if(active()){if(!frame)frame=requestAnimationFrame(tick);}
+    else{if(frame)cancelAnimationFrame(frame);frame=0;previous=null;}
+  }
+  function updateButton(){
+    const labels=button.querySelectorAll("span");
+    labels[0].textContent=paused?"▶":"Ⅱ";
+    labels[1].textContent=paused?"Resume":"Pause";
+    button.setAttribute("aria-label",paused?"Resume the diptych":"Pause the diptych");
+  }
+  button.hidden=false;updateButton();
+  button.addEventListener("click",()=>{paused=!paused;updateButton();schedule();});
+  document.addEventListener("visibilitychange",schedule);
+  if("IntersectionObserver" in window){
+    const nearObserver=new IntersectionObserver(entries=>{
+      if(entries[0].isIntersecting){preload();nearObserver.disconnect();}
+    },{rootMargin:"800px 0px",threshold:0});
+    nearObserver.observe(figure);
+    new IntersectionObserver(entries=>{
+      visible=entries[0].isIntersecting&&entries[0].intersectionRatio>=0.05;
+      if(visible)preload();schedule();
+    },{threshold:[0,0.05]}).observe(figure.querySelector(".sustain-diptych-pair"));
+  }else{
+    preload();visible=true;schedule();
+  }
+})();
+</script>
+<script>document.querySelectorAll('[data-language-switch]').forEach(function(link){link.addEventListener('click',function(){if(location.hash)link.hash=location.hash;});});</script>
+</body>
+</html>

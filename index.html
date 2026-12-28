@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sustain Recordings — Label indépendant | Rennes</title>
+  <link rel="canonical" href="https://sustainrecords.fr/" />
+  <link rel="alternate" hreflang="fr" href="https://sustainrecords.fr/" />
+  <link rel="alternate" hreflang="en" href="https://sustainrecords.fr/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://sustainrecords.fr/" />
   <meta name="description" content="Sustain Recordings est un label indépendant basé à Rennes. Musiques électroniques hybrides, écritures du sonore, formes transversales." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -72,7 +76,22 @@
     .film-teaser p{font-size:.98rem;margin:.5rem 0 .9rem}
     .film-teaser-link{color:var(--accent-pictorial);font:400 .86rem/1.5 var(--font-mono);border-bottom:1px solid var(--border-strong);padding-bottom:.18rem}
     #release-film{scroll-margin-top:6rem}
-  </style>
+  
+    .home-page .language-switch{display:inline-flex;align-items:center;gap:.32rem;white-space:nowrap;font:400 .76rem/1.3 var(--font-mono);color:var(--ink-muted);flex-shrink:0}
+    .language-switch a{padding:.35rem .1rem;text-decoration:underline;text-underline-offset:.2em;color:var(--accent-pictorial)}
+    .language-switch [aria-current="page"]{color:var(--ink);font-weight:500}
+    .home-manifest{scroll-margin-top:6rem}
+    @media(min-width:921px) and (max-width:1450px){.home-page .header-socials{display:none}.home-page .main-nav{gap:.7rem}.home-page .header-inner{gap:.7rem}}
+    @media(max-width:420px){.home-page .language-switch{gap:.2rem;font-size:.7rem}.home-page .header-actions{gap:.25rem}}
+
+    .sustain-event{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,2.2rem);padding:1.55rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);max-width:760px}
+    .sustain-event-poster{display:block;max-width:360px}.sustain-event-poster img{display:block;width:100%;height:auto}
+    .sustain-event-meta{font:400 .78rem/1.5 var(--font-mono);color:var(--ink-muted);margin:0 0 .65rem}
+    .sustain-event-copy h3{font:400 clamp(1.7rem,3vw,2.3rem)/1.12 var(--font-serif);margin:0 0 .4rem}
+    .sustain-event-venue{color:var(--accent-pictorial);margin:0 0 1rem}
+    .sustain-event-lineup{font:400 1.18rem/1.45 var(--font-serif);margin:0}
+    @media(max-width:560px){.sustain-event{grid-template-columns:1fr;gap:1.1rem}.sustain-event-poster{max-width:100%}}
+</style>
 </head>
 <body class="home-page">
 
@@ -114,6 +133,7 @@
       </nav>
 
       <div class="header-actions">
+        <div class="language-switch" role="group" aria-label="Langue"><span aria-current="page" lang="fr">FR</span><span aria-hidden="true">/</span><a href="/en/" lang="en" hreflang="en" data-language-switch>EN</a></div>
         <div class="header-socials" aria-label="Réseaux et écoutes">
           <a href="https://soundcloud.com/sustain-recordings"
              target="_blank"
@@ -486,6 +506,17 @@
               <strong>La Sustain</strong> déploie des formes décloisonnées où s'articulent création sonore et expérimentations visuelles et scéniques.
             </p>
           </div>
+          <article class="sustain-event" id="doxart-after">
+            <a class="sustain-event-poster" href="/assets/affiche-after-doxart-sustain.webp" aria-label="Voir l’affiche en entier">
+              <img src="/assets/affiche-after-doxart-sustain.webp" alt="After Dox’Art × Sustain — Le Zéralda — 16.01.2027" width="1638" height="2048" loading="lazy" decoding="async">
+            </a>
+            <div class="sustain-event-copy">
+              <p class="sustain-event-meta">Samedi 16 janvier 2027 · 6 h 30 – 16 h</p>
+              <h3>After Dox’Art × Sustain</h3>
+              <p class="sustain-event-venue">Le Zéralda</p>
+              <p class="sustain-event-lineup">Chantraks<br>Diane<br>Le Saint b2b Léo Larbi<br>Sainte Chanèle<br>Simon b2b Emile</p>
+            </div>
+          </article>
           <figure class="sustain-diptych" id="sustain-diptych" aria-label="Diptyque photographique animé">
             <div class="sustain-diptych-pair">
               <img id="diptych-left" src="assets/diptych-640-10-braise.webp" alt="Braise — lumière rouge incandescente sur une surface minérale." width="640" height="960" loading="lazy" decoding="async" />
@@ -953,5 +984,6 @@
   }
 })();
 </script>
+<script>document.querySelectorAll('[data-language-switch]').forEach(function(link){link.addEventListener('click',function(){if(location.hash)link.hash=location.hash;});});</script>
 </body>
 </html>
