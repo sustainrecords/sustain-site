@@ -17,6 +17,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="/style.css?v=20261221" />
   <style>
+    .home-page .hero-channels { border: 0; background: transparent; }
+    .home-page .pillars-grid { grid-template-columns: 1fr; }
     /* Manifeste : même composition éditoriale que dans les Cahiers. */
     .home-manifest{max-width:690px;margin:auto;padding:clamp(3.4rem,7vw,5.25rem) 0}
     .home-manifest h2{text-align:center;font:400 clamp(2.5rem,5vw,3.8rem)/1.08 var(--font-serif);letter-spacing:-.025em;margin:0 0 1.9rem}
@@ -186,11 +188,11 @@
         </figure>
 
         <nav class="hero-channels" aria-label="Label platforms and social networks">
-          <a href="https://soundcloud.com/sustain-recordings" target="_blank" rel="noopener noreferrer">SoundCloud ↗</a>
+          <a href="https://soundcloud.com/sustain-recordings" target="_blank" rel="noopener noreferrer">SoundCloud</a>
           <span class="hero-channels-dot" aria-hidden="true">·</span>
-          <a href="https://sustainrecords.bandcamp.com/" target="_blank" rel="noopener noreferrer">Bandcamp ↗</a>
+          <a href="https://sustainrecords.bandcamp.com/" target="_blank" rel="noopener noreferrer">Bandcamp</a>
           <span class="hero-channels-dot" aria-hidden="true">·</span>
-          <a href="https://www.instagram.com/sustainrecordings/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a href="https://www.instagram.com/sustainrecordings/" target="_blank" rel="noopener noreferrer">Instagram</a>
         </nav>
 
       </div>
@@ -221,9 +223,6 @@
               <strong>Sustain Recordings</strong> explores new common ground between the poetics of sound and the pulse of the dancefloor.
             </p>
           </blockquote>
-          <p>
-            Each release is conceived as a singular work, bringing musical experimentation into dialogue with visual or performance art.
-          </p>
 
           <figure class="editorial-single-frame label-mineral-frame" aria-label="Oblique light">
             <img src="/assets/photo-sustain-17-lumiere-oblique.webp" alt="Diagonals of orange light against a dark background." width="1536" height="1024" loading="lazy" decoding="async" />
@@ -232,7 +231,7 @@
 
           <div class="label-manifest-link">
             <p>Give time new forms.</p>
-            <a class="track-cahier-link" href="#manifeste">Read the manifesto <span aria-hidden="true">→</span></a>
+            <a class="track-cahier-link" href="#manifeste">Read the manifesto</a>
           </div>
 
         </div>
@@ -264,24 +263,20 @@
               <div class="release-sleeve">
                 <img src="/assets/sr001-rap-singerz-cover.jpg" alt="Cover of EP SR001 — RAP SINGERZ — © Trudy" class="sleeve-cover" loading="lazy" />
               </div>
-              <div class="sleeve-caption">
-                <span>CAT. SR001</span>
-                <span>02 · 2027</span>
-              </div>
               <div class="artwork-credit">© Trudy</div>
             </div>
 
             <div class="release-details">
-              <div class="release-badge">SR001 · SCHEDULED FOR FEBRUARY 2027</div>
+              <div class="release-badge">SCHEDULED FOR FEBRUARY 2027</div>
               <h3 class="release-title">RAP SINGERZ</h3>
               <p class="release-desc">
-                The first EP in the Sustain Recordings catalogue, <em>RAP SINGERZ</em> brings together three tracks firmly rooted in club culture, driven by incisive rhythmic writing. Mixed and mastered by Blanche Kheira Toplet at Studio CTRL ROOM.
+                The first EP in the Sustain Recordings catalogue, <em>RAP SINGERZ</em> brings together three tracks.
               </p>
 
               <div class="tracklist" aria-label="Audio excerpts from the RAP SINGERZ EP">
                 <div class="tracklist-header">
-                  <span>AUDIO EXCERPTS · PREVIEW</span>
-                  <span class="tracklist-hint" id="player-status" role="status">Select a track</span>
+                  <span>Excerpts</span>
+                  <span class="tracklist-hint" id="player-status" role="status"></span>
                 </div>
 
                 <div class="track-row" data-src="/audio/sr001-01-stimmen.mp3">
@@ -354,7 +349,7 @@
                    target="_blank"
                    rel="noopener noreferrer"
                    class="btn btn-primary">
-                  Follow the label on Bandcamp ↗
+                  Follow the label on Bandcamp
                 </a>
               </div>
             </div>
@@ -377,8 +372,8 @@
               <p>An audiovisual work bringing together electronic composition and photography of Marguerite Huré’s stained-glass windows.</p>
               <div class="tracklist" aria-label="Audio excerpts from the film Non-indifférente lumière">
                 <div class="tracklist-header">
-                  <span>AUDIO EXCERPTS · PREVIEW</span>
-                  <span class="tracklist-hint" id="film-player-status" role="status">Select a track</span>
+                  <span>Excerpts</span>
+                  <span class="tracklist-hint" id="film-player-status" role="status"></span>
                 </div>
 
                 <div class="track-row" data-src="/audio/nil-01-matieres.mp3">
@@ -427,7 +422,7 @@
                   </div>
                 </div>
               </div>
-              <div class="release-actions"><a class="btn btn-primary" href="/la-sustain/non-indifferente-lumiere/" hreflang="fr">Discover the film (FR) <span aria-hidden="true">↗</span></a></div>
+              <div class="release-actions"><a class="btn btn-primary" href="/la-sustain/non-indifferente-lumiere/" hreflang="fr">Discover the film (FR)</a></div>
             </div>
           </article>
         </div>
@@ -498,9 +493,6 @@
             <p class="editorial-text">
               <strong>Sustain Recordings</strong> extends its musical explorations into the vivid hours of the club and the slower hours of the exhibition space or concert hall.
             </p>
-            <p>
-              <strong>La Sustain</strong> develops open forms in which sound creation meets visual and performance experimentation.
-            </p>
           </div>
           <article class="sustain-event" id="doxart-after">
             <a class="sustain-event-poster" href="/assets/affiche-after-doxart-sustain.webp" aria-label="View the full event poster">
@@ -520,7 +512,7 @@
             </div>
             <figcaption><span>©</span><button type="button" class="diptych-pause" id="diptych-pause" aria-label="Pause the diptych" hidden><span aria-hidden="true">Ⅱ</span> <span>Pause</span></button></figcaption>
           </figure>
-          <p class="sustain-film-reference"><a class="film-teaser-link" href="/la-sustain/non-indifferente-lumiere/" hreflang="fr">Non-indifférente lumière <span aria-hidden="true">↗</span></a></p>
+          <p class="sustain-film-reference"><a class="film-teaser-link" href="/la-sustain/non-indifferente-lumiere/" hreflang="fr">Non-indifférente lumière</a></p>
         </div>
       </div>
     </section>
@@ -550,16 +542,13 @@
                 <p class="editorial-text">
                   In counterpoint to the dancefloor, <strong>Sustain Podcast</strong> is a regular encounter with the more experimental territories of electronic music.
                 </p>
-                <p>
-                  Freed from the demands of dancing, each episode approaches the mix as a space for poetic listening and interpretation, attentive to timbre, texture, extended durations and the possibilities beyond established frameworks.
-                </p>
 
                 <div class="podcast-footer-bar">
                   <a href="https://soundcloud.com/sustain-recordings"
                      target="_blank"
                      rel="noopener noreferrer"
                      class="btn btn-outline">
-                    Listen on SoundCloud ↗
+                    Listen on SoundCloud
                   </a>
                 </div>
               </div>
@@ -593,23 +582,12 @@
           </div>
         </div>
         <div class="section-body">
-          <p class="editorial-text">
-            Alongside its publishing activities, the non-profit association behind <strong>Sustain Recordings</strong> runs sound creation and music production workshops in Rennes and welcomes members from all backgrounds.
-          </p>
 
           <div class="pillars-grid">
             <div class="pillar-item">
-              <span class="pillar-num">I</span>
               <h4>Music creation workshops</h4>
               <p>
                 An introduction to computer-based music production and sound design at community centres across Rennes, open to everyone without prior technical experience.
-              </p>
-            </div>
-            <div class="pillar-item">
-              <span class="pillar-num">II</span>
-              <h4>Accessibility &amp; solidarity-based membership</h4>
-              <p>
-                Because culture must remain accessible to everyone, our 2026–2027 membership campaign offers several options, including free and pay-what-you-can membership.
               </p>
             </div>
           </div>
@@ -618,7 +596,7 @@
             <div class="helloasso-info">
               <span class="helloasso-tag">2026–2027 CAMPAIGN · HELLOASSO</span>
               <h3>Join the Sustain Recordings association</h3>
-              <p>Three ways to support us, starting at €0 (pay-what-you-can, standard or benefactor membership).</p>
+              <p>Three ways to support us, starting at €0 (free or pay-what-you-can, standard or benefactor membership).</p>
             </div>
             <a href="https://www.helloasso.com/associations/sustain-recordings/adhesions/soutenir-sustain-recordings-adhesion-2026-2027"
                target="_blank"
@@ -644,16 +622,15 @@
         <blockquote><p>“Music makes a poet of every listener.”</p></blockquote>
         <figcaption>Vladimir Jankélévitch <a href="#manifest-source" aria-label="Source of the Vladimir Jankélévitch quotation">[1]</a></figcaption>
       </figure>
-      <p class="manifest-lead manifest-with-wave"><span class="manifest-wave" aria-hidden="true"><svg viewBox="0 0 70 120" focusable="false"><path d="M14,0 C15,34 46,56 38,86 C33,103 20,113 12,120 L13.4,120 C22,113 35.5,103 40.6,86 C48.8,56 17,34 15.3,0 Z" fill="currentColor"/></svg></span>Music thinks through sound itself. It invents relations, intensities and other ways of experiencing time. It displaces our habits of perception and opens up new possibilities of experience. Music is a way of knowing through sensation.</p>
+      <p class="manifest-lead manifest-with-wave"><span class="manifest-wave" aria-hidden="true"><svg viewBox="0 0 70 120" focusable="false"><path d="M14,0 C15,34 46,56 38,86 C33,103 20,113 12,120 L13.4,120 C22,113 35.5,103 40.6,86 C48.8,56 17,34 15.3,0 Z" fill="currentColor"/></svg></span>Music thinks through sound itself. It invents relations, intensities and other ways of experiencing time. Music is a way of knowing through sensation.</p>
       <p>Sustain Recordings brings artists together around this power of invention, giving rise to forms at once surprising and necessary, capable of giving sonic substance to sensations as yet unknown.</p>
-      <p>From the dancing body to the contemplative body, music involves different ways of inhabiting sound and duration. Here, these sensory experiences meet, echo and permeate one another.</p>
+      <p>From the dancing body to the contemplative body, music involves different ways of inhabiting sound and duration.</p>
       <p>Listening is itself a creative force. In the repetition of a motif, in the encounter of several rhythms, in the persistence of a sound that has fallen silent, it brings new figures into being. Something takes shape within the listener, too.</p>
       <p>We wish to create works open enough for others to discover their own creative possibilities within them. May the joy of making live on in the desire to make in turn.</p>
-      <p class="manifest-with-wave manifest-with-wave--right"><span class="manifest-wave" aria-hidden="true"><svg viewBox="0 0 90 165" focusable="false"><path d="M18,0 C42,42 12,84 44,126 C58,144 38,156 20,165 L21.5,165 C40,156 60.5,144 46,126 C14,84 44,42 19.6,0 Z" fill="currentColor"/></svg></span>There is a continuity between acoustic and synthetic sound, a distinction that is more a matter of degree than of kind. The voice, the instrumental gesture, recorded sounds and processes of synthesis extend into one another. Their resonances and reciprocal transformations lie at the heart of our sonic research.</p>
+      <p class="manifest-with-wave manifest-with-wave--right"><span class="manifest-wave" aria-hidden="true"><svg viewBox="0 0 90 165" focusable="false"><path d="M18,0 C42,42 12,84 44,126 C58,144 38,156 20,165 L21.5,165 C40,156 60.5,144 46,126 C14,84 44,42 19.6,0 Z" fill="currentColor"/></svg></span>There is a continuity between acoustic and synthetic sound, a distinction that is more a matter of degree than of kind. The voice, the instrumental gesture, recorded sounds and processes of synthesis extend into one another.</p>
       <p>Across the overlapping layers of the arts, we seek to open new paths together, from music to image, from gesture to writing. Their differences are the very condition of their encounter.</p>
-      <p class="manifest-with-wave"><span class="manifest-wave" aria-hidden="true"><svg viewBox="0 0 110 310" focusable="false"><path d="M22,0 C4,66 78,108 66,174 C56,226 12,258 34,310 L35.4,310 C14.4,258 58.8,226 69,174 C81.2,108 6.2,66 23.4,0 Z" fill="currentColor"/></svg></span>Alongside this artistic exploration is a desire to make things together. We bring different skills to singular projects, sharing knowledge, tools and means of production. The strength of the collective lies precisely in the singularity of the expressions it makes possible.</p>
+      <p class="manifest-with-wave"><span class="manifest-wave" aria-hidden="true"><svg viewBox="0 0 110 310" focusable="false"><path d="M22,0 C4,66 78,108 66,174 C56,226 12,258 34,310 L35.4,310 C14.4,258 58.8,226 69,174 C81.2,108 6.2,66 23.4,0 Z" fill="currentColor"/></svg></span>Alongside this artistic exploration is a desire to make things together. We bring different skills to singular projects, sharing knowledge, tools and means of production.</p>
       <p class="manifest-sustain"><em>Sustain</em> – to extend, maintain, support.</p>
-      <p>Our name affirms this continuity between a way of thinking about sound and an ethics of creation.</p>
       <p>To sustain resonances, nurture artistic exploration, give ideas time to unfold, give time new forms.</p>
       <p>Let the joy of creating inspire others to create.</p>
       <p class="manifest-end">Open up sensory spaces, as yet unseen, as yet unheard.</p>
@@ -678,9 +655,9 @@
         </div>
 
         <div class="footer-links">
-          <a href="https://sustainrecords.bandcamp.com/" target="_blank" rel="noopener noreferrer">Bandcamp ↗</a>
-          <a href="https://soundcloud.com/sustain-recordings" target="_blank" rel="noopener noreferrer">SoundCloud ↗</a>
-          <a href="https://www.instagram.com/sustainrecordings/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a href="https://sustainrecords.bandcamp.com/" target="_blank" rel="noopener noreferrer">Bandcamp</a>
+          <a href="https://soundcloud.com/sustain-recordings" target="_blank" rel="noopener noreferrer">SoundCloud</a>
+          <a href="https://www.instagram.com/sustainrecordings/" target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href="https://www.helloasso.com/associations/sustain-recordings/adhesions/soutenir-sustain-recordings-adhesion-2026-2027" target="_blank" rel="noopener noreferrer">HelloAsso ↗</a>
           <a href="mailto:contact@sustainrecords.fr">contact@sustainrecords.fr</a>
         </div>
@@ -772,7 +749,7 @@
           const playing = Boolean(isPlaying && activeRow && card.contains(activeRow));
           card.classList.toggle("is-release-playing", playing);
           const hint = card.querySelector(".tracklist-hint");
-          if (hint) hint.textContent = playing ? "Now playing" : "Select a track";
+          if (hint) hint.textContent = playing ? "Now playing" : "";
         });
       }
 
